@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/RecipeList",
+    "pages/RecipeDetail",
+    "pages/AllCuisines",
+    "pages/Search",
+    "pages/Favorites"
+  ]
+}

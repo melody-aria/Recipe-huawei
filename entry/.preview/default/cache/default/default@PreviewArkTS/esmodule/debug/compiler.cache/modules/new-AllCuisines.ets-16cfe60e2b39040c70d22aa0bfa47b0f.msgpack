@@ -1,0 +1,780 @@
+Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚGÁif (!("finalizeConstruction" in ViewPU.prototype)) {
+    Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
+}
+import { CuisineType } from '../model/CuisineModel';
+import { CuisineDataService } from '../service/CuisineDataService';
+import router from '@ohos.router';
+class AllCuisines extends ViewPU {
+    constructor(parent, params, __localStorage, elmtId = -1, paramsLambda = undefined, extraInfo) {
+        super(parent, __localStorage, elmtId, extraInfo);
+        if (typeof paramsLambda === "function") {
+            this.paramsGenerator_ = paramsLambda;
+        }
+        this.__cuisines = new ObservedPropertyObjectPU([], this, "cuisines");
+        this.__isLoading = new ObservedPropertySimplePU(true, this, "isLoading");
+        this.dataService = new CuisineDataService();
+        this.cuisineTypeOptions = [
+            CuisineType.SICHUAN,
+            CuisineType.CANTONESE,
+            CuisineType.HUNAN,
+            CuisineType.SHANDONG,
+            CuisineType.JIANGSU,
+            CuisineType.ZHEJIANG
+        ];
+        this.ingredientOptions = ['çŒªè‚‰', 'é¸¡è‚‰', 'ç‰›è‚‰', 'é±¼', 'è”¬èœ', 'é¸¡è›‹'];
+        this.sceneOptions = ['å®¶å¸¸èœ', 'å¿«æ‰‹èœ', 'ä¸‹é¥­èœ', 'æ—©é¤', 'åˆé¤', 'æ™šé¤'];
+        this.setInitiallyProvidedValue(params);
+        this.finalizeConstruction();
+    }
+    setInitiallyProvidedValue(params) {
+        if (params.cuisines !== undefined) {
+            this.cuisines = params.cuisines;
+        }
+        if (params.isLoading !== undefined) {
+            this.isLoading = params.isLoading;
+        }
+        if (params.dataService !== undefined) {
+            this.dataService = params.dataService;
+        }
+        if (params.cuisineTypeOptions !== undefined) {
+            this.cuisineTypeOptions = params.cuisineTypeOptions;
+        }
+        if (params.ingredientOptions !== undefined) {
+            this.ingredientOptions = params.ingredientOptions;
+        }
+        if (params.sceneOptions !== undefined) {
+            this.sceneOptions = params.sceneOptions;
+        }
+    }
+    updateStateVars(params) {
+    }
+    purgeVariableDependenciesOnElmtId(rmElmtId) {
+        this.__cuisines.purgeDependencyOnElmtId(rmElmtId);
+        this.__isLoading.purgeDependencyOnElmtId(rmElmtId);
+    }
+    aboutToBeDeleted() {
+        this.__cuisines.aboutToBeDeleted();
+        this.__isLoading.aboutToBeDeleted();
+        SubscriberManager.Get().delete(this.id__());
+        this.aboutToBeDeletedInternal();
+    }
+    get cuisines() {
+        return this.__cuisines.get();
+    }
+    set cuisines(newValue) {
+        this.__cuisines.set(newValue);
+    }
+    get isLoading() {
+        return this.__isLoading.get();
+    }
+    set isLoading(newValue) {
+        this.__isLoading.set(newValue);
+    }
+    BottomNavItemImage(iconResName, label, active, onTap, parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create();
+            Column.debugLine("entry/src/main/ets/pages/AllCuisines.ets(26:5)", "entry");
+            Column.padding({ left: 10, right: 10, top: 8, bottom: 6 });
+            Column.backgroundColor(active ? '#E8F2FF' : '#00000000');
+            Column.borderRadius(12);
+            Column.border({ width: active ? 1 : 0, color: '#3b82f6' });
+            Column.width(72);
+            Column.height(64);
+            Column.alignItems(HorizontalAlign.Center);
+            Gesture.create(GesturePriority.Low);
+            TapGesture.create();
+            TapGesture.onAction(() => { if (onTap) {
+                onTap();
+            } });
+            TapGesture.pop();
+            Gesture.pop();
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Stack.create();
+            Stack.debugLine("entry/src/main/ets/pages/AllCuisines.ets(27:7)", "entry");
+            Stack.margin({ bottom: 4 });
+            Stack.onClick(() => { if (onTap) {
+                onTap();
+            } });
+        }, Stack);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create();
+            Row.debugLine("entry/src/main/ets/pages/AllCuisines.ets(28:9)", "entry");
+            Row.width(32);
+            Row.height(32);
+            Row.backgroundColor(active ? '#E8F2FF' : '#00000000');
+            Row.borderRadius(16);
+        }, Row);
+        Row.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Image.create({ "id": -1, "type": -1, params: ['app.media.' + iconResName], "bundleName": "com.caicai.recipe", "moduleName": "entry" });
+            Image.debugLine("entry/src/main/ets/pages/AllCuisines.ets(33:9)", "entry");
+            Image.objectFit(ImageFit.Contain);
+            Image.width(24);
+            Image.height(24);
+            Image.opacity(active ? 1.0 : 0.65);
+        }, Image);
+        Stack.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create(label);
+            Text.debugLine("entry/src/main/ets/pages/AllCuisines.ets(41:7)", "entry");
+            Text.fontSize(12);
+            Text.fontWeight(FontWeight.Medium);
+            Text.fontColor(active ? '#3b82f6' : '#64748b');
+            Text.onClick(() => { if (onTap) {
+                onTap();
+            } });
+        }, Text);
+        Text.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create();
+            Row.debugLine("entry/src/main/ets/pages/AllCuisines.ets(46:7)", "entry");
+            Row.width(24);
+            Row.height(2);
+            Row.backgroundColor(active ? '#3b82f6' : '#00000000');
+            Row.margin({ top: 6 });
+            Row.onClick(() => { if (onTap) {
+                onTap();
+            } });
+        }, Row);
+        Row.pop();
+        Column.pop();
+    }
+    aboutToAppear() {
+        this.loadCuisines();
+    }
+    async loadCuisines() {
+        try {
+            this.cuisines = await this.dataService.getAllCuisines();
+        }
+        catch (error) {
+            console.error('Failed to load cuisines:', error);
+        }
+        finally {
+            this.isLoading = false;
+        }
+    }
+    goBack() {
+        try {
+            router.back();
+        }
+        catch { }
+    }
+    navigateToRecipeList(cuisine) {
+        try {
+            router.pushUrl({
+                url: 'pages/RecipeList',
+                params: {
+                    cuisine: cuisine
+                }
+            });
+        }
+        catch { }
+    }
+    TagButton(label, onTap, parent = null) {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create();
+            Column.debugLine("entry/src/main/ets/pages/AllCuisines.ets(97:5)", "entry");
+            Column.width('100%');
+            Column.height(64);
+            Column.padding(12);
+            Column.backgroundColor('#ffffff');
+            Column.borderRadius(12);
+            Column.border({ width: 1, color: '#333b82f6' });
+            Column.shadow({ radius: 10, color: '#12000000', offsetX: 0, offsetY: 3 });
+            Column.justifyContent(FlexAlign.Center);
+            Column.alignItems(HorizontalAlign.Center);
+            Column.onClick(onTap);
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create(label);
+            Text.debugLine("entry/src/main/ets/pages/AllCuisines.ets(98:7)", "entry");
+            Text.fontSize(14);
+            Text.fontColor('#334155');
+            Text.fontWeight(FontWeight.Medium);
+            Text.textAlign(TextAlign.Center);
+        }, Text);
+        Text.pop();
+        Column.pop();
+    }
+    initialRender() {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create();
+            Column.debugLine("entry/src/main/ets/pages/AllCuisines.ets(117:5)", "entry");
+            Column.width('100%');
+            Column.height('100%');
+            Column.backgroundColor('#f0f5ff');
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create();
+            Column.debugLine("entry/src/main/ets/pages/AllCuisines.ets(118:7)", "entry");
+            Column.width('100%');
+            Column.padding({ top: 16 });
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create('èœè°±åˆ†ç±»');
+            Text.debugLine("entry/src/main/ets/pages/AllCuisines.ets(119:9)", "entry");
+            Text.fontSize(20);
+            Text.fontColor('#3b82f6');
+            Text.textAlign(TextAlign.Center);
+            Text.margin({ bottom: 6 });
+        }, Text);
+        Text.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create('æŽ¢ç´¢ä¸åŒé£Žå‘³ï¼Œå‘çŽ°çƒ¹é¥ªæ–°çµæ„Ÿã€‚');
+            Text.debugLine("entry/src/main/ets/pages/AllCuisines.ets(124:9)", "entry");
+            Text.fontSize(12);
+            Text.fontColor('#64748b');
+            Text.textAlign(TextAlign.Center);
+        }, Text);
+        Text.pop();
+        Column.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Scroll.create();
+            Scroll.debugLine("entry/src/main/ets/pages/AllCuisines.ets(132:7)", "entry");
+            Scroll.layoutWeight(1);
+        }, Scroll);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create();
+            Column.debugLine("entry/src/main/ets/pages/AllCuisines.ets(133:9)", "entry");
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create('æŒ‰èœç³»');
+            Text.debugLine("entry/src/main/ets/pages/AllCuisines.ets(134:11)", "entry");
+            Text.fontSize(16);
+            Text.fontColor('#3b82f6');
+            Text.margin({ left: 16, right: 16, top: 12, bottom: 8 });
+        }, Text);
+        Text.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Grid.create();
+            Grid.debugLine("entry/src/main/ets/pages/AllCuisines.ets(139:11)", "entry");
+            Grid.columnsTemplate('1fr 1fr 1fr');
+            Grid.rowsGap(12);
+            Grid.columnsGap(12);
+            Grid.width('100%');
+            Grid.padding({ left: 16, right: 16 });
+        }, Grid);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            ForEach.create();
+            const forEachItemGenFunction = _item => {
+                const ct = _item;
+                {
+                    const itemCreation2 = (elmtId, isInitialRender) => {
+                        GridItem.create(() => { }, false);
+                        GridItem.debugLine("entry/src/main/ets/pages/AllCuisines.ets(141:15)", "entry");
+                    };
+                    const observedDeepRender = () => {
+                        this.observeComponentCreation2(itemCreation2, GridItem);
+                        this.TagButton.bind(this)(this.getCuisineLabel(ct), () => { this.handleCuisineTap(ct); });
+                        GridItem.pop();
+                    };
+                    observedDeepRender();
+                }
+            };
+            this.forEachUpdateFunction(elmtId, this.cuisineTypeOptions, forEachItemGenFunction);
+        }, ForEach);
+        ForEach.pop();
+        Grid.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create('æŒ‰é£Ÿæ');
+            Text.debugLine("entry/src/main/ets/pages/AllCuisines.ets(152:11)", "entry");
+            Text.fontSize(16);
+            Text.fontColor('#3b82f6');
+            Text.margin({ left: 16, right: 16, top: 24, bottom: 8 });
+        }, Text);
+        Text.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Grid.create();
+            Grid.debugLine("entry/src/main/ets/pages/AllCuisines.ets(157:11)", "entry");
+            Grid.columnsTemplate('1fr 1fr 1fr');
+            Grid.rowsGap(12);
+            Grid.columnsGap(12);
+            Grid.width('100%');
+            Grid.padding({ left: 16, right: 16 });
+        }, Grid);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            ForEach.create();
+            const forEachItemGenFunction = _item => {
+                const ing = _item;
+                {
+                    const itemCreation2 = (elmtId, isInitialRender) => {
+                        GridItem.create(() => { }, false);
+                        GridItem.debugLine("entry/src/main/ets/pages/AllCuisines.ets(159:15)", "entry");
+                    };
+                    const observedDeepRender = () => {
+                        this.observeComponentCreation2(itemCreation2, GridItem);
+                        this.TagButton.bind(this)(ing, () => { this.navigateToSearchWithQuery(ing); });
+                        GridItem.pop();
+                    };
+                    observedDeepRender();
+                }
+            };
+            this.forEachUpdateFunction(elmtId, this.ingredientOptions, forEachItemGenFunction);
+        }, ForEach);
+        ForEach.pop();
+        Grid.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create('æŒ‰åœºæ™¯');
+            Text.debugLine("entry/src/main/ets/pages/AllCuisines.ets(170:11)", "entry");
+            Text.fontSize(16);
+            Text.fontColor('#3b82f6');
+            Text.margin({ left: 16, right: 16, top: 24, bottom: 8 });
+        }, Text);
+        Text.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Grid.create();
+            Grid.debugLine("entry/src/main/ets/pages/AllCuisines.ets(175:11)", "entry");
+            Grid.columnsTemplate('1fr 1fr 1fr');
+            Grid.rowsGap(12);
+            Grid.columnsGap(12);
+            Grid.width('100%');
+            Grid.padding({ left: 16, right: 16, bottom: 24 });
+        }, Grid);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            ForEach.create();
+            const forEachItemGenFunction = _item => {
+                const sc = _item;
+                {
+                    const itemCreation2 = (elmtId, isInitialRender) => {
+                        GridItem.create(() => { }, false);
+                        GridItem.debugLine("entry/src/main/ets/pages/AllCuisines.ets(177:15)", "entry");
+                    };
+                    const observedDeepRender = () => {
+                        this.observeComponentCreation2(itemCreation2, GridItem);
+                        this.TagButton.bind(this)(sc, () => { this.navigateToSearchWithQuery(sc); });
+                        GridItem.pop();
+                    };
+                    observedDeepRender();
+                }
+            };
+            this.forEachUpdateFunction(elmtId, this.sceneOptions, forEachItemGenFunction);
+        }, ForEach);
+        ForEach.pop();
+        Grid.pop();
+        Column.pop();
+        Scroll.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Row.create();
+            Row.debugLine("entry/src/main/ets/pages/AllCuisines.ets(191:7)", "entry");
+            Row.width('100%');
+            Row.height(80);
+            Row.linearGradient({ angle: 180, colors: [['#FFFFFF', 0], ['#F8FBFF', 1]] });
+            Row.opacity(0.92);
+            Row.border({ width: 1, color: '#333b82f6' });
+            Row.borderRadius({ topLeft: 16, topRight: 16 });
+            Row.shadow({ radius: 12, color: '#14000000', offsetX: 0, offsetY: -2 });
+            Row.padding({ left: 24, right: 24 });
+            Row.justifyContent(FlexAlign.SpaceBetween);
+            Row.alignItems(VerticalAlign.Center);
+        }, Row);
+        this.BottomNavItemImage.bind(this)('nav_home', 'ä¸»é¡µ', false, () => { try {
+            router.pushUrl({ url: 'pages/Index', params: { tab: 'home' } });
+        }
+        catch { } });
+        this.BottomNavItemImage.bind(this)('nav_category', 'åˆ†ç±»', true, () => { try {
+            router.pushUrl({ url: 'pages/Index', params: { tab: 'category' } });
+        }
+        catch { } });
+        this.BottomNavItemImage.bind(this)('nav_bookmark', 'æ”¶è—', false, () => { try {
+            router.pushUrl({ url: 'pages/Index', params: { tab: 'favorites' } });
+        }
+        catch { } });
+        this.BottomNavItemImage.bind(this)('nav_ramen', 'èœå“', false, () => { try {
+            router.pushUrl({ url: 'pages/Index', params: { tab: 'recipes' } });
+        }
+        catch { } });
+        Row.pop();
+        Column.pop();
+    }
+    getCuisineLabel(ct) {
+        switch (ct) {
+            case CuisineType.SICHUAN: return 'å·èœ';
+            case CuisineType.CANTONESE: return 'ç²¤èœ';
+            case CuisineType.HUNAN: return 'æ¹˜èœ';
+            case CuisineType.SHANDONG: return 'é²èœ';
+            case CuisineType.JIANGSU: return 'è‹èœ';
+            case CuisineType.ZHEJIANG: return 'æµ™èœ';
+            default: return 'å…¶ä»–';
+        }
+    }
+    navigateToSearchWithQuery(q) {
+        try {
+            router.pushUrl({ url: 'pages/Search', params: { q } });
+        }
+        catch { }
+    }
+    handleCuisineTap(ct) {
+        const cuisine = this.cuisines.find(c => c.type === ct);
+        if (cuisine) {
+            this.navigateToRecipeList(cuisine);
+        }
+    }
+    navigateToHome() {
+        try {
+            router.pushUrl({ url: 'pages/Index' });
+        }
+        catch { }
+    }
+    navigateToFavorites() {
+        try {
+            router.pushUrl({ url: 'pages/Favorites' });
+        }
+        catch { }
+    }
+    rerender() {
+        this.updateDirtyElements();
+    }
+    static getEntryName() {
+        return "AllCuisines";
+    }
+}
+registerNamedRoute(() => new AllCuisines(undefined, {}), "", { bundleName: "com.caicai.recipe", moduleName: "entry", pagePath: "pages/AllCuisines", pageFullPath: "entry/src/main/ets/pages/AllCuisines", integratedHsp: "false", moduleType: "followWithHap" });
+//# sourceMappingURL=AllCuisines.js.mapÂ“ÙID:\workspace\ideaproject\huawei\entry\src\main\ets\model\CuisineModel.etsÙQD:\workspace\ideaproject\huawei\entry\src\main\ets\service\CuisineDataService.etsÙp hvigor_ignore_E:_devecostudio-windows-6.0.0.868_DevEco Studio_sdk_default_openharmony_ets_api_@ohos.router.d.tsÙHD:\workspace\ideaproject\huawei\entry\src\main\ets\pages\AllCuisines.etsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath§checker¬shouldEmitJs¥entryÃÂÙ%D:\workspace\ideaproject\huawei\entry¿D:\workspace\ideaproject\huawei¥entry¥1.0.0Ô  Ù%D:\workspace\ideaproject\huawei\entryÔrCÜ ®¬getNodeCount²getIdentifierCount®getSymbolCount¬getTypeCountµgetInstantiationCountµgetRelationCacheSizes±isUndefinedSymbol±isArgumentsSymbol¯isUnknownSymbol¯getMergedSymbol®getDiagnostics´getGlobalDiagnostics´getRecursionIdentity¶getUnmatchedProperties¹getTypeOfSymbolAtLocation¯getTypeOfSymbolÙ(getSymbolsOfParameterPropertyDeclaration·getDeclaredTypeOfSymbol³getPropertiesOfType±getPropertyOfTypeÙ"getPrivateIdentifierPropertyOfType·getTypeOfPropertyOfType²getIndexInfoOfType³getIndexInfosOfTypeºgetIndexInfosOfIndexSymbol³getSignaturesOfType²getIndexTypeOfType¬getIndexType¬getBaseTypes¸getBaseTypeOfLiteralType®getWidenedType³getTypeFromTypeNode°getParameterTypeÙ$getParameterIdentifierNameAtPosition¸getPromisedTypeOfPromise®getAwaitedType¸getReturnTypeOfSignature®isNullableType¯getNullableType²getNonNullableType²getNonOptionalType°getTypeArguments®typeToTypeNodeÙ$indexInfoToIndexSignatureDeclaration¿signatureToSignatureDeclaration²symbolToEntityName²symbolToExpression¬symbolToNodeÙ!symbolToTypeParameterDeclarations¼symbolToParameterDeclarationºtypeParameterToDeclaration±getSymbolsInScope³getSymbolAtLocation·getIndexInfosAtLocationÙ!getShorthandAssignmentValueSymbolÙ#getExportSpecifierLocalTargetSymbol·getExportSymbolOfSymbol±getTypeAtLocationÙ tryGetTypeAtLocationWithoutCheckºgetTypeOfAssignmentPatternÙ*getPropertySymbolOfDestructuringAssignment±signatureToString¬typeToString®symbolToStringµtypePredicateToString®writeSignature©writeType«writeSymbol²writeTypePredicate¼getAugmentedPropertiesOfType®getRootSymbols²getSymbolOfExpando±getContextualTypeÙ(getContextualTypeForObjectLiteralElementÙ#getContextualTypeForArgumentAtIndexÙ getContextualTypeForJsxAttribute²isContextSensitiveÙ!getTypeOfPropertyOfContextualTypeµgetFullyQualifiedNameÙ#tryGetResolvedSignatureWithoutCheck´getResolvedSignatureÙ/getResolvedSignatureForStringLiteralCompletionsÙ$getResolvedSignatureForSignatureHelpµgetExpandedParameters¹hasEffectiveRestParameterºcontainsArgumentsReference°getConstantValueµisValidPropertyAccessÙ#isValidPropertyAccessForCompletions»getSignatureFromDeclarationºisImplementationOfOverload¹getImmediateAliasedSymbol°getAliasedSymbol¯getEmitResolver²getExportsOfModule¿getExportsAndPropertiesOfModuleÙ forEachExportAndPropertyOfModule¯getSymbolWalker±getAmbientModules¹getJsxIntrinsicTagNamesAt³isOptionalParameter»tryGetMemberInModuleExportsÙ(tryGetMemberInModuleExportsAndProperties´tryFindAmbientModuleÙ(tryFindAmbientModuleWithoutAugmentations¯getApparentType¬getUnionType²isTypeAssignableTo³createAnonymousType¯createSignature¬createSymbol¯createIndexInfoªgetAnyType­getStringType­getNumberType±createPromiseType¯createArrayType¹getElementTypeOfArrayType®getBooleanType¬getFalseType«getTrueType«getVoidType°getUndefinedType«getNullType¯getESSymbolType¬getNeverType¯getOptionalType®getPromiseType²getPromiseLikeType´getAsyncIterableType²isSymbolAccessible«isArrayType«isTupleType¯isArrayLikeTypeÙ#isTypeInvalidDueToUnionDiscriminantºgetExactOptionalProperties¿getAllPossiblePropertiesOfTypesÙ(getSuggestedSymbolForNonexistentPropertyÙ#getSuggestionForNonexistentPropertyÙ,getSuggestedSymbolForNonexistentJSXAttributeÙ&getSuggestedSymbolForNonexistentSymbolÙ!getSuggestionForNonexistentSymbolÙ&getSuggestedSymbolForNonexistentModuleÙ!getSuggestionForNonexistentExportÙ+getSuggestedSymbolForNonexistentClassMember·getBaseConstraintOfType»getDefaultFromTypeParameter«resolveName¯getJsxNamespaceµgetJsxFragmentFactory¸getAccessibleSymbolChain»getTypePredicateOfSignature¹resolveExternalModuleName»resolveExternalModuleSymbol°tryGetThisTypeAt¹getTypeArgumentConstraint¸getSuggestionDiagnostics¸runWithCancellationTokenÙ3getLocalTypeParametersOfClassOrInterfaceOrTypeAlias´isDeclarationVisible´isPropertyAccessible»getTypeOnlyAliasDeclaration¿getMemberOverrideModifierStatusÙ!isTypeParameterPossiblyReferenced²getConstEnumRelate´clearConstEnumRelateµdeleteConstEnumRelateÙ$getTypeArgumentsForResolvedSignatureµgetCheckedSourceFilesÙ"collectHaveTsNoCheckFilesForLinter·clearQualifiedNameCache®isStaticRecord²isStaticSourceFile³createIntrinsicTypeÔ  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  ÃÃÚŒimport { Cuisine, CuisineType } from '../model/CuisineModel';
+import { CuisineDataService } from '../service/CuisineDataService';
+import { CuisineIcon } from '../components/CuisineIcon';
+import { GradientBackground, GradientThemes } from '../components/GradientBackground';
+import router from '@ohos.router';
+
+@Entry
+@Component
+struct AllCuisines {
+  @State cuisines: Cuisine[] = [];
+  @State isLoading: boolean = true;
+  private dataService: CuisineDataService = new CuisineDataService();
+  private cuisineTypeOptions: CuisineType[] = [
+    CuisineType.SICHUAN,
+    CuisineType.CANTONESE,
+    CuisineType.HUNAN,
+    CuisineType.SHANDONG,
+    CuisineType.JIANGSU,
+    CuisineType.ZHEJIANG
+  ];
+  private ingredientOptions: string[] = ['çŒªè‚‰','é¸¡è‚‰','ç‰›è‚‰','é±¼','è”¬èœ','é¸¡è›‹'];
+  private sceneOptions: string[] = ['å®¶å¸¸èœ','å¿«æ‰‹èœ','ä¸‹é¥­èœ','æ—©é¤','åˆé¤','æ™šé¤'];
+
+  @Builder
+  BottomNavItemImage(iconResName: string, label: string, active: boolean, onTap?: () => void) {
+    Column() {
+      Stack() {
+        Row() {}
+          .width(32)
+          .height(32)
+          .backgroundColor(active ? '#E8F2FF' : '#00000000')
+          .borderRadius(16)
+        Image($r('app.media.' + iconResName))
+          .objectFit(ImageFit.Contain)
+          .width(24)
+          .height(24)
+          .opacity(active ? 1.0 : 0.65)
+      }
+      .margin({ bottom: 4 })
+      .onClick((): void => { if (onTap) { onTap(); } })
+      Text(label)
+        .fontSize(12)
+        .fontWeight(FontWeight.Medium)
+        .fontColor(active ? '#3b82f6' : '#64748b')
+        .onClick((): void => { if (onTap) { onTap(); } })
+      Row() {}
+        .width(24)
+        .height(2)
+        .backgroundColor(active ? '#3b82f6' : '#00000000')
+        .margin({ top: 6 })
+        .onClick((): void => { if (onTap) { onTap(); } })
+    }
+    .padding({ left: 10, right: 10, top: 8, bottom: 6 })
+    .backgroundColor(active ? '#E8F2FF' : '#00000000')
+    .borderRadius(12)
+    .border({ width: active ? 1 : 0, color: '#3b82f6' })
+    .width(72)
+    .height(64)
+    .alignItems(HorizontalAlign.Center)
+    .gesture(
+      TapGesture()
+        .onAction((): void => { if (onTap) { onTap(); } })
+    )
+  }
+
+  aboutToAppear() {
+    this.loadCuisines();
+  }
+
+  private async loadCuisines() {
+    try {
+      this.cuisines = await this.dataService.getAllCuisines();
+    } catch (error) {
+      console.error('Failed to load cuisines:', error);
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  private goBack() {
+    try { router.back(); } catch {}
+  }
+
+  private navigateToRecipeList(cuisine: Cuisine) {
+    try {
+      router.pushUrl({
+        url: 'pages/RecipeList',
+        params: {
+          cuisine: cuisine
+        }
+      });
+    } catch {}
+  }
+
+  @Builder
+  TagButton(label: string, onTap: () => void) {
+    Column() {
+      Text(label)
+        .fontSize(14)
+        .fontColor('#334155')
+        .fontWeight(FontWeight.Medium)
+        .textAlign(TextAlign.Center)
+    }
+    .width('100%')
+    .height(64)
+    .padding(12)
+    .backgroundColor('#ffffff')
+    .borderRadius(12)
+    .border({ width: 1, color: '#333b82f6' })
+    .shadow({ radius: 10, color: '#12000000', offsetX: 0, offsetY: 3 })
+    .justifyContent(FlexAlign.Center)
+    .alignItems(HorizontalAlign.Center)
+    .onClick(onTap)
+  }
+
+  build() {
+    Column() {
+      Column() {
+        Text('èœè°±åˆ†ç±»')
+          .fontSize(20)
+          .fontColor('#3b82f6')
+          .textAlign(TextAlign.Center)
+          .margin({ bottom: 6 })
+        Text('æŽ¢ç´¢ä¸åŒé£Žå‘³ï¼Œå‘çŽ°çƒ¹é¥ªæ–°çµæ„Ÿã€‚')
+          .fontSize(12)
+          .fontColor('#64748b')
+          .textAlign(TextAlign.Center)
+      }
+      .width('100%')
+      .padding({ top: 16 })
+
+      Scroll() {
+        Column() {
+          Text('æŒ‰èœç³»')
+            .fontSize(16)
+            .fontColor('#3b82f6')
+            .margin({ left: 16, right: 16, top: 12, bottom: 8 })
+
+          Grid() {
+            ForEach(this.cuisineTypeOptions, (ct: CuisineType) => {
+              GridItem() {
+                this.TagButton(this.getCuisineLabel(ct), () => { this.handleCuisineTap(ct); })
+              }
+            })
+          }
+          .columnsTemplate('1fr 1fr 1fr')
+          .rowsGap(12)
+          .columnsGap(12)
+          .width('100%')
+          .padding({ left: 16, right: 16 })
+
+          Text('æŒ‰é£Ÿæ')
+            .fontSize(16)
+            .fontColor('#3b82f6')
+            .margin({ left: 16, right: 16, top: 24, bottom: 8 })
+
+          Grid() {
+            ForEach(this.ingredientOptions, (ing: string) => {
+              GridItem() {
+                this.TagButton(ing, () => { this.navigateToSearchWithQuery(ing); })
+              }
+            })
+          }
+          .columnsTemplate('1fr 1fr 1fr')
+          .rowsGap(12)
+          .columnsGap(12)
+          .width('100%')
+          .padding({ left: 16, right: 16 })
+
+          Text('æŒ‰åœºæ™¯')
+            .fontSize(16)
+            .fontColor('#3b82f6')
+            .margin({ left: 16, right: 16, top: 24, bottom: 8 })
+
+          Grid() {
+            ForEach(this.sceneOptions, (sc: string) => {
+              GridItem() {
+                this.TagButton(sc, () => { this.navigateToSearchWithQuery(sc); })
+              }
+            })
+          }
+          .columnsTemplate('1fr 1fr 1fr')
+          .rowsGap(12)
+          .columnsGap(12)
+          .width('100%')
+          .padding({ left: 16, right: 16, bottom: 24 })
+        }
+      }
+      .layoutWeight(1)
+
+      Row() {
+        this.BottomNavItemImage('nav_home','ä¸»é¡µ', false, () => { try { router.pushUrl({ url: 'pages/Index', params: { tab: 'home' } }); } catch {} })
+        this.BottomNavItemImage('nav_category','åˆ†ç±»', true, () => { try { router.pushUrl({ url: 'pages/Index', params: { tab: 'category' } }); } catch {} })
+        this.BottomNavItemImage('nav_bookmark','æ”¶è—', false, () => { try { router.pushUrl({ url: 'pages/Index', params: { tab: 'favorites' } }); } catch {} })
+        this.BottomNavItemImage('nav_ramen','èœå“', false, () => { try { router.pushUrl({ url: 'pages/Index', params: { tab: 'recipes' } }); } catch {} })
+      }
+      .width('100%')
+      .height(80)
+      .linearGradient({ angle: 180, colors: [['#FFFFFF', 0], ['#F8FBFF', 1]] })
+      .opacity(0.92)
+      .border({ width: 1, color: '#333b82f6' })
+      .borderRadius({ topLeft: 16, topRight: 16 })
+      .shadow({ radius: 12, color: '#14000000', offsetX: 0, offsetY: -2 })
+      .padding({ left: 24, right: 24 })
+      .justifyContent(FlexAlign.SpaceBetween)
+      .alignItems(VerticalAlign.Center)
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#f0f5ff')
+  }
+
+  private getCuisineLabel(ct: CuisineType): string {
+    switch (ct) {
+      case CuisineType.SICHUAN: return 'å·èœ';
+      case CuisineType.CANTONESE: return 'ç²¤èœ';
+      case CuisineType.HUNAN: return 'æ¹˜èœ';
+      case CuisineType.SHANDONG: return 'é²èœ';
+      case CuisineType.JIANGSU: return 'è‹èœ';
+      case CuisineType.ZHEJIANG: return 'æµ™èœ';
+      default: return 'å…¶ä»–';
+    }
+  }
+
+  private navigateToSearchWithQuery(q: string) {
+    try { router.pushUrl({ url: 'pages/Search', params: { q } }); } catch {}
+  }
+
+  private handleCuisineTap(ct: CuisineType) {
+    const cuisine = this.cuisines.find(c => c.type === ct);
+    if (cuisine) {
+      this.navigateToRecipeList(cuisine);
+    }
+  }
+
+  private navigateToHome() {
+    try { router.pushUrl({ url: 'pages/Index' }); } catch {}
+  }
+
+  private navigateToFavorites() {
+    try { router.pushUrl({ url: 'pages/Favorites' }); } catch {}
+  }
+}
+ÀÔrD“¬@ohos.routerµ../model/CuisineModel½../service/CuisineDataServiceÔrE—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÃÙp hvigor_ignore_E:_devecostudio-windows-6.0.0.868_DevEco Studio_sdk_default_openharmony_ets_api_@ohos.router.d.tsAÃªoh-resolveÂEAÂÙID:\workspace\ideaproject\huawei\entry\src\main\ets\model\CuisineModel.etsAÃªoh-resolveÂEAÂÙQD:\workspace\ideaproject\huawei\entry\src\main\ets\service\CuisineDataService.etsAÃªoh-resolveÂ“ÔrF–§version¤fileªsourceRoot§sources¥names¨mappings®AllCuisines.js ‘¯AllCuisines.etsÜ¨˜”    ”  ”	  ”  ”  ”  %”3  <”4  =˜”   ” ”	 	” ” ”# #”ÌB ÌB”ÌC ÌC–”   ” ” ” ”! !”" "’” ” ‘”  ’”7 	”9 	!’”8 
+”< 
+"”” ,” 0”1 ÌB”3 ÌD‘”" .”” ” ” ” ”” ” ” ”! ”” ” ” ” ”” ” ” ”  ”” ” ” ” ”” ” ” ”  ‘”	 ž”! (”" )”& -”( .”, 2”. 3”2 7”4 8”7 ;”9 <”= Ì@”? ÌA”ÌC ÌE”ÌD ÌFž” #” $”" )”$ *”) /”+ 0”0 5”2 6”6 :”8 ;”< ?”> Ì@”ÌB ÌD”ÌC ÌE‘” "’” 		” 	’” 		” 	’” 
+	” 
+’” 
+	” 
+š” ” ” ”" (”$ *”) 7”+ 9”1 ÌH”3 ÌJ”8 Ì\’” ” 
+Ü ” ” 
+” 4” 4” 4” 4”! 4”# 4”% 4”' 4”, 4”. 4 ”0 4"”2 4$”5 4'”7 4)”8 4*”: 4,”Ì@ 42”ÌB 44”ÌC 45”ÌE 47ž” ” 
+” 5”" 5”# 5”) 5”* 5”+ 5”, 5”5 5'”6 5(”7 5)”8 5*”ÌC 55–” ” 
+” 6” 6”  6”" 6Ü ” ” 
+” 7” 7” 7” 7”! 7”# 7”) 7”* 7”+ 7”, 7”- 7”. 7 ”/ 7!”0 7"”1 7#”3 7%”8 7*”: 7,”ÌC 75”ÌE 77–” ” 
+” 8” 8
+” 8” 8–” ” 
+” 9” 9” 9” 9˜” ” 
+” :” :” :”- :”. : ”4 :&’” <” <›” <” <” =	” =”  =”# =”% =”( = ”, =$”1 =)”3 =+”” =-” =2” =4” =5“” =7” =8” =9’” <” <’” ” š” ” ” &” &” &” &”! &”# &”$ &”& &›” ” ” '” '” '” '” '”" '”& '!”+ '&”- '(”” '*” '/” '1” '2“” '4” '5” '6’” ” –” ” ” ” ” ” –” ” ” ” ” ” ž” ” ” ” ”  ”& !”' "”( #”) $”2 -”3 .”4 /”5 0”Ì@ ;–” ” ” ” ” ” ’” ” –”  ”  ”:  ”ÌF  ”ÌI   ”ÌT  +˜”  ”  ” !” !” !”$ !”% !”, !%–”  ”  ” "” "” "” "–”  ”  ” #” #” #” #ž”  ”  ” $” $” $”  $”! $”" $”# $”& $”' $ ”( $!”) $"”- $&’” ” ”” (” (
+” (” (–” (” (
+” )	” )” )” )˜” (” (
+” *	” *” *”& *”' *”- *%ž” (” (
+” +	” +” +”! +”" +”# +”$ +”- +%”. +&”/ +'”0 +(”9 +1›” (” (
+” ,	” ,” ,” ,” ,”! ,”% ,#”* ,(”, ,*”” ,,” ,1” ,3” ,4“” ,6” ,7” ,8’” (” (
+’” -” -	–” -” -	” .	” .” .” .–” -” -	” /	” /” /” /ž” -” -	” 0	” 0”  0”& 0”' 0 ”( 0!”) 0"”2 0+”3 0,”4 0-”5 0.”Ì@ 09š” -” -	” 1	” 1” 1” 1” 1” 1” 1”! 1›” -” -	” 2	” 2” 2” 2” 2”  2”$ 2#”) 2(”+ 2*”” 2,” 21” 23” 24“” 26” 27” 28’” -” -	’” ” 
+‘” ?’” ÌA” ÌA–” ÌB” ÌB” ÌB	” ÌB” ÌB” ÌB’” ÌC” ÌC”” ÌE
+”	 ÌE”
+ ÌE” ÌE’” ÌF” ÌF” ÌG” ÌG
+” ÌG” ÌG” ÌG”" ÌG”& ÌG ”' ÌG!”2 ÌG,”3 ÌG-”ÌA ÌG;”ÌC ÌG=”ÌD ÌG>‘”	 ÌH”” ÌH” ÌH” ÌH” ÌHš” ÌI” ÌI” ÌI” ÌI” ÌI”4 ÌI.”6 ÌI0”; ÌI5”< ÌI6”= ÌI7‘”	 ÌJ‘” ÌJ—” ÌK” ÌK
+” ÌK” ÌK” ÌK”" ÌK”# ÌK‘”	 ÌL’” ÌM” ÌM’” ÌO
+”
+ ÌO’” ÌP” ÌP–” ÌP
+” ÌP” ÌP” ÌP” ÌP” ÌP‘”	 ÌP“” ÌP” ÌP!” ÌP#’” ÌQ” ÌQ”” ÌS
+” ÌS” ÌS”  ÌS/’” ÌT” ÌT•” ÌU” ÌU” ÌU” ÌU” ÌU”” ÌV” ÌV” ÌV”' ÌV“” ÌW” ÌW” ÌW”” ÌX
+” ÌX” ÌX”$ ÌX‘” ÌY	“” ÌZ” ÌZ” ÌZ	‘”	 Ì[“” Ì[” Ì[” Ì[’” Ì\” Ì\–” Ì_” Ì_” Ì_” Ì_” Ì_” Ì_,’” Ì`” Ì`
+–” Ì`” Ì`
+” Ìg” Ìg
+” Ìg” Ìg–” Ì`” Ì`
+” Ìh” Ìh” Ìh” Ìh–” Ì`” Ì`
+” Ìi” Ìi” Ìi” Ìi–” Ì`” Ì`
+” Ìj”" Ìj”# Ìj”, Ìj–” Ì`” Ì`
+” Ìk” Ìk”  Ìk”" Ìkž” Ì`” Ì`
+” Ìl” Ìl” Ìl” Ìl”! Ìl”# Ìl”$ Ìl”& Ìl”+ Ìl”- Ìl”8 Ìl*”: Ìl,Ü ” Ì`” Ì`
+” Ìm” Ìm” Ìm” Ìm”" Ìm”$ Ìm”& Ìm”( Ìm”- Ìm”/ Ìm!”: Ìm,”< Ìm.”ÌC Ìm5”ÌE Ìm7”ÌF Ìm8”ÌH Ìm:”ÌO ÌmÌA”ÌQ ÌmÌC”ÌR ÌmÌD”ÌT ÌmÌF˜” Ì`” Ì`
+” Ìn”! Ìn”" Ìn”+ Ìn”, Ìn”2 Ìn$˜” Ì`” Ì`
+” Ìo” Ìo” Ìo”- Ìo”. Ìo ”4 Ìo&–” Ì`” Ì`
+” Ìp” Ìp” Ìp”  Ìp”” Ìa” Ìa
+” Ìa” Ìa–” Ìa” Ìa
+” Ìb	” Ìb” Ìb” Ìb–” Ìa” Ìa
+” Ìc	” Ìc” Ìc”$ Ìc˜” Ìa” Ìa
+” Ìd	” Ìd” Ìd”& Ìd”' Ìd”- Ìd%˜” Ìa” Ìa
+” Ìe	” Ìe” Ìe”$ Ìe”% Ìe”+ Ìe#’” Ìa” Ìa
+’” Ì`” Ì`
+‘” Ìq‘” Ìs’” Ìt” Ìt
+–” Ìt” Ìt
+” ÌÏ” ÌÏ
+” ÌÏ” ÌÏ–” Ìt” Ìt
+” ÌÐ” ÌÐ” ÌÐ”  ÌÐ–” Ìt” Ìt
+” ÌÑ”" ÌÑ”# ÌÑ”, ÌÑ’” Ìu” Ìu–” Ìu” Ìu” Ì€” Ì€” Ì€” Ì€š” Ìu” Ìu” Ì” Ì” Ì” Ì”  Ì”" Ì”$ Ì”& Ì”” Ìv” Ìv” Ìv” Ìv–” Ìv” Ìv” Ìw” Ìw” Ìw” Ìw–” Ìv” Ìv” Ìx” Ìx” Ìx”$ Ìx˜” Ìv” Ìv” Ìy” Ìy” Ìy”$ Ìy”% Ìy”+ Ìy%š” Ìv” Ìv” Ìz” Ìz” Ìz” Ìz”  Ìz”" Ìz”# Ìz”% Ìz’” Ìv” Ìv”” Ì{” Ì{” Ì{”) Ì{–” Ì{” Ì{” Ì|” Ì|” Ì|” Ì|–” Ì{” Ì{” Ì}” Ì}” Ì}”$ Ì}˜” Ì{” Ì{” Ì~” Ì~” Ì~”$ Ì~”% Ì~”+ Ì~%’” Ì{” Ì{’” Ìu” Ìu’” Ìƒ” Ìƒ–” Ìƒ” Ìƒ” Ì¼” Ì¼”  Ì¼”! Ì¼’” Ì„” Ì„”” Ì…
+” Ì…” Ì…” Ì…–” Ì…
+” Ì…” Ì†” Ì†” Ì†” Ì†–” Ì…
+” Ì…” Ì‡” Ì‡” Ì‡”$ Ì‡ Ü ” Ì…
+” Ì…” Ìˆ” Ìˆ” Ìˆ” Ìˆ” Ìˆ”  Ìˆ”" Ìˆ”$ Ìˆ ”) Ìˆ%”+ Ìˆ'”- Ìˆ)”/ Ìˆ+”2 Ìˆ.”4 Ìˆ0”6 Ìˆ2”8 Ìˆ4”> Ìˆ:”Ì@ Ìˆ<”ÌA Ìˆ=”ÌC Ìˆ?’” Ì…
+” Ì…’” ÌŠ
+” ÌŠ–” ÌŠ
+” ÌŠ” Ì‘”  Ì‘”! Ì‘”. Ì‘(–” ÌŠ
+” ÌŠ” Ì’” Ì’” Ì’” Ì’–” ÌŠ
+” ÌŠ” Ì“” Ì“” Ì“” Ì“–” ÌŠ
+” ÌŠ” Ì”” Ì”” Ì”” Ì”ž” ÌŠ
+” ÌŠ” Ì•” Ì•” Ì•” Ì•” Ì•”! Ì•”# Ì•”% Ì•”* Ì•$”, Ì•&”. Ì•(”0 Ì•*’” Ì‹” Ì‹Ü ” Ì” Ì” Ì”& Ì”2 Ì”6 Ì#”7 Ì$”ÌF Ì3”ÌG Ì4”ÌI Ì6”ÌJ Ì7”ÌL Ì9”ÌO Ì<”ÌQ Ì>”ÌT ÌÌA”ÌX ÌÌE”ÌY ÌÌF”Ìi ÌÌV”Ìj ÌÌW”Ìl ÌÌY”Ìm ÌÌZ”Ìn ÌÌ[”Ìo ÌÌ\”Ìp ÌÌ]”Ìq ÌÌ^’” ÌŒ”  ÌŒ””/ Ì‹”3 Ì‹”4 Ì‹”ÌF Ì‹+’” Ì‹” Ì‹’” ÌŠ
+” ÌŠ”” Ì—
+” Ì—” Ì—” Ì—–” Ì—
+” Ì—” Ì˜” Ì˜” Ì˜” Ì˜–” Ì—
+” Ì—” Ì™” Ì™” Ì™”$ Ì™ Ü ” Ì—
+” Ì—” Ìš” Ìš” Ìš” Ìš” Ìš”  Ìš”" Ìš”$ Ìš ”) Ìš%”+ Ìš'”- Ìš)”/ Ìš+”2 Ìš.”4 Ìš0”6 Ìš2”8 Ìš4”> Ìš:”Ì@ Ìš<”ÌA Ìš=”ÌC Ìš?’” Ì—
+” Ì—’” Ìœ
+” Ìœ–” Ìœ
+” Ìœ” Ì£”  Ì£”! Ì£”. Ì£(–” Ìœ
+” Ìœ” Ì¤” Ì¤” Ì¤” Ì¤–” Ìœ
+” Ìœ” Ì¥” Ì¥” Ì¥” Ì¥–” Ìœ
+” Ìœ” Ì¦” Ì¦” Ì¦” Ì¦ž” Ìœ
+” Ìœ” Ì§” Ì§” Ì§” Ì§” Ì§”! Ì§”# Ì§”% Ì§”* Ì§$”, Ì§&”. Ì§(”0 Ì§*’” Ì” ÌÜ ” ÌŸ” ÌŸ” ÌŸ”& ÌŸ”2 ÌŸ”5 ÌŸ"”7 ÌŸ$”: ÌŸ'”< ÌŸ)”? ÌŸ,”ÌC ÌŸ0”ÌD ÌŸ1”Ì] ÌŸÌJ”Ì^ ÌŸÌK”Ìa ÌŸÌN”Ìb ÌŸÌO”Ìc ÌŸÌP”Ìd ÌŸÌQ”Ìe ÌŸÌR”Ìf ÌŸÌS’” Ìž”  Ìž””/ Ì”3 Ì”4 Ì”ÌE Ì*’” Ì” Ì’” Ìœ
+” Ìœ”” Ì©
+” Ì©” Ì©” Ì©–” Ì©
+” Ì©” Ìª” Ìª” Ìª” Ìª–” Ì©
+” Ì©” Ì«” Ì«” Ì«”$ Ì« Ü ” Ì©
+” Ì©” Ì¬” Ì¬” Ì¬” Ì¬” Ì¬”  Ì¬”" Ì¬”$ Ì¬ ”) Ì¬%”+ Ì¬'”- Ì¬)”/ Ì¬+”2 Ì¬.”4 Ì¬0”6 Ì¬2”8 Ì¬4”> Ì¬:”Ì@ Ì¬<”ÌA Ì¬=”ÌC Ì¬?’” Ì©
+” Ì©’” Ì®
+” Ì®–” Ì®
+” Ì®” Ìµ”  Ìµ”! Ìµ”. Ìµ(–” Ì®
+” Ì®” Ì¶” Ì¶” Ì¶” Ì¶–” Ì®
+” Ì®” Ì·” Ì·” Ì·” Ì·–” Ì®
+” Ì®” Ì¸” Ì¸” Ì¸” Ì¸Ü ” Ì®
+” Ì®” Ì¹” Ì¹” Ì¹” Ì¹” Ì¹”! Ì¹”# Ì¹”% Ì¹”* Ì¹$”, Ì¹&”. Ì¹(”0 Ì¹*”6 Ì¹0”8 Ì¹2”: Ì¹4”< Ì¹6’” Ì¯” Ì¯Ü ” Ì±” Ì±” Ì±”& Ì±”2 Ì±”4 Ì±!”6 Ì±#”9 Ì±&”; Ì±(”> Ì±+”ÌB Ì±/”ÌC Ì±0”Ì\ Ì±ÌI”Ì] Ì±ÌJ”Ì_ Ì±ÌL”Ì` Ì±ÌM”Ìa Ì±ÌN”Ìb Ì±ÌO”Ìc Ì±ÌP”Ìd Ì±ÌQ’” Ì°”  Ì°””/ Ì¯”3 Ì¯”4 Ì¯”Ì@ Ì¯%’” Ì¯” Ì¯’” Ì®
+” Ì®’” Ì„” Ì„’” Ìƒ” Ìƒ’” Ì¾” Ì¾	–” Ì¾” Ì¾	” ÌÄ” ÌÄ” ÌÄ” ÌÄ–” Ì¾” Ì¾	” ÌÅ” ÌÅ” ÌÅ” ÌÅÜ ” Ì¾” Ì¾	” ÌÆ” ÌÆ” ÌÆ”! ÌÆ”& ÌÆ”( ÌÆ”+ ÌÆ"”- ÌÆ$”3 ÌÆ*”5 ÌÆ,”6 ÌÆ-”7 ÌÆ.”Ì@ ÌÆ7”ÌB ÌÆ9”ÌC ÌÆ:”ÌD ÌÆ;”ÌF ÌÆ=”ÌG ÌÆ>”ÌP ÌÆÌG”ÌR ÌÆÌI”ÌS ÌÆÌJ”ÌT ÌÆÌK”ÌU ÌÆÌL”ÌW ÌÆÌN–” Ì¾” Ì¾	” ÌÇ” ÌÇ” ÌÇ” ÌÇž” Ì¾” Ì¾	” ÌÈ” ÌÈ” ÌÈ” ÌÈ” ÌÈ”  ÌÈ”! ÌÈ”# ÌÈ”( ÌÈ”* ÌÈ!”5 ÌÈ,”7 ÌÈ.ž” Ì¾” Ì¾	” ÌÉ” ÌÉ” ÌÉ” ÌÉ”& ÌÉ”( ÌÉ”* ÌÉ!”, ÌÉ#”4 ÌÉ+”6 ÌÉ-”8 ÌÉ/”: ÌÉ1Ü ” Ì¾” Ì¾	” ÌÊ” ÌÊ” ÌÊ” ÌÊ” ÌÊ”! ÌÊ”# ÌÊ”% ÌÊ”* ÌÊ!”, ÌÊ#”7 ÌÊ.”9 ÌÊ0”Ì@ ÌÊ7”ÌB ÌÊ9”ÌC ÌÊ:”ÌE ÌÊ<”ÌL ÌÊÌC”ÌN ÌÊÌE”ÌO ÌÊÌF”ÌP ÌÊÌG”ÌR ÌÊÌIž” Ì¾” Ì¾	” ÌË” ÌË” ÌË” ÌË” ÌË”  ÌË”" ÌË”$ ÌË”) ÌË ”+ ÌË"”- ÌË$”/ ÌË&˜” Ì¾” Ì¾	” ÌÌ” ÌÌ” ÌÌ”( ÌÌ”) ÌÌ ”5 ÌÌ,˜” Ì¾” Ì¾	” ÌÍ” ÌÍ” ÌÍ”( ÌÍ”) ÌÍ ”/ ÌÍ&Ÿ” Ì¿” Ì¿” Ì¿” Ì¿”+ Ì¿ ”5 Ì¿*”7 Ì¿+”; Ì¿/”= Ì¿1”ÌB Ì¿6”ÌD Ì¿8”ÌG Ì¿;”ÌI Ì¿=”ÌL Ì¿Ì@”ÌP Ì¿ÌDÜ ” Ì¿ÌF” Ì¿ÌL” Ì¿ÌM” Ì¿ÌT” Ì¿ÌU” Ì¿ÌW”  Ì¿ÌZ”" Ì¿Ì\”/ Ì¿Ìi”1 Ì¿Ìk”7 Ì¿Ìq”9 Ì¿Ìs”; Ì¿Ìu”> Ì¿Ìx”Ì@ Ì¿Ìz”ÌF Ì¿Ì€”ÌH Ì¿Ì‚”ÌJ Ì¿Ì„”ÌK Ì¿Ì…”ÌL Ì¿Ì†‘”	 Ì¿Ìˆ–” Ì¿Ì‰” Ì¿Ì” Ì¿Ì‘” Ì¿Ì’” Ì¿Ì“” Ì¿Ì”Ÿ” ÌÀ” ÌÀ” ÌÀ” ÌÀ”+ ÌÀ ”9 ÌÀ.”; ÌÀ/”? ÌÀ3”ÌA ÌÀ5”ÌE ÌÀ9”ÌG ÌÀ;”ÌJ ÌÀ>”ÌL ÌÀÌ@”ÌO ÌÀÌC”ÌS ÌÀÌGÜ ” ÌÀÌI” ÌÀÌO” ÌÀÌP” ÌÀÌW” ÌÀÌX” ÌÀÌZ”  ÌÀÌ]”" ÌÀÌ_”/ ÌÀÌl”1 ÌÀÌn”7 ÌÀÌt”9 ÌÀÌv”; ÌÀÌx”> ÌÀÌ{”Ì@ ÌÀÌ}”ÌJ ÌÀÌ‡”ÌL ÌÀÌ‰”ÌN ÌÀÌ‹”ÌO ÌÀÌŒ”ÌP ÌÀÌ‘”	 ÌÀÌ–” ÌÀÌ” ÌÀÌ–” ÌÀÌ˜” ÌÀÌ™” ÌÀÌš” ÌÀÌ›Ÿ” ÌÁ” ÌÁ” ÌÁ” ÌÁ”+ ÌÁ ”9 ÌÁ.”; ÌÁ/”? ÌÁ3”ÌA ÌÁ5”ÌF ÌÁ:”ÌH ÌÁ<”ÌK ÌÁ?”ÌM ÌÁÌA”ÌP ÌÁÌD”ÌT ÌÁÌHÜ ” ÌÁÌJ” ÌÁÌP” ÌÁÌQ” ÌÁÌX” ÌÁÌY” ÌÁÌ[”  ÌÁÌ^”" ÌÁÌ`”/ ÌÁÌm”1 ÌÁÌo”7 ÌÁÌu”9 ÌÁÌw”; ÌÁÌy”> ÌÁÌ|”Ì@ ÌÁÌ~”ÌK ÌÁÌ‰”ÌM ÌÁÌ‹”ÌO ÌÁÌ”ÌP ÌÁÌŽ”ÌQ ÌÁÌ‘”	 ÌÁÌ‘–” ÌÁÌ’” ÌÁÌ˜” ÌÁÌš” ÌÁÌ›” ÌÁÌœ” ÌÁÌŸ” ÌÂ” ÌÂ” ÌÂ” ÌÂ”+ ÌÂ ”6 ÌÂ+”8 ÌÂ,”< ÌÂ0”> ÌÂ2”ÌC ÌÂ7”ÌE ÌÂ9”ÌH ÌÂ<”ÌJ ÌÂ>”ÌM ÌÂÌA”ÌQ ÌÂÌEÜ ” ÌÂÌG” ÌÂÌM” ÌÂÌN” ÌÂÌU” ÌÂÌV” ÌÂÌX”  ÌÂÌ[”" ÌÂÌ]”/ ÌÂÌj”1 ÌÂÌl”7 ÌÂÌr”9 ÌÂÌt”; ÌÂÌv”> ÌÂÌy”Ì@ ÌÂÌ{”ÌI ÌÂÌ„”ÌK ÌÂÌ†”ÌM ÌÂÌˆ”ÌN ÌÂÌ‰”ÌO ÌÂÌŠ‘”	 ÌÂÌŒ–” ÌÂÌ” ÌÂÌ“” ÌÂÌ•” ÌÂÌ–” ÌÂÌ—” ÌÂÌ˜’” Ì¾” Ì¾	’” Ìt” Ìt
+‘” ÌÒ”” ÌÔ
+” ÌÔ” ÌÔ” ÌÔ)”” ÌÕ” ÌÕ” ÌÕ” ÌÕš” ÌÖ” ÌÖ” ÌÖ” ÌÖ”$ ÌÖ”% ÌÖ”& ÌÖ ”- ÌÖ'”1 ÌÖ+”2 ÌÖ,š” Ì×” Ì×” Ì×” Ì×”& Ì× ”' Ì×!”( Ì×"”/ Ì×)”3 Ì×-”4 Ì×.š” ÌØ” ÌØ” ÌØ” ÌØ”" ÌØ”# ÌØ”$ ÌØ”+ ÌØ%”/ ÌØ)”0 ÌØ*š” ÌÙ” ÌÙ” ÌÙ” ÌÙ”% ÌÙ”& ÌÙ ”' ÌÙ!”. ÌÙ(”2 ÌÙ,”3 ÌÙ-š” ÌÚ” ÌÚ” ÌÚ” ÌÚ”$ ÌÚ”% ÌÚ”& ÌÚ ”- ÌÚ'”1 ÌÚ+”2 ÌÚ,š” ÌÛ” ÌÛ” ÌÛ” ÌÛ”% ÌÛ”& ÌÛ ”' ÌÛ!”. ÌÛ(”2 ÌÛ,”3 ÌÛ-—” ÌÜ” ÌÜ” ÌÜ” ÌÜ” ÌÜ”  ÌÜ”! ÌÜ‘”	 ÌÝ’” ÌÞ” ÌÞ”” Ìà
+” Ìà#” Ìà$” Ìà-’” Ìá” ÌáÜ ” Ìá
+” Ìá” Ìá” Ìá” Ìá” Ìá”  Ìá”" Ìá ”0 Ìá.”2 Ìá0”8 Ìá6”: Ìá8”< Ìá:”= Ìá;”? Ìá=”ÌA Ìá?”ÌB ÌáÌ@”ÌC ÌáÌA‘”	 ÌáÌC“” ÌáÌD” ÌáÌJ” ÌáÌL’” Ìâ” Ìâ”” Ìä
+” Ìä” Ìä” Ìä*Ü ” Ìå” Ìå
+” Ìå” Ìå” Ìå” Ìå”% Ìå!”& Ìå"”* Ìå&”+ Ìå'”, Ìå(”- Ìå)”/ Ìå+”0 Ìå,”1 Ìå-”2 Ìå.”6 Ìå2”; Ìå7”= Ìå9”> Ìå:”? Ìå;”” Ìæ” Ìæ” Ìæ” Ìæ˜” Ìç” Ìç
+” Ìç”% Ìç”& Ìç ”- Ìç'”. Ìç(”/ Ìç)‘”	 Ìè’” Ìé” Ìé’” Ìë
+” Ìë’” Ìì” Ììœ” Ìì
+” Ìì” Ìì” Ìì” Ìì” Ìì”  Ìì”" Ìì ”/ Ìì-”1 Ìì/”2 Ìì0”3 Ìì1‘”	 Ìì3“” Ìì4” Ìì:” Ìì<’” Ìí” Ìí’” Ìï
+” Ìï’” Ìð” Ìðœ” Ìð
+” Ìð” Ìð” Ìð” Ìð” Ìð”  Ìð”" Ìð ”3 Ìð1”5 Ìð3”6 Ìð4”7 Ìð5‘”	 Ìð7“” Ìð8” Ìð>” ÌðÌ@’” Ìñ” ÌñÔrG–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜ±‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
+ ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  ÌŽ ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ìž ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ‘”  Ì¶ ‘”  Ì· ‘”  Ì¸ ‘”  Ì¹ ‘”  Ìº ‘”  Ì» ‘”  Ì¼ ‘”  Ì½ ‘”  Ì¾ ‘”  Ì¿ ‘”  ÌÀ ‘”  ÌÁ ‘”  ÌÂ ‘”  ÌÃ ‘”  ÌÄ ‘”  ÌÅ ‘”  ÌÆ ‘”  ÌÇ ‘”  ÌÈ ‘”  ÌÉ ‘”  ÌÊ ‘”  ÌË ‘”  ÌÌ ‘”  ÌÍ ‘”  ÌÎ ‘”  ÌÏ ‘”  ÌÐ ‘”  ÌÑ ‘”  ÌÒ ‘”  ÌÓ ‘”  ÌÔ ‘”  ÌÕ ‘”  ÌÖ ‘”  Ì× ‘”  ÌØ ‘”  ÌÙ ‘”  ÌÚ ‘”  ÌÛ ‘”  ÌÜ ‘”  ÌÝ ‘”  ÌÞ ‘”  Ìß ‘”  Ìà ‘”  Ìá ‘”  Ìâ ‘”  Ìã ‘”  Ìä ‘”  Ìå ‘”  Ìæ ‘”  Ìç ‘”  Ìè ‘”  Ìé ‘”  Ìê ‘”  Ìë ‘”  Ìì ‘”  Ìí ‘”  Ìî ‘”  Ìï ‘”  Ìð ‘”  Ìñ ‘”  Ìò ‘”  Ìó ‘”  Ìô ‘”  Ìõ ‘”  Ìö ‘”  Ì÷ ‘”  Ìø ‘”  Ìù ‘”  Ìú ‘”  Ìû ‘”  Ìü ‘”  Ìý ‘”  Ìþ ‘”  Ìÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  ÍŽ ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Íž ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ‘”  Í© ‘”  Íª ‘”  Í« ‘”  Í¬ ‘”  Í­ ‘”  Í® ‘”  Í¯ ‘”  Í° ÔrH’§missing¦pluginÃ¦genAbcÂÔ  ÔrI”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache“ÔrJ•¤type¥start£endªspecifiers¦source±ImportDeclarationÌ€Ì´‘ÔrK•¤type¥start£end¨imported¥local¯ImportSpecifierÌ‰Ì”ÔrL”¤type¥start£end¤nameªIdentifierÌ‰Ì”«CuisineTypeLªIdentifierÌ‰Ì”«CuisineTypeÔrM•¤type¥start£end¥value£raw§LiteralÌœÌ³µ../model/CuisineModel·'../model/CuisineModel'J±ImportDeclarationÌ¶Ìù‘K¯ImportSpecifierÌ¿ÌÑLªIdentifierÌ¿ÌÑ²CuisineDataServiceLªIdentifierÌ¿ÌÑ²CuisineDataServiceM§LiteralÌÙÌø½../service/CuisineDataService¿'../service/CuisineDataService'J±ImportDeclarationÌûÍ‘ÔrN”¤type¥start£end¥local¶ImportDefaultSpecifierÍÍLªIdentifierÍÍ¦routerM§LiteralÍÍ¬@ohos.router®'@ohos.router'

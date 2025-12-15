@@ -1,0 +1,1061 @@
+Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚG¸import { CuisineType } from '../model/CuisineModel';
+// =============================================================================
+// 1. ç²¾é€‰é™æ€æ•°æ® (ä¿ç•™å¹¶ä¼˜åŒ–åŸæœ‰é«˜è´¨é‡æ•°æ®)
+// =============================================================================
+export const RECIPES_BASE = [
+    // å·èœ
+    {
+        id: '1',
+        name: 'éº»å©†è±†è…',
+        cuisineType: CuisineType.SICHUAN,
+        description: 'ç»å…¸å·èœï¼Œéº»è¾£é²œé¦™ï¼Œè±†è…å«©æ»‘å…¥å‘³ã€‚',
+        image: 'ğŸ§ˆ',
+        cookingTime: 20,
+        difficulty: 'easy',
+        ingredients: ['è±†è…', 'ç‰›è‚‰æœ«', 'è±†ç“£é…±', 'èŠ±æ¤’', 'è‘±èŠ±'],
+        steps: [
+            'è±†è…åˆ‡å—ï¼Œç”¨å¼€æ°´ç„¯ä¸€ä¸‹å»é™¤è±†è…¥å‘³',
+            'çƒ­é”…ä¸‹æ²¹ï¼Œçˆ†ç‚’ç‰›è‚‰æœ«è‡³å˜è‰²',
+            'åŠ å…¥è±†ç“£é…±ç‚’å‡ºçº¢æ²¹',
+            'ä¸‹è±†è…å—ï¼ŒåŠ å°‘é‡æ°´å’Œè°ƒæ–™ç‚–ç…®3åˆ†é’Ÿ',
+            'å‹¾èŠ¡æ”¶æ±ï¼Œæ’’ä¸ŠèŠ±æ¤’ç²‰å’Œè‘±èŠ±å³å¯å‡ºé”…'
+        ],
+        nutrition: { calories: 280, protein: 15, carbs: 12, fat: 18 },
+        tags: ['éº»è¾£', 'ä¸‹é¥­', 'ç»å…¸', 'å®¶å¸¸èœ']
+    },
+    {
+        id: '2',
+        name: 'å®«ä¿é¸¡ä¸',
+        cuisineType: CuisineType.SICHUAN,
+        description: 'é…¸ç”œå¾®è¾£ï¼ŒèŠ±ç”Ÿé…¥è„†ï¼Œé¸¡è‚‰å«©æ»‘ã€‚',
+        image: 'ğŸ—',
+        cookingTime: 25,
+        difficulty: 'medium',
+        ingredients: ['é¸¡èƒ¸è‚‰', 'èŠ±ç”Ÿç±³', 'å¹²è¾£æ¤’', 'èŠ±æ¤’', 'è‘±æ®µ'],
+        steps: [
+            'é¸¡è‚‰åˆ‡ä¸ï¼Œç”¨æ–™é…’ã€æ·€ç²‰è…Œåˆ¶15åˆ†é’Ÿ',
+            'èŠ±ç”Ÿç±³ç‚¸è‡³é‡‘é»„é…¥è„†å¤‡ç”¨',
+            'çƒ­é”…å‡‰æ²¹ï¼Œçˆ†ç‚’é¸¡ä¸è‡³å˜è‰²ç››å‡º',
+            'é”…ç•™åº•æ²¹ï¼Œç‚’é¦™å¹²è¾£æ¤’å’ŒèŠ±æ¤’',
+            'å€’å…¥é¸¡ä¸å’Œè°ƒå¥½çš„å®«ä¿æ±ï¼ˆç³–é†‹ç›é…±æ²¹ï¼‰',
+            'æœ€ååŠ å…¥èŠ±ç”Ÿç±³å¿«é€Ÿç¿»ç‚’å‡åŒ€'
+        ],
+        nutrition: { calories: 320, protein: 25, carbs: 15, fat: 20 },
+        tags: ['é…¸ç”œ', 'ä¸‹é…’', 'ç»å…¸']
+    },
+    {
+        id: '11',
+        name: 'æ°´ç…®é±¼',
+        cuisineType: CuisineType.SICHUAN,
+        description: 'é±¼è‚‰å£æ„Ÿæ»‘å«©ï¼Œæ²¹è€Œä¸è…»ï¼Œæ»¡ç›®è¾£æ¤’çº¢äº®å…»çœ¼ã€‚',
+        image: 'ğŸŸ',
+        cookingTime: 35,
+        difficulty: 'hard',
+        ingredients: ['è‰é±¼', 'è±†èŠ½', 'ç™½èœ', 'è±†ç“£é…±', 'èŠ±æ¤’', 'å¹²è¾£æ¤’'],
+        steps: [
+            'è‰é±¼ç‰‡æˆè–„ç‰‡ï¼Œç”¨è›‹æ¸…å’Œæ·€ç²‰è…Œåˆ¶',
+            'è±†èŠ½å’Œç™½èœç„¯æ°´æ–­ç”Ÿï¼Œé“ºåœ¨ç›†åº•',
+            'çƒ­é”…çˆ†ç‚’è±†ç“£é…±å‡ºçº¢æ²¹ï¼ŒåŠ æ°´ç…®å¼€',
+            'ä¸‹é±¼ç‰‡ç…®2åˆ†é’Ÿè‡³ç†Ÿ',
+            'å€’å…¥ç›†ä¸­ï¼Œæ’’å¤§é‡è¾£æ¤’èŠ±æ¤’ï¼Œæ·‹ä¸Šæ»šçƒ«çƒ­æ²¹æ¿€å‘é¦™å‘³'
+        ],
+        nutrition: { calories: 350, protein: 30, carbs: 8, fat: 22 },
+        tags: ['éº»è¾£', 'é²œå«©', 'èšé¤ç¡¬èœ']
+    },
+    {
+        id: '12',
+        name: 'å›é”…è‚‰',
+        cuisineType: CuisineType.SICHUAN,
+        description: 'è‰²æ³½çº¢äº®ï¼Œè‚¥è€Œä¸è…»ï¼Œå·èœä¹‹é¦–ã€‚',
+        image: 'ğŸ¥“',
+        cookingTime: 30,
+        difficulty: 'medium',
+        ingredients: ['äº”èŠ±è‚‰', 'é’æ¤’', 'è’œè‹—', 'è±†ç“£é…±', 'ç”œé¢é…±'],
+        steps: [
+            'äº”èŠ±è‚‰æ•´å—å†·æ°´ä¸‹é”…ï¼Œç…®è‡³å…«æˆç†Ÿ',
+            'æ™¾å‡‰ååˆ‡æˆè–„ç‰‡ï¼ˆç¯ç›çªçŠ¶ï¼‰',
+            'é’æ¤’åˆ‡å—ï¼Œè’œè‹—åˆ‡æ®µ',
+            'çƒ­é”…ä¸‹è‚‰ç‰‡ç…¸ç‚’å‡ºæ²¹ï¼ˆèµ·ç¯ç›çªï¼‰',
+            'åŠ è±†ç“£é…±å’Œç”œé¢é…±ç‚’åŒ€ï¼Œä¸‹è”¬èœç‚’æ–­ç”Ÿå³å¯'
+        ],
+        nutrition: { calories: 420, protein: 18, carbs: 10, fat: 35 },
+        tags: ['é¦™è¾£', 'ä¸‹é¥­', 'ç»å…¸']
+    },
+    {
+        id: '13',
+        name: 'å¤«å¦»è‚ºç‰‡',
+        cuisineType: CuisineType.SICHUAN,
+        description: 'è‰²æ³½çº¢äº®ï¼Œè´¨åœ°è½¯å«©ï¼Œå£å‘³éº»è¾£æµ“é¦™ã€‚',
+        image: 'ğŸ¥©',
+        cookingTime: 40,
+        difficulty: 'medium',
+        ingredients: ['ç‰›è‚‰', 'ç‰›èˆŒ', 'ç‰›è‚š', 'èŠ±æ¤’æ²¹', 'è¾£æ¤’æ²¹', 'èŠ±ç”Ÿç¢'],
+        steps: [
+            'ç‰›è‚‰ç‰›èˆŒç‰›è‚šåˆ†åˆ«åŠ é¦™æ–™å¤åˆ¶æˆç†Ÿ',
+            'æ™¾å‡‰ååˆ‡æˆè–„ä¸”å¤§çš„ç‰‡',
+            'è°ƒåˆ¶ç§˜åˆ¶çº¢æ²¹æ±æ–™ï¼ˆçº¢æ²¹ã€èŠ±æ¤’ç²‰ã€é…±æ²¹ç­‰ï¼‰',
+            'å°†è‚‰ç‰‡æ‘†ç›˜ï¼Œæ·‹ä¸Šæ±æ–™',
+            'æ’’ä¸ŠèŠ±ç”Ÿç¢ã€èŠéº»å’Œé¦™èœ'
+        ],
+        nutrition: { calories: 380, protein: 28, carbs: 5, fat: 28 },
+        tags: ['éº»è¾£', 'å‡‰èœ', 'ä¸‹é…’']
+    },
+    {
+        id: '14',
+        name: 'é±¼é¦™è‚‰ä¸',
+        cuisineType: CuisineType.SICHUAN,
+        description: 'å’¸ç”œé…¸è¾£å…¼å¤‡ï¼Œè‘±å§œè’œå‘³æµ“éƒï¼Œæ²¡æœ‰é±¼çš„é±¼é¦™èœã€‚',
+        image: 'ğŸ–',
+        cookingTime: 25,
+        difficulty: 'medium',
+        ingredients: ['çŒªè‚‰ä¸', 'å†¬ç¬‹ä¸', 'æœ¨è€³ä¸', 'æ³¡æ¤’', 'ç³–', 'é†‹'],
+        steps: [
+            'è‚‰ä¸ç”¨æ·€ç²‰å’Œæ–™é…’è…Œåˆ¶ä¸Šæµ†',
+            'è°ƒåˆ¶é±¼é¦™æ±ï¼ˆç³–é†‹æ¯”ä¾‹å…³é”®ï¼‰',
+            'çƒ­é”…å‡‰æ²¹æ»‘ç‚’è‚‰ä¸ç››èµ·',
+            'çˆ†ç‚’æ³¡æ¤’å‡ºçº¢æ²¹å’Œé¦™å‘³',
+            'ä¸‹é…èœç‚’æ–­ç”Ÿï¼Œå›é”…è‚‰ä¸ï¼Œå€’å…¥é±¼é¦™æ±å¿«é€Ÿç¿»ç‚’'
+        ],
+        nutrition: { calories: 300, protein: 22, carbs: 12, fat: 18 },
+        tags: ['é±¼é¦™', 'ä¸‹é¥­', 'ç»å…¸']
+    }
+];
+export const RECIPES_NEW = [
+    // ç²¤èœ
+    {
+        id: '100',
+        name: 'å—ä¹³äº”èŠ±è‚‰',
+        cuisineType: CuisineType.CANTONESE,
+        description: 'è‰²æ³½çº¢äº®ã€è‚¥è€Œä¸è…»ï¼Œå—ä¹³é¦™æ°”æµ“éƒã€‚',
+        image: 'ğŸ¥“',
+        cookingTime: 60,
+        difficulty: 'medium',
+        ingredients: ['äº”èŠ±è‚‰', 'å—ä¹³', 'å†°ç³–', 'æ–™é…’', 'ç”ŸæŠ½'],
+        steps: ['äº”èŠ±è‚‰ç„¯æ°´åˆ‡å—', 'ç‚’ç³–è‰²ä¸Šè‰²', 'åŠ å…¥å—ä¹³ä¸è°ƒæ–™ç„–ç…®40åˆ†é’Ÿè‡³è½¯çƒ‚'],
+        nutrition: { calories: 520, protein: 20, carbs: 18, fat: 36 },
+        tags: ['ç¡¬èœ', 'å®¶å¸¸', 'ç²¤èœ']
+    },
+    {
+        id: '101',
+        name: 'å—ç“œè’¸æ’éª¨',
+        cuisineType: CuisineType.CANTONESE,
+        description: 'æ¸…ç”œèåˆè±†è±‰é¦™ï¼Œè’¸åˆ¶æœ€å¤§ç¨‹åº¦ä¿ç•™åŸæ±åŸå‘³ã€‚',
+        image: 'ğŸ–',
+        cookingTime: 35,
+        difficulty: 'easy',
+        ingredients: ['æ’éª¨', 'å—ç“œ', 'è±†è±‰', 'è‘±å§œ', 'ç›'],
+        steps: ['æ’éª¨ç”¨è±†è±‰ã€ç”Ÿç²‰ã€æ²¹è…Œåˆ¶10åˆ†é’Ÿ', 'å—ç“œåˆ‡ç‰‡å«åœ¨ç›˜åº•', 'æ‘†ä¸Šæ’éª¨ï¼Œä¸Šé”…å¤§ç«è’¸25åˆ†é’Ÿ'],
+        nutrition: { calories: 380, protein: 24, carbs: 22, fat: 18 },
+        tags: ['è’¸èœ', 'å®¶å¸¸', 'æ¸…ç”œ', 'å¥åº·']
+    },
+    {
+        id: '102',
+        name: 'ç•ªèŒ„ç‰›è…©',
+        cuisineType: CuisineType.CANTONESE,
+        description: 'ç‰›è…©è½¯çƒ‚ã€æ±¤æ±é…¸ç”œå¼€èƒƒï¼Œæ‹Œé¥­ä¸€ç»ã€‚',
+        image: 'ğŸ¥©',
+        cookingTime: 90,
+        difficulty: 'medium',
+        ingredients: ['ç‰›è…©', 'ç•ªèŒ„', 'æ´‹è‘±', 'ç•ªèŒ„é…±', 'ç›'],
+        steps: ['ç‰›è…©å†·æ°´ç„¯æ°´å»è…¥', 'ç‚’é¦™æ´‹è‘±å’Œç•ªèŒ„å—', 'åŠ å…¥ç‰›è…©å’Œå¼€æ°´ç‚–ç…®1.5å°æ—¶', 'å‡ºé”…å‰åŠ ç›è°ƒå‘³'],
+        nutrition: { calories: 420, protein: 28, carbs: 20, fat: 22 },
+        tags: ['ç‚–èœ', 'å®¶å¸¸', 'ç•ªèŒ„']
+    },
+    {
+        id: '107',
+        name: 'è—œéº¦é¸¡èƒ¸æ²™æ‹‰',
+        cuisineType: CuisineType.LIGHT,
+        description: 'å½©è™¹è¥å…»ç¢—ï¼Œ10åˆ†é’Ÿå®Œæˆ',
+        image: 'ğŸ¥—',
+        cookingTime: 10,
+        difficulty: 'easy',
+        ingredients: ['ä¸‰è‰²è—œéº¦', 'é¸¡èƒ¸è‚‰', 'è¥¿å…°èŠ±', 'å½©æ¤’', 'æ²¹é†‹æ±'],
+        steps: ['ç…é¸¡èƒ¸åˆ‡ç‰‡', 'è—œéº¦ä¸è”¬èœæ‹ŒåŒ€', 'æ·‹æ²¹é†‹æ±'],
+        nutrition: { calories: 320, protein: 28, carbs: 28, fat: 10 },
+        tags: ['ä½è„‚', 'ä½å¡', 'æ²™æ‹‰']
+    },
+    {
+        id: '108',
+        name: 'è±†è…èŒè‡ç…²',
+        cuisineType: CuisineType.LIGHT,
+        description: 'é²œå‘³ä¸å«©æ»‘ç»“åˆï¼Œæ— éœ€é¸¡ç²¾ä¹Ÿå¾ˆé²œ',
+        image: 'ğŸ²',
+        cookingTime: 25,
+        difficulty: 'easy',
+        ingredients: ['åŒ—è±†è…', 'é¦™è‡', 'é‡‘é’ˆè‡', 'è‘±å§œ', 'ç›'],
+        steps: ['ç…¸é¦™èŒè‡', 'åŠ å…¥è±†è…ä¸é«˜æ±¤', 'å°ç«ç…®è‡³å…¥å‘³'],
+        nutrition: { calories: 260, protein: 18, carbs: 16, fat: 12 },
+        tags: ['æ¸…æ·¡', 'èŒè‡', 'å®¶å¸¸']
+    },
+    {
+        id: '109',
+        name: 'ç‡•éº¦é²œè™¾é¥¼',
+        cuisineType: CuisineType.LIGHT,
+        description: 'å¤–è„†é‡Œå«©ï¼Œæ—©é¤ä¼˜é€‰',
+        image: 'ğŸ¤',
+        cookingTime: 20,
+        difficulty: 'easy',
+        ingredients: ['è™¾ä»', 'ç‡•éº¦', 'é¸¡è›‹', 'ç›', 'é»‘èƒ¡æ¤’'],
+        steps: ['è™¾ä»åˆ‡ç¢ä¸ç‡•éº¦æ‹ŒåŒ€', 'æˆå‹ç…è‡³ä¸¤é¢é‡‘é»„'],
+        nutrition: { calories: 280, protein: 22, carbs: 22, fat: 8 },
+        tags: ['é«˜è›‹ç™½', 'æ—©é¤', 'ä½è„‚']
+    },
+    {
+        id: '117',
+        name: 'ä½GIå¥—é¤ï¼ˆæ¸…è’¸é±¼+ç³™ç±³é¥­+å‡‰æ‹Œé¸¡ä¸ï¼‰',
+        cuisineType: CuisineType.LIGHT,
+        description: 'ä½GIç¢³æ°´æ­é…ä¼˜è´¨è›‹ç™½ï¼Œè¡€ç³–æ›´ç¨³å®š',
+        image: 'ğŸ¥—',
+        cookingTime: 40,
+        difficulty: 'easy',
+        ingredients: ['é±¼', 'ç³™ç±³', 'é¸¡èƒ¸è‚‰', 'è”¬èœ', 'è°ƒå‘³æ–™'],
+        steps: ['è’¸é±¼ä¿ç•™åŸå‘³', 'ç…®ç³™ç±³é¥­', 'é¸¡ä¸å‡‰æ‹Œé…è”¬èœ'],
+        nutrition: { calories: 520, protein: 36, carbs: 60, fat: 10 },
+        tags: ['ä½GI', 'ç³–å°¿ç—…å‹å¥½', 'å¥—é¤']
+    },
+    {
+        id: '118',
+        name: 'ä½GIå¥—é¤ï¼ˆèéº¦é¢+ç•ªèŒ„ç‚’è›‹ï¼‰',
+        cuisineType: CuisineType.LIGHT,
+        description: 'èéº¦é¢å‡ç³–æŒ‡æ•°ä½ï¼Œæ­é…ç•ªèŒ„è¡¥ç»´ç”Ÿç´ ',
+        image: 'ğŸ¥—',
+        cookingTime: 20,
+        difficulty: 'easy',
+        ingredients: ['èéº¦é¢', 'ç•ªèŒ„', 'é¸¡è›‹', 'è‘±èŠ±', 'ç›'],
+        steps: ['ç…®èéº¦é¢', 'ç•ªèŒ„ç‚’è›‹', 'æ­é…é£Ÿç”¨'],
+        nutrition: { calories: 420, protein: 20, carbs: 62, fat: 10 },
+        tags: ['ä½GI', 'è½»é£Ÿ', 'å¥—é¤']
+    },
+    {
+        id: '119',
+        name: 'ç”µè„‘æ“ä½œå‘˜æŠ¤çœ¼é¤',
+        cuisineType: CuisineType.LIGHT,
+        description: 'æ ¸æ¡ƒèŠ¹èœä¸æ¸æç‰›è‚‰ï¼Œå¯Œå«ç»´Aä¸æŠ—æ°§åŒ–',
+        image: 'ğŸ¥—',
+        cookingTime: 30,
+        difficulty: 'easy',
+        ingredients: ['æ ¸æ¡ƒ', 'èŠ¹èœ', 'ç‰›è‚‰', 'æ¸æ', 'è°ƒå‘³æ–™'],
+        steps: ['æ ¸æ¡ƒä»æ‹ŒèŠ¹èœ', 'æ¸æç‚–ç‰›è‚‰'],
+        nutrition: { calories: 520, protein: 28, carbs: 30, fat: 24 },
+        tags: ['æŠ¤çœ¼', 'æŠ—æ°§åŒ–', 'åœºæ™¯é¤']
+    },
+    {
+        id: '120',
+        name: 'é«˜æ¸©ä½œä¸šè€…è§£æš‘é¤',
+        cuisineType: CuisineType.LIGHT,
+        description: 'èµ¤å°è±†ç²¥ä¸å‡‰æ‹Œæµ·èœ‡å¤´ï¼Œæ¸…çƒ­åˆ©æ¹¿',
+        image: 'ğŸ¥¤',
+        cookingTime: 40,
+        difficulty: 'easy',
+        ingredients: ['èµ¤å°è±†', 'æµ·èœ‡å¤´', 'é»„ç“œ', 'è’œ', 'é†‹'],
+        steps: ['ç…®èµ¤å°è±†æˆç²¥', 'æµ·èœ‡å¤´å‡‰æ‹Œå…¥å‘³'],
+        nutrition: { calories: 360, protein: 18, carbs: 52, fat: 6 },
+        tags: ['è§£æš‘', 'åˆ©æ¹¿', 'åœºæ™¯é¤']
+    }
+];
+export const FALLBACK_SNACKS = [
+    {
+        id: '9001',
+        name: 'é¦™è„†è–¯æ¡',
+        cuisineType: CuisineType.SNACKS,
+        description: 'å¤–é…¥é‡Œå«©ï¼Œé‡‘é»„è¯±äººï¼Œè¿½å‰§å¿…å¤‡ã€‚',
+        image: 'ğŸŸ',
+        cookingTime: 15,
+        difficulty: 'easy',
+        ingredients: ['åœŸè±†', 'æ²¹', 'ç›', 'ç•ªèŒ„é…±'],
+        steps: ['åœŸè±†åˆ‡æ¡ï¼Œæ´—å»æ·€ç²‰', 'æ²¹æ¸©å…­æˆçƒ­ä¸‹é”…ç‚¸è‡³å®šå‹', 'å¤ç‚¸ä¸€æ¬¡è‡³é‡‘é»„é…¥è„†'],
+        nutrition: { calories: 220, protein: 4, carbs: 30, fat: 10 },
+        tags: ['é›¶é£Ÿ', 'å¿«æ‰‹', 'ç‚¸ç‰©']
+    },
+    {
+        id: '9002',
+        name: 'é¦™ç…å¹´ç³•',
+        cuisineType: CuisineType.SNACKS,
+        description: 'å¤–ç„¦å†…ç³¯ï¼Œå¯ç”œå¯å’¸ã€‚',
+        image: 'ğŸ˜',
+        cookingTime: 10,
+        difficulty: 'easy',
+        ingredients: ['å¹´ç³•', 'æ²¹', 'çº¢ç³–/é…±æ²¹'],
+        steps: ['å¹³åº•é”…åˆ·æ²¹', 'æ”¾å…¥å¹´ç³•å°ç«æ…¢ç…', 'ç…è‡³ä¸¤é¢é‡‘é»„é¼“èµ·', 'åˆ·ä¸Šå–œæ¬¢çš„é…±æ–™'],
+        nutrition: { calories: 180, protein: 3, carbs: 32, fat: 4 },
+        tags: ['å°åƒ', 'å®¶å¸¸']
+    },
+    {
+        id: '9003',
+        name: 'é¸¡ç±³èŠ±',
+        cuisineType: CuisineType.SNACKS,
+        description: 'ä¸€å£ä¸€ä¸ªï¼Œå«©æ»‘å¤šæ±ã€‚',
+        image: 'ğŸ—',
+        cookingTime: 20,
+        difficulty: 'easy',
+        ingredients: ['é¸¡èƒ¸è‚‰', 'æ·€ç²‰', 'é¸¡è›‹', 'é¢åŒ…ç³ '],
+        steps: ['é¸¡è‚‰åˆ‡å°å—è…Œåˆ¶', 'è£¹ä¸Šæ·€ç²‰ã€è›‹æ¶²ã€é¢åŒ…ç³ ', 'æ²¹ç‚¸è‡³é‡‘é»„'],
+        nutrition: { calories: 260, protein: 20, carbs: 14, fat: 12 },
+        tags: ['é›¶é£Ÿ', 'ç‚¸ç‰©', 'å„¿ç«¥å–œçˆ±']
+    }
+];
+export const FALLBACK_DRINKS = [
+    {
+        id: '9101',
+        name: 'åŸå‘³å¥¶èŒ¶',
+        cuisineType: CuisineType.DRINKS,
+        description: 'èŒ¶é¦™å¥¶é¦™å®Œç¾èåˆï¼Œæ¸©æš–åˆåã€‚',
+        image: 'ğŸ§‹',
+        cookingTime: 8,
+        difficulty: 'easy',
+        ingredients: ['çº¢èŒ¶åŒ…', 'çº¯ç‰›å¥¶', 'ç³–'],
+        steps: ['ç…®æ²¸çº¢èŒ¶æ°´', 'åŠ å…¥ç‰›å¥¶å°ç«ç…®çƒ­', 'æŒ‰å£å‘³åŠ ç³–æ…æ‹Œ'],
+        nutrition: { calories: 180, protein: 6, carbs: 20, fat: 6 },
+        tags: ['é¥®å“', 'å¥¶èŒ¶', 'ä¸‹åˆèŒ¶']
+    },
+    {
+        id: '9102',
+        name: 'çç å¥¶èŒ¶',
+        cuisineType: CuisineType.DRINKS,
+        description: 'Qå¼¹çç ï¼Œç»å…¸å°å¼é£å‘³ã€‚',
+        image: 'ğŸ¥¤',
+        cookingTime: 15,
+        difficulty: 'medium',
+        ingredients: ['çº¢èŒ¶', 'ç‰›å¥¶', 'çç ï¼ˆæœ¨è–¯ç²‰åœ†ï¼‰', 'é»‘ç³–'],
+        steps: ['ç…®ç†Ÿçç å¹¶è¿‡å‡‰æ°´', 'åˆ¶ä½œå¥¶èŒ¶åº•', 'æ¯åº•æ”¾å…¥çç ï¼Œå€’å…¥å¥¶èŒ¶'],
+        nutrition: { calories: 220, protein: 6, carbs: 35, fat: 5 },
+        tags: ['é¥®å“', 'å¥¶èŒ¶']
+    },
+    {
+        id: '9103',
+        name: 'èœœæ¡ƒæ°”æ³¡æ°´',
+        cuisineType: CuisineType.DRINKS,
+        description: 'ç²‰å«©é«˜é¢œå€¼ï¼Œæ¸…çˆ½è§£è…»ã€‚',
+        image: 'ğŸ‘',
+        cookingTime: 5,
+        difficulty: 'easy',
+        ingredients: ['æ°”æ³¡æ°´', 'èœœæ¡ƒé…±', 'å†°å—', 'è–„è·å¶'],
+        steps: ['æ¯ä¸­åŠ å…¥èœœæ¡ƒé…±', 'åŠ æ»¡å†°å—', 'ç¼“ç¼“å€’å…¥æ°”æ³¡æ°´', 'è£…é¥°è–„è·å¶'],
+        nutrition: { calories: 60, protein: 0, carbs: 15, fat: 0 },
+        tags: ['é¥®å“', 'æ¸…çˆ½', 'å¤æ—¥']
+    }
+];
+// =============================================================================
+// 2. è‡ªåŠ¨åŒ–æ•°æ®ç”Ÿæˆå™¨ (ç”¨äºè¡¥è¶³ 500+ é“èœå“)
+// =============================================================================
+// è¯åº“é…ç½®
+const ADJECTIVES = ['ç§˜åˆ¶', 'å®¶å¸¸', 'æå“', 'é²œé¦™', 'è„†çš®', 'çº¢çƒ§', 'æ¸…è’¸', 'çˆ†ç‚’', 'é¦™ç…', 'ç‰¹å¼', 'å¤æ³•', 'æ‹›ç‰Œ'];
+const MAIN_INGREDIENTS = ['ç‰›è‚‰', 'çŒªè‚‰', 'ç¾Šè‚‰', 'é¸¡è‚‰', 'é¸­è‚‰', 'è±†è…', 'åœŸè±†', 'èŒ„å­', 'ç™½èœ', 'èåœ', 'è™¾ä»', 'é²ˆé±¼', 'æ’éª¨'];
+const SUFFIXES = ['ç…²', 'é”…', 'æ±¤', 'é¢', 'é¥­', 'å°ç‚’', 'å¤§é¤', 'æ‹¼ç›˜', 'å·', 'ç‰‡', 'ä¸', 'ä¸'];
+const IMAGES_POOL = ['ğŸ¥˜', 'ğŸ¥—', 'ğŸ²', 'ğŸ›', 'ğŸœ', 'ğŸ', 'ğŸ±', 'ğŸ˜', 'ğŸ™', 'ğŸš', 'ğŸ¥Ÿ', 'ğŸ¢', 'ğŸ£', 'ğŸ¤'];
+const TAGS_POOL = ['ä¸‹é¥­', 'å¿«æ‰‹', 'å¥åº·', 'å‡è„‚', 'å®´å®¢', 'æ—©é¤', 'å¤œå®µ', 'è¾£å‘³', 'æ¸…æ·¡'];
+/**
+ * éšæœºè·å–æ•°ç»„ä¸­çš„ä¸€ä¸ªå…ƒç´ 
+ */
+function getRandomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+/**
+ * ç”Ÿæˆéšæœºæ•´æ•°
+ */
+function getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+/**
+ * æ‰¹é‡ç”Ÿæˆè™šæ‹Ÿèœè°±æ•°æ®
+ * @param startId èµ·å§‹ID
+ * @param count ç”Ÿæˆæ•°é‡
+ * @returns èœè°±æ•°ç»„
+ */
+function generateMockRecipes(startId, count) {
+    const mockRecipes = [];
+    for (let i = 0; i < count; i++) {
+        const id = (startId + i).toString();
+        const adj = getRandomItem(ADJECTIVES);
+        const main = getRandomItem(MAIN_INGREDIENTS);
+        const suffix = getRandomItem(SUFFIXES);
+        // ç®€å•çš„é€»è¾‘æ¥åˆ†é…èœç³»ç±»å‹ï¼Œç¡®ä¿åˆ†å¸ƒå‡åŒ€
+        let type;
+        const typeIndex = i % 4;
+        if (typeIndex === 0)
+            type = CuisineType.SICHUAN;
+        else if (typeIndex === 1)
+            type = CuisineType.CANTONESE;
+        else if (typeIndex === 2)
+            type = CuisineType.SNACKS;
+        else
+            type = CuisineType.DRINKS;
+        // éšæœºè¥å…»æˆåˆ†
+        const cal = getRandomInt(100, 800);
+        // éšæœºæ ‡ç­¾ (2-3ä¸ª)
+        const tags = [];
+        const tagCount = getRandomInt(2, 3);
+        for (let k = 0; k < tagCount; k++) {
+            const t = getRandomItem(TAGS_POOL);
+            if (!tags.includes(t))
+                tags.push(t);
+        }
+        mockRecipes.push({
+            id: id,
+            name: `${adj}${main}${suffix}`,
+            cuisineType: type,
+            description: `è¿™æ˜¯ä¸€é“ç”Ÿæˆçš„${adj}é£å‘³ç¾é£Ÿï¼Œä¸»æ–™é€‰ç”¨ä¸Šç­‰${main}ï¼Œå£æ„Ÿä¸°å¯Œï¼Œå€¼å¾—ä¸€è¯•ã€‚`,
+            image: getRandomItem(IMAGES_POOL),
+            cookingTime: getRandomInt(10, 120),
+            difficulty: getRandomItem(['easy', 'medium', 'hard']),
+            ingredients: [main, 'è‘±å§œè’œ', 'ç›', 'ç‰¹åˆ¶é…±æ–™'],
+            steps: [
+                `å‡†å¤‡å¥½${main}å¹¶æ¸…æ´—å¹²å‡€`,
+                `çƒ­é”…ä¸‹æ²¹ï¼Œæ”¾å…¥${main}ç…¸ç‚’`,
+                `åŠ å…¥è°ƒå‘³æ–™è¿›è¡Œçƒ¹é¥ª`,
+                `å¤§ç«æ”¶æ±æˆ–æ…¢ç«ç‚–ç…®`,
+                `å‡ºé”…è£…ç›˜ï¼Œå°½æƒ…äº«ç”¨`
+            ],
+            nutrition: {
+                calories: cal,
+                protein: getRandomInt(5, 40),
+                carbs: getRandomInt(5, 50),
+                fat: getRandomInt(5, 30)
+            },
+            tags: tags
+        });
+    }
+    return mockRecipes;
+}
+// =============================================================================
+// 3. æœ€ç»ˆå¯¼å‡ºæ•°æ® (é™æ€æ•°æ® + åŠ¨æ€ç”Ÿæˆæ•°æ®)
+// =============================================================================
+// åˆå¹¶ç°æœ‰çš„é™æ€æ•°æ®
+const STATIC_RECIPES = [
+    ...RECIPES_BASE,
+    ...RECIPES_NEW,
+    ...FALLBACK_SNACKS,
+    ...FALLBACK_DRINKS
+];
+// è®¡ç®—éœ€è¦ç”Ÿæˆçš„æ•°é‡ï¼Œç¡®ä¿æ€»æ•°è‡³å°‘ 500
+const TARGET_TOTAL = 500;
+const ALREADY_HAVE = STATIC_RECIPES.length;
+const NEED_TO_GENERATE = Math.max(0, TARGET_TOTAL - ALREADY_HAVE);
+// ç”Ÿæˆè¡¥å……æ•°æ®ï¼ŒID ä» 10000 å¼€å§‹ï¼Œé¿å…å†²çª
+const GENERATED_RECIPES = generateMockRecipes(10000, NEED_TO_GENERATE);
+// å¯¼å‡ºæ‰€æœ‰æ•°æ®
+export const ALL_RECIPES = [...STATIC_RECIPES, ...GENERATED_RECIPES];
+//# sourceMappingURL=RecipeData.js.mapÂ‘ÙID:\workspace\ideaproject\huawei\entry\src\main\ets\model\CuisineModel.etsÙFD:\workspace\ideaproject\huawei\entry\src\main\ets\data\RecipeData.etsÔrBœªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo¯hostModulesInfo°belongModulePath§checker¬shouldEmitJs¥entryÃÂÙ%D:\workspace\ideaproject\huawei\entry¿D:\workspace\ideaproject\huawei¥entry¥1.0.0Ô  ‘ÔrC’²hostDependencyName®hostModuleName²../data/RecipeData¥entryÙ%D:\workspace\ideaproject\huawei\entryÔrDÜ ®¬getNodeCount²getIdentifierCount®getSymbolCount¬getTypeCountµgetInstantiationCountµgetRelationCacheSizes±isUndefinedSymbol±isArgumentsSymbol¯isUnknownSymbol¯getMergedSymbol®getDiagnostics´getGlobalDiagnostics´getRecursionIdentity¶getUnmatchedProperties¹getTypeOfSymbolAtLocation¯getTypeOfSymbolÙ(getSymbolsOfParameterPropertyDeclaration·getDeclaredTypeOfSymbol³getPropertiesOfType±getPropertyOfTypeÙ"getPrivateIdentifierPropertyOfType·getTypeOfPropertyOfType²getIndexInfoOfType³getIndexInfosOfTypeºgetIndexInfosOfIndexSymbol³getSignaturesOfType²getIndexTypeOfType¬getIndexType¬getBaseTypes¸getBaseTypeOfLiteralType®getWidenedType³getTypeFromTypeNode°getParameterTypeÙ$getParameterIdentifierNameAtPosition¸getPromisedTypeOfPromise®getAwaitedType¸getReturnTypeOfSignature®isNullableType¯getNullableType²getNonNullableType²getNonOptionalType°getTypeArguments®typeToTypeNodeÙ$indexInfoToIndexSignatureDeclaration¿signatureToSignatureDeclaration²symbolToEntityName²symbolToExpression¬symbolToNodeÙ!symbolToTypeParameterDeclarations¼symbolToParameterDeclarationºtypeParameterToDeclaration±getSymbolsInScope³getSymbolAtLocation·getIndexInfosAtLocationÙ!getShorthandAssignmentValueSymbolÙ#getExportSpecifierLocalTargetSymbol·getExportSymbolOfSymbol±getTypeAtLocationÙ tryGetTypeAtLocationWithoutCheckºgetTypeOfAssignmentPatternÙ*getPropertySymbolOfDestructuringAssignment±signatureToString¬typeToString®symbolToStringµtypePredicateToString®writeSignature©writeType«writeSymbol²writeTypePredicate¼getAugmentedPropertiesOfType®getRootSymbols²getSymbolOfExpando±getContextualTypeÙ(getContextualTypeForObjectLiteralElementÙ#getContextualTypeForArgumentAtIndexÙ getContextualTypeForJsxAttribute²isContextSensitiveÙ!getTypeOfPropertyOfContextualTypeµgetFullyQualifiedNameÙ#tryGetResolvedSignatureWithoutCheck´getResolvedSignatureÙ/getResolvedSignatureForStringLiteralCompletionsÙ$getResolvedSignatureForSignatureHelpµgetExpandedParameters¹hasEffectiveRestParameterºcontainsArgumentsReference°getConstantValueµisValidPropertyAccessÙ#isValidPropertyAccessForCompletions»getSignatureFromDeclarationºisImplementationOfOverload¹getImmediateAliasedSymbol°getAliasedSymbol¯getEmitResolver²getExportsOfModule¿getExportsAndPropertiesOfModuleÙ forEachExportAndPropertyOfModule¯getSymbolWalker±getAmbientModules¹getJsxIntrinsicTagNamesAt³isOptionalParameter»tryGetMemberInModuleExportsÙ(tryGetMemberInModuleExportsAndProperties´tryFindAmbientModuleÙ(tryFindAmbientModuleWithoutAugmentations¯getApparentType¬getUnionType²isTypeAssignableTo³createAnonymousType¯createSignature¬createSymbol¯createIndexInfoªgetAnyType­getStringType­getNumberType±createPromiseType¯createArrayType¹getElementTypeOfArrayType®getBooleanType¬getFalseType«getTrueType«getVoidType°getUndefinedType«getNullType¯getESSymbolType¬getNeverType¯getOptionalType®getPromiseType²getPromiseLikeType´getAsyncIterableType²isSymbolAccessible«isArrayType«isTupleType¯isArrayLikeTypeÙ#isTypeInvalidDueToUnionDiscriminantºgetExactOptionalProperties¿getAllPossiblePropertiesOfTypesÙ(getSuggestedSymbolForNonexistentPropertyÙ#getSuggestionForNonexistentPropertyÙ,getSuggestedSymbolForNonexistentJSXAttributeÙ&getSuggestedSymbolForNonexistentSymbolÙ!getSuggestionForNonexistentSymbolÙ&getSuggestedSymbolForNonexistentModuleÙ!getSuggestionForNonexistentExportÙ+getSuggestedSymbolForNonexistentClassMember·getBaseConstraintOfType»getDefaultFromTypeParameter«resolveName¯getJsxNamespaceµgetJsxFragmentFactory¸getAccessibleSymbolChain»getTypePredicateOfSignature¹resolveExternalModuleName»resolveExternalModuleSymbol°tryGetThisTypeAt¹getTypeArgumentConstraint¸getSuggestionDiagnostics¸runWithCancellationTokenÙ3getLocalTypeParametersOfClassOrInterfaceOrTypeAlias´isDeclarationVisible´isPropertyAccessible»getTypeOnlyAliasDeclaration¿getMemberOverrideModifierStatusÙ!isTypeParameterPossiblyReferenced²getConstEnumRelate´clearConstEnumRelateµdeleteConstEnumRelateÙ$getTypeArgumentsForResolvedSignatureµgetCheckedSourceFilesÙ"collectHaveTsNoCheckFilesForLinter·clearQualifiedNameCache®isStaticRecord²isStaticSourceFile³createIntrinsicTypeÔ  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  ÃÃÚCimport { Recipe, CuisineType, Nutrition } from '../model/CuisineModel'
+
+// =============================================================================
+// 1. ç²¾é€‰é™æ€æ•°æ® (ä¿ç•™å¹¶ä¼˜åŒ–åŸæœ‰é«˜è´¨é‡æ•°æ®)
+// =============================================================================
+
+export const RECIPES_BASE: Recipe[] = [
+  // å·èœ
+  {
+    id: '1',
+    name: 'éº»å©†è±†è…',
+    cuisineType: CuisineType.SICHUAN,
+    description: 'ç»å…¸å·èœï¼Œéº»è¾£é²œé¦™ï¼Œè±†è…å«©æ»‘å…¥å‘³ã€‚',
+    image: 'ğŸ§ˆ',
+    cookingTime: 20,
+    difficulty: 'easy',
+    ingredients: ['è±†è…', 'ç‰›è‚‰æœ«', 'è±†ç“£é…±', 'èŠ±æ¤’', 'è‘±èŠ±'],
+    steps: [
+      'è±†è…åˆ‡å—ï¼Œç”¨å¼€æ°´ç„¯ä¸€ä¸‹å»é™¤è±†è…¥å‘³',
+      'çƒ­é”…ä¸‹æ²¹ï¼Œçˆ†ç‚’ç‰›è‚‰æœ«è‡³å˜è‰²',
+      'åŠ å…¥è±†ç“£é…±ç‚’å‡ºçº¢æ²¹',
+      'ä¸‹è±†è…å—ï¼ŒåŠ å°‘é‡æ°´å’Œè°ƒæ–™ç‚–ç…®3åˆ†é’Ÿ',
+      'å‹¾èŠ¡æ”¶æ±ï¼Œæ’’ä¸ŠèŠ±æ¤’ç²‰å’Œè‘±èŠ±å³å¯å‡ºé”…'
+    ],
+    nutrition: { calories: 280, protein: 15, carbs: 12, fat: 18 } as Nutrition,
+    tags: ['éº»è¾£', 'ä¸‹é¥­', 'ç»å…¸', 'å®¶å¸¸èœ']
+  } as Recipe,
+  {
+    id: '2',
+    name: 'å®«ä¿é¸¡ä¸',
+    cuisineType: CuisineType.SICHUAN,
+    description: 'é…¸ç”œå¾®è¾£ï¼ŒèŠ±ç”Ÿé…¥è„†ï¼Œé¸¡è‚‰å«©æ»‘ã€‚',
+    image: 'ğŸ—',
+    cookingTime: 25,
+    difficulty: 'medium',
+    ingredients: ['é¸¡èƒ¸è‚‰', 'èŠ±ç”Ÿç±³', 'å¹²è¾£æ¤’', 'èŠ±æ¤’', 'è‘±æ®µ'],
+    steps: [
+      'é¸¡è‚‰åˆ‡ä¸ï¼Œç”¨æ–™é…’ã€æ·€ç²‰è…Œåˆ¶15åˆ†é’Ÿ',
+      'èŠ±ç”Ÿç±³ç‚¸è‡³é‡‘é»„é…¥è„†å¤‡ç”¨',
+      'çƒ­é”…å‡‰æ²¹ï¼Œçˆ†ç‚’é¸¡ä¸è‡³å˜è‰²ç››å‡º',
+      'é”…ç•™åº•æ²¹ï¼Œç‚’é¦™å¹²è¾£æ¤’å’ŒèŠ±æ¤’',
+      'å€’å…¥é¸¡ä¸å’Œè°ƒå¥½çš„å®«ä¿æ±ï¼ˆç³–é†‹ç›é…±æ²¹ï¼‰',
+      'æœ€ååŠ å…¥èŠ±ç”Ÿç±³å¿«é€Ÿç¿»ç‚’å‡åŒ€'
+    ],
+    nutrition: { calories: 320, protein: 25, carbs: 15, fat: 20 } as Nutrition,
+    tags: ['é…¸ç”œ', 'ä¸‹é…’', 'ç»å…¸']
+  } as Recipe,
+  {
+    id: '11',
+    name: 'æ°´ç…®é±¼',
+    cuisineType: CuisineType.SICHUAN,
+    description: 'é±¼è‚‰å£æ„Ÿæ»‘å«©ï¼Œæ²¹è€Œä¸è…»ï¼Œæ»¡ç›®è¾£æ¤’çº¢äº®å…»çœ¼ã€‚',
+    image: 'ğŸŸ',
+    cookingTime: 35,
+    difficulty: 'hard',
+    ingredients: ['è‰é±¼', 'è±†èŠ½', 'ç™½èœ', 'è±†ç“£é…±', 'èŠ±æ¤’', 'å¹²è¾£æ¤’'],
+    steps: [
+      'è‰é±¼ç‰‡æˆè–„ç‰‡ï¼Œç”¨è›‹æ¸…å’Œæ·€ç²‰è…Œåˆ¶',
+      'è±†èŠ½å’Œç™½èœç„¯æ°´æ–­ç”Ÿï¼Œé“ºåœ¨ç›†åº•',
+      'çƒ­é”…çˆ†ç‚’è±†ç“£é…±å‡ºçº¢æ²¹ï¼ŒåŠ æ°´ç…®å¼€',
+      'ä¸‹é±¼ç‰‡ç…®2åˆ†é’Ÿè‡³ç†Ÿ',
+      'å€’å…¥ç›†ä¸­ï¼Œæ’’å¤§é‡è¾£æ¤’èŠ±æ¤’ï¼Œæ·‹ä¸Šæ»šçƒ«çƒ­æ²¹æ¿€å‘é¦™å‘³'
+    ],
+    nutrition: { calories: 350, protein: 30, carbs: 8, fat: 22 } as Nutrition,
+    tags: ['éº»è¾£', 'é²œå«©', 'èšé¤ç¡¬èœ']
+  } as Recipe,
+  {
+    id: '12',
+    name: 'å›é”…è‚‰',
+    cuisineType: CuisineType.SICHUAN,
+    description: 'è‰²æ³½çº¢äº®ï¼Œè‚¥è€Œä¸è…»ï¼Œå·èœä¹‹é¦–ã€‚',
+    image: 'ğŸ¥“',
+    cookingTime: 30,
+    difficulty: 'medium',
+    ingredients: ['äº”èŠ±è‚‰', 'é’æ¤’', 'è’œè‹—', 'è±†ç“£é…±', 'ç”œé¢é…±'],
+    steps: [
+      'äº”èŠ±è‚‰æ•´å—å†·æ°´ä¸‹é”…ï¼Œç…®è‡³å…«æˆç†Ÿ',
+      'æ™¾å‡‰ååˆ‡æˆè–„ç‰‡ï¼ˆç¯ç›çªçŠ¶ï¼‰',
+      'é’æ¤’åˆ‡å—ï¼Œè’œè‹—åˆ‡æ®µ',
+      'çƒ­é”…ä¸‹è‚‰ç‰‡ç…¸ç‚’å‡ºæ²¹ï¼ˆèµ·ç¯ç›çªï¼‰',
+      'åŠ è±†ç“£é…±å’Œç”œé¢é…±ç‚’åŒ€ï¼Œä¸‹è”¬èœç‚’æ–­ç”Ÿå³å¯'
+    ],
+    nutrition: { calories: 420, protein: 18, carbs: 10, fat: 35 } as Nutrition,
+    tags: ['é¦™è¾£', 'ä¸‹é¥­', 'ç»å…¸']
+  } as Recipe,
+  {
+    id: '13',
+    name: 'å¤«å¦»è‚ºç‰‡',
+    cuisineType: CuisineType.SICHUAN,
+    description: 'è‰²æ³½çº¢äº®ï¼Œè´¨åœ°è½¯å«©ï¼Œå£å‘³éº»è¾£æµ“é¦™ã€‚',
+    image: 'ğŸ¥©',
+    cookingTime: 40,
+    difficulty: 'medium',
+    ingredients: ['ç‰›è‚‰', 'ç‰›èˆŒ', 'ç‰›è‚š', 'èŠ±æ¤’æ²¹', 'è¾£æ¤’æ²¹', 'èŠ±ç”Ÿç¢'],
+    steps: [
+      'ç‰›è‚‰ç‰›èˆŒç‰›è‚šåˆ†åˆ«åŠ é¦™æ–™å¤åˆ¶æˆç†Ÿ',
+      'æ™¾å‡‰ååˆ‡æˆè–„ä¸”å¤§çš„ç‰‡',
+      'è°ƒåˆ¶ç§˜åˆ¶çº¢æ²¹æ±æ–™ï¼ˆçº¢æ²¹ã€èŠ±æ¤’ç²‰ã€é…±æ²¹ç­‰ï¼‰',
+      'å°†è‚‰ç‰‡æ‘†ç›˜ï¼Œæ·‹ä¸Šæ±æ–™',
+      'æ’’ä¸ŠèŠ±ç”Ÿç¢ã€èŠéº»å’Œé¦™èœ'
+    ],
+    nutrition: { calories: 380, protein: 28, carbs: 5, fat: 28 } as Nutrition,
+    tags: ['éº»è¾£', 'å‡‰èœ', 'ä¸‹é…’']
+  } as Recipe,
+  {
+    id: '14',
+    name: 'é±¼é¦™è‚‰ä¸',
+    cuisineType: CuisineType.SICHUAN,
+    description: 'å’¸ç”œé…¸è¾£å…¼å¤‡ï¼Œè‘±å§œè’œå‘³æµ“éƒï¼Œæ²¡æœ‰é±¼çš„é±¼é¦™èœã€‚',
+    image: 'ğŸ–',
+    cookingTime: 25,
+    difficulty: 'medium',
+    ingredients: ['çŒªè‚‰ä¸', 'å†¬ç¬‹ä¸', 'æœ¨è€³ä¸', 'æ³¡æ¤’', 'ç³–', 'é†‹'],
+    steps: [
+      'è‚‰ä¸ç”¨æ·€ç²‰å’Œæ–™é…’è…Œåˆ¶ä¸Šæµ†',
+      'è°ƒåˆ¶é±¼é¦™æ±ï¼ˆç³–é†‹æ¯”ä¾‹å…³é”®ï¼‰',
+      'çƒ­é”…å‡‰æ²¹æ»‘ç‚’è‚‰ä¸ç››èµ·',
+      'çˆ†ç‚’æ³¡æ¤’å‡ºçº¢æ²¹å’Œé¦™å‘³',
+      'ä¸‹é…èœç‚’æ–­ç”Ÿï¼Œå›é”…è‚‰ä¸ï¼Œå€’å…¥é±¼é¦™æ±å¿«é€Ÿç¿»ç‚’'
+    ],
+    nutrition: { calories: 300, protein: 22, carbs: 12, fat: 18 } as Nutrition,
+    tags: ['é±¼é¦™', 'ä¸‹é¥­', 'ç»å…¸']
+  } as Recipe
+]
+
+export const RECIPES_NEW: Recipe[] = [
+  // ç²¤èœ
+  {
+    id: '100',
+    name: 'å—ä¹³äº”èŠ±è‚‰',
+    cuisineType: CuisineType.CANTONESE,
+    description: 'è‰²æ³½çº¢äº®ã€è‚¥è€Œä¸è…»ï¼Œå—ä¹³é¦™æ°”æµ“éƒã€‚',
+    image: 'ğŸ¥“',
+    cookingTime: 60,
+    difficulty: 'medium',
+    ingredients: ['äº”èŠ±è‚‰', 'å—ä¹³', 'å†°ç³–', 'æ–™é…’', 'ç”ŸæŠ½'],
+    steps: ['äº”èŠ±è‚‰ç„¯æ°´åˆ‡å—', 'ç‚’ç³–è‰²ä¸Šè‰²', 'åŠ å…¥å—ä¹³ä¸è°ƒæ–™ç„–ç…®40åˆ†é’Ÿè‡³è½¯çƒ‚'],
+    nutrition: { calories: 520, protein: 20, carbs: 18, fat: 36 } as Nutrition,
+    tags: ['ç¡¬èœ', 'å®¶å¸¸', 'ç²¤èœ']
+  } as Recipe,
+  {
+    id: '101',
+    name: 'å—ç“œè’¸æ’éª¨',
+    cuisineType: CuisineType.CANTONESE,
+    description: 'æ¸…ç”œèåˆè±†è±‰é¦™ï¼Œè’¸åˆ¶æœ€å¤§ç¨‹åº¦ä¿ç•™åŸæ±åŸå‘³ã€‚',
+    image: 'ğŸ–',
+    cookingTime: 35,
+    difficulty: 'easy',
+    ingredients: ['æ’éª¨', 'å—ç“œ', 'è±†è±‰', 'è‘±å§œ', 'ç›'],
+    steps: ['æ’éª¨ç”¨è±†è±‰ã€ç”Ÿç²‰ã€æ²¹è…Œåˆ¶10åˆ†é’Ÿ', 'å—ç“œåˆ‡ç‰‡å«åœ¨ç›˜åº•', 'æ‘†ä¸Šæ’éª¨ï¼Œä¸Šé”…å¤§ç«è’¸25åˆ†é’Ÿ'],
+    nutrition: { calories: 380, protein: 24, carbs: 22, fat: 18 } as Nutrition,
+    tags: ['è’¸èœ', 'å®¶å¸¸', 'æ¸…ç”œ', 'å¥åº·']
+  } as Recipe,
+  {
+    id: '102',
+    name: 'ç•ªèŒ„ç‰›è…©',
+    cuisineType: CuisineType.CANTONESE,
+    description: 'ç‰›è…©è½¯çƒ‚ã€æ±¤æ±é…¸ç”œå¼€èƒƒï¼Œæ‹Œé¥­ä¸€ç»ã€‚',
+    image: 'ğŸ¥©',
+    cookingTime: 90,
+    difficulty: 'medium',
+    ingredients: ['ç‰›è…©', 'ç•ªèŒ„', 'æ´‹è‘±', 'ç•ªèŒ„é…±', 'ç›'],
+    steps: ['ç‰›è…©å†·æ°´ç„¯æ°´å»è…¥', 'ç‚’é¦™æ´‹è‘±å’Œç•ªèŒ„å—', 'åŠ å…¥ç‰›è…©å’Œå¼€æ°´ç‚–ç…®1.5å°æ—¶', 'å‡ºé”…å‰åŠ ç›è°ƒå‘³'],
+    nutrition: { calories: 420, protein: 28, carbs: 20, fat: 22 } as Nutrition,
+    tags: ['ç‚–èœ', 'å®¶å¸¸', 'ç•ªèŒ„']
+  } as Recipe
+  ,
+  {
+    id: '107',
+    name: 'è—œéº¦é¸¡èƒ¸æ²™æ‹‰',
+    cuisineType: CuisineType.LIGHT,
+    description: 'å½©è™¹è¥å…»ç¢—ï¼Œ10åˆ†é’Ÿå®Œæˆ',
+    image: 'ğŸ¥—',
+    cookingTime: 10,
+    difficulty: 'easy',
+    ingredients: ['ä¸‰è‰²è—œéº¦', 'é¸¡èƒ¸è‚‰', 'è¥¿å…°èŠ±', 'å½©æ¤’', 'æ²¹é†‹æ±'],
+    steps: ['ç…é¸¡èƒ¸åˆ‡ç‰‡', 'è—œéº¦ä¸è”¬èœæ‹ŒåŒ€', 'æ·‹æ²¹é†‹æ±'],
+    nutrition: { calories: 320, protein: 28, carbs: 28, fat: 10 } as Nutrition,
+    tags: ['ä½è„‚', 'ä½å¡', 'æ²™æ‹‰']
+  } as Recipe,
+  {
+    id: '108',
+    name: 'è±†è…èŒè‡ç…²',
+    cuisineType: CuisineType.LIGHT,
+    description: 'é²œå‘³ä¸å«©æ»‘ç»“åˆï¼Œæ— éœ€é¸¡ç²¾ä¹Ÿå¾ˆé²œ',
+    image: 'ğŸ²',
+    cookingTime: 25,
+    difficulty: 'easy',
+    ingredients: ['åŒ—è±†è…', 'é¦™è‡', 'é‡‘é’ˆè‡', 'è‘±å§œ', 'ç›'],
+    steps: ['ç…¸é¦™èŒè‡', 'åŠ å…¥è±†è…ä¸é«˜æ±¤', 'å°ç«ç…®è‡³å…¥å‘³'],
+    nutrition: { calories: 260, protein: 18, carbs: 16, fat: 12 } as Nutrition,
+    tags: ['æ¸…æ·¡', 'èŒè‡', 'å®¶å¸¸']
+  } as Recipe,
+  {
+    id: '109',
+    name: 'ç‡•éº¦é²œè™¾é¥¼',
+    cuisineType: CuisineType.LIGHT,
+    description: 'å¤–è„†é‡Œå«©ï¼Œæ—©é¤ä¼˜é€‰',
+    image: 'ğŸ¤',
+    cookingTime: 20,
+    difficulty: 'easy',
+    ingredients: ['è™¾ä»', 'ç‡•éº¦', 'é¸¡è›‹', 'ç›', 'é»‘èƒ¡æ¤’'],
+    steps: ['è™¾ä»åˆ‡ç¢ä¸ç‡•éº¦æ‹ŒåŒ€', 'æˆå‹ç…è‡³ä¸¤é¢é‡‘é»„'],
+    nutrition: { calories: 280, protein: 22, carbs: 22, fat: 8 } as Nutrition,
+    tags: ['é«˜è›‹ç™½', 'æ—©é¤', 'ä½è„‚']
+  } as Recipe,
+  {
+    id: '117',
+    name: 'ä½GIå¥—é¤ï¼ˆæ¸…è’¸é±¼+ç³™ç±³é¥­+å‡‰æ‹Œé¸¡ä¸ï¼‰',
+    cuisineType: CuisineType.LIGHT,
+    description: 'ä½GIç¢³æ°´æ­é…ä¼˜è´¨è›‹ç™½ï¼Œè¡€ç³–æ›´ç¨³å®š',
+    image: 'ğŸ¥—',
+    cookingTime: 40,
+    difficulty: 'easy',
+    ingredients: ['é±¼', 'ç³™ç±³', 'é¸¡èƒ¸è‚‰', 'è”¬èœ', 'è°ƒå‘³æ–™'],
+    steps: ['è’¸é±¼ä¿ç•™åŸå‘³', 'ç…®ç³™ç±³é¥­', 'é¸¡ä¸å‡‰æ‹Œé…è”¬èœ'],
+    nutrition: { calories: 520, protein: 36, carbs: 60, fat: 10 } as Nutrition,
+    tags: ['ä½GI', 'ç³–å°¿ç—…å‹å¥½', 'å¥—é¤']
+  } as Recipe,
+  {
+    id: '118',
+    name: 'ä½GIå¥—é¤ï¼ˆèéº¦é¢+ç•ªèŒ„ç‚’è›‹ï¼‰',
+    cuisineType: CuisineType.LIGHT,
+    description: 'èéº¦é¢å‡ç³–æŒ‡æ•°ä½ï¼Œæ­é…ç•ªèŒ„è¡¥ç»´ç”Ÿç´ ',
+    image: 'ğŸ¥—',
+    cookingTime: 20,
+    difficulty: 'easy',
+    ingredients: ['èéº¦é¢', 'ç•ªèŒ„', 'é¸¡è›‹', 'è‘±èŠ±', 'ç›'],
+    steps: ['ç…®èéº¦é¢', 'ç•ªèŒ„ç‚’è›‹', 'æ­é…é£Ÿç”¨'],
+    nutrition: { calories: 420, protein: 20, carbs: 62, fat: 10 } as Nutrition,
+    tags: ['ä½GI', 'è½»é£Ÿ', 'å¥—é¤']
+  } as Recipe,
+  {
+    id: '119',
+    name: 'ç”µè„‘æ“ä½œå‘˜æŠ¤çœ¼é¤',
+    cuisineType: CuisineType.LIGHT,
+    description: 'æ ¸æ¡ƒèŠ¹èœä¸æ¸æç‰›è‚‰ï¼Œå¯Œå«ç»´Aä¸æŠ—æ°§åŒ–',
+    image: 'ğŸ¥—',
+    cookingTime: 30,
+    difficulty: 'easy',
+    ingredients: ['æ ¸æ¡ƒ', 'èŠ¹èœ', 'ç‰›è‚‰', 'æ¸æ', 'è°ƒå‘³æ–™'],
+    steps: ['æ ¸æ¡ƒä»æ‹ŒèŠ¹èœ', 'æ¸æç‚–ç‰›è‚‰'],
+    nutrition: { calories: 520, protein: 28, carbs: 30, fat: 24 } as Nutrition,
+    tags: ['æŠ¤çœ¼', 'æŠ—æ°§åŒ–', 'åœºæ™¯é¤']
+  } as Recipe,
+  {
+    id: '120',
+    name: 'é«˜æ¸©ä½œä¸šè€…è§£æš‘é¤',
+    cuisineType: CuisineType.LIGHT,
+    description: 'èµ¤å°è±†ç²¥ä¸å‡‰æ‹Œæµ·èœ‡å¤´ï¼Œæ¸…çƒ­åˆ©æ¹¿',
+    image: 'ğŸ¥¤',
+    cookingTime: 40,
+    difficulty: 'easy',
+    ingredients: ['èµ¤å°è±†', 'æµ·èœ‡å¤´', 'é»„ç“œ', 'è’œ', 'é†‹'],
+    steps: ['ç…®èµ¤å°è±†æˆç²¥', 'æµ·èœ‡å¤´å‡‰æ‹Œå…¥å‘³'],
+    nutrition: { calories: 360, protein: 18, carbs: 52, fat: 6 } as Nutrition,
+    tags: ['è§£æš‘', 'åˆ©æ¹¿', 'åœºæ™¯é¤']
+  } as Recipe
+]
+
+export const FALLBACK_SNACKS: Recipe[] = [
+  {
+    id: '9001',
+    name: 'é¦™è„†è–¯æ¡',
+    cuisineType: CuisineType.SNACKS,
+    description: 'å¤–é…¥é‡Œå«©ï¼Œé‡‘é»„è¯±äººï¼Œè¿½å‰§å¿…å¤‡ã€‚',
+    image: 'ğŸŸ',
+    cookingTime: 15,
+    difficulty: 'easy',
+    ingredients: ['åœŸè±†', 'æ²¹', 'ç›', 'ç•ªèŒ„é…±'],
+    steps: ['åœŸè±†åˆ‡æ¡ï¼Œæ´—å»æ·€ç²‰', 'æ²¹æ¸©å…­æˆçƒ­ä¸‹é”…ç‚¸è‡³å®šå‹', 'å¤ç‚¸ä¸€æ¬¡è‡³é‡‘é»„é…¥è„†'],
+    nutrition: { calories: 220, protein: 4, carbs: 30, fat: 10 } as Nutrition,
+    tags: ['é›¶é£Ÿ', 'å¿«æ‰‹', 'ç‚¸ç‰©']
+  } as Recipe,
+  {
+    id: '9002',
+    name: 'é¦™ç…å¹´ç³•',
+    cuisineType: CuisineType.SNACKS,
+    description: 'å¤–ç„¦å†…ç³¯ï¼Œå¯ç”œå¯å’¸ã€‚',
+    image: 'ğŸ˜',
+    cookingTime: 10,
+    difficulty: 'easy',
+    ingredients: ['å¹´ç³•', 'æ²¹', 'çº¢ç³–/é…±æ²¹'],
+    steps: ['å¹³åº•é”…åˆ·æ²¹', 'æ”¾å…¥å¹´ç³•å°ç«æ…¢ç…', 'ç…è‡³ä¸¤é¢é‡‘é»„é¼“èµ·', 'åˆ·ä¸Šå–œæ¬¢çš„é…±æ–™'],
+    nutrition: { calories: 180, protein: 3, carbs: 32, fat: 4 } as Nutrition,
+    tags: ['å°åƒ', 'å®¶å¸¸']
+  } as Recipe,
+  {
+    id: '9003',
+    name: 'é¸¡ç±³èŠ±',
+    cuisineType: CuisineType.SNACKS,
+    description: 'ä¸€å£ä¸€ä¸ªï¼Œå«©æ»‘å¤šæ±ã€‚',
+    image: 'ğŸ—',
+    cookingTime: 20,
+    difficulty: 'easy',
+    ingredients: ['é¸¡èƒ¸è‚‰', 'æ·€ç²‰', 'é¸¡è›‹', 'é¢åŒ…ç³ '],
+    steps: ['é¸¡è‚‰åˆ‡å°å—è…Œåˆ¶', 'è£¹ä¸Šæ·€ç²‰ã€è›‹æ¶²ã€é¢åŒ…ç³ ', 'æ²¹ç‚¸è‡³é‡‘é»„'],
+    nutrition: { calories: 260, protein: 20, carbs: 14, fat: 12 } as Nutrition,
+    tags: ['é›¶é£Ÿ', 'ç‚¸ç‰©', 'å„¿ç«¥å–œçˆ±']
+  } as Recipe
+]
+
+export const FALLBACK_DRINKS: Recipe[] = [
+  {
+    id: '9101',
+    name: 'åŸå‘³å¥¶èŒ¶',
+    cuisineType: CuisineType.DRINKS,
+    description: 'èŒ¶é¦™å¥¶é¦™å®Œç¾èåˆï¼Œæ¸©æš–åˆåã€‚',
+    image: 'ğŸ§‹',
+    cookingTime: 8,
+    difficulty: 'easy',
+    ingredients: ['çº¢èŒ¶åŒ…', 'çº¯ç‰›å¥¶', 'ç³–'],
+    steps: ['ç…®æ²¸çº¢èŒ¶æ°´', 'åŠ å…¥ç‰›å¥¶å°ç«ç…®çƒ­', 'æŒ‰å£å‘³åŠ ç³–æ…æ‹Œ'],
+    nutrition: { calories: 180, protein: 6, carbs: 20, fat: 6 } as Nutrition,
+    tags: ['é¥®å“', 'å¥¶èŒ¶', 'ä¸‹åˆèŒ¶']
+  } as Recipe,
+  {
+    id: '9102',
+    name: 'çç å¥¶èŒ¶',
+    cuisineType: CuisineType.DRINKS,
+    description: 'Qå¼¹çç ï¼Œç»å…¸å°å¼é£å‘³ã€‚',
+    image: 'ğŸ¥¤',
+    cookingTime: 15,
+    difficulty: 'medium',
+    ingredients: ['çº¢èŒ¶', 'ç‰›å¥¶', 'çç ï¼ˆæœ¨è–¯ç²‰åœ†ï¼‰', 'é»‘ç³–'],
+    steps: ['ç…®ç†Ÿçç å¹¶è¿‡å‡‰æ°´', 'åˆ¶ä½œå¥¶èŒ¶åº•', 'æ¯åº•æ”¾å…¥çç ï¼Œå€’å…¥å¥¶èŒ¶'],
+    nutrition: { calories: 220, protein: 6, carbs: 35, fat: 5 } as Nutrition,
+    tags: ['é¥®å“', 'å¥¶èŒ¶']
+  } as Recipe,
+  {
+    id: '9103',
+    name: 'èœœæ¡ƒæ°”æ³¡æ°´',
+    cuisineType: CuisineType.DRINKS,
+    description: 'ç²‰å«©é«˜é¢œå€¼ï¼Œæ¸…çˆ½è§£è…»ã€‚',
+    image: 'ğŸ‘',
+    cookingTime: 5,
+    difficulty: 'easy',
+    ingredients: ['æ°”æ³¡æ°´', 'èœœæ¡ƒé…±', 'å†°å—', 'è–„è·å¶'],
+    steps: ['æ¯ä¸­åŠ å…¥èœœæ¡ƒé…±', 'åŠ æ»¡å†°å—', 'ç¼“ç¼“å€’å…¥æ°”æ³¡æ°´', 'è£…é¥°è–„è·å¶'],
+    nutrition: { calories: 60, protein: 0, carbs: 15, fat: 0 } as Nutrition,
+    tags: ['é¥®å“', 'æ¸…çˆ½', 'å¤æ—¥']
+  } as Recipe
+]
+
+// =============================================================================
+// 2. è‡ªåŠ¨åŒ–æ•°æ®ç”Ÿæˆå™¨ (ç”¨äºè¡¥è¶³ 500+ é“èœå“)
+// =============================================================================
+
+// è¯åº“é…ç½®
+const ADJECTIVES = ['ç§˜åˆ¶', 'å®¶å¸¸', 'æå“', 'é²œé¦™', 'è„†çš®', 'çº¢çƒ§', 'æ¸…è’¸', 'çˆ†ç‚’', 'é¦™ç…', 'ç‰¹å¼', 'å¤æ³•', 'æ‹›ç‰Œ']
+const MAIN_INGREDIENTS = ['ç‰›è‚‰', 'çŒªè‚‰', 'ç¾Šè‚‰', 'é¸¡è‚‰', 'é¸­è‚‰', 'è±†è…', 'åœŸè±†', 'èŒ„å­', 'ç™½èœ', 'èåœ', 'è™¾ä»', 'é²ˆé±¼', 'æ’éª¨']
+const SUFFIXES = ['ç…²', 'é”…', 'æ±¤', 'é¢', 'é¥­', 'å°ç‚’', 'å¤§é¤', 'æ‹¼ç›˜', 'å·', 'ç‰‡', 'ä¸', 'ä¸']
+const IMAGES_POOL = ['ğŸ¥˜', 'ğŸ¥—', 'ğŸ²', 'ğŸ›', 'ğŸœ', 'ğŸ', 'ğŸ±', 'ğŸ˜', 'ğŸ™', 'ğŸš', 'ğŸ¥Ÿ', 'ğŸ¢', 'ğŸ£', 'ğŸ¤']
+const TAGS_POOL = ['ä¸‹é¥­', 'å¿«æ‰‹', 'å¥åº·', 'å‡è„‚', 'å®´å®¢', 'æ—©é¤', 'å¤œå®µ', 'è¾£å‘³', 'æ¸…æ·¡']
+
+/**
+ * éšæœºè·å–æ•°ç»„ä¸­çš„ä¸€ä¸ªå…ƒç´ 
+ */
+function getRandomItem<T>(arr: T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)]
+}
+
+/**
+ * ç”Ÿæˆéšæœºæ•´æ•°
+ */
+function getRandomInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min
+}
+
+/**
+ * æ‰¹é‡ç”Ÿæˆè™šæ‹Ÿèœè°±æ•°æ®
+ * @param startId èµ·å§‹ID
+ * @param count ç”Ÿæˆæ•°é‡
+ * @returns èœè°±æ•°ç»„
+ */
+function generateMockRecipes(startId: number, count: number): Recipe[] {
+  const mockRecipes: Recipe[] = []
+  
+  for (let i = 0; i < count; i++) {
+    const id = (startId + i).toString()
+    const adj = getRandomItem(ADJECTIVES)
+    const main = getRandomItem(MAIN_INGREDIENTS)
+    const suffix = getRandomItem(SUFFIXES)
+    
+    // ç®€å•çš„é€»è¾‘æ¥åˆ†é…èœç³»ç±»å‹ï¼Œç¡®ä¿åˆ†å¸ƒå‡åŒ€
+    let type: CuisineType
+    const typeIndex = i % 4
+    if (typeIndex === 0) type = CuisineType.SICHUAN
+    else if (typeIndex === 1) type = CuisineType.CANTONESE
+    else if (typeIndex === 2) type = CuisineType.SNACKS
+    else type = CuisineType.DRINKS
+
+    // éšæœºè¥å…»æˆåˆ†
+    const cal = getRandomInt(100, 800)
+    
+    // éšæœºæ ‡ç­¾ (2-3ä¸ª)
+    const tags: string[] = []
+    const tagCount = getRandomInt(2, 3)
+    for(let k=0; k<tagCount; k++) {
+      const t = getRandomItem(TAGS_POOL)
+      if(!tags.includes(t)) tags.push(t)
+    }
+
+    mockRecipes.push({
+      id: id,
+      name: `${adj}${main}${suffix}`,
+      cuisineType: type,
+      description: `è¿™æ˜¯ä¸€é“ç”Ÿæˆçš„${adj}é£å‘³ç¾é£Ÿï¼Œä¸»æ–™é€‰ç”¨ä¸Šç­‰${main}ï¼Œå£æ„Ÿä¸°å¯Œï¼Œå€¼å¾—ä¸€è¯•ã€‚`,
+      image: getRandomItem(IMAGES_POOL),
+      cookingTime: getRandomInt(10, 120),
+      difficulty: getRandomItem(['easy', 'medium', 'hard']),
+      ingredients: [main, 'è‘±å§œè’œ', 'ç›', 'ç‰¹åˆ¶é…±æ–™'],
+      steps: [
+        `å‡†å¤‡å¥½${main}å¹¶æ¸…æ´—å¹²å‡€`,
+        `çƒ­é”…ä¸‹æ²¹ï¼Œæ”¾å…¥${main}ç…¸ç‚’`,
+        `åŠ å…¥è°ƒå‘³æ–™è¿›è¡Œçƒ¹é¥ª`,
+        `å¤§ç«æ”¶æ±æˆ–æ…¢ç«ç‚–ç…®`,
+        `å‡ºé”…è£…ç›˜ï¼Œå°½æƒ…äº«ç”¨`
+      ],
+      nutrition: { 
+        calories: cal, 
+        protein: getRandomInt(5, 40), 
+        carbs: getRandomInt(5, 50), 
+        fat: getRandomInt(5, 30) 
+      } as Nutrition,
+      tags: tags
+    } as Recipe)
+  }
+  return mockRecipes
+}
+
+// =============================================================================
+// 3. æœ€ç»ˆå¯¼å‡ºæ•°æ® (é™æ€æ•°æ® + åŠ¨æ€ç”Ÿæˆæ•°æ®)
+// =============================================================================
+
+// åˆå¹¶ç°æœ‰çš„é™æ€æ•°æ®
+const STATIC_RECIPES = [
+  ...RECIPES_BASE,
+  ...RECIPES_NEW,
+  ...FALLBACK_SNACKS,
+  ...FALLBACK_DRINKS
+]
+
+// è®¡ç®—éœ€è¦ç”Ÿæˆçš„æ•°é‡ï¼Œç¡®ä¿æ€»æ•°è‡³å°‘ 500
+const TARGET_TOTAL = 500
+const ALREADY_HAVE = STATIC_RECIPES.length
+const NEED_TO_GENERATE = Math.max(0, TARGET_TOTAL - ALREADY_HAVE)
+
+// ç”Ÿæˆè¡¥å……æ•°æ®ï¼ŒID ä» 10000 å¼€å§‹ï¼Œé¿å…å†²çª
+const GENERATED_RECIPES = generateMockRecipes(10000, NEED_TO_GENERATE)
+
+// å¯¼å‡ºæ‰€æœ‰æ•°æ®
+export const ALL_RECIPES: Recipe[] = [...STATIC_RECIPES, ...GENERATED_RECIPES]
+
+// ä¸ºäº†å…¼å®¹æ€§ï¼Œä¹Ÿå¯ä»¥å°†ç”Ÿæˆçš„æ•°æ®æŒ‰ç±»å‹åˆå¹¶å›åŸæ¥çš„åˆ†ç±»æ•°ç»„ä¸­ï¼ˆå¯é€‰ï¼Œè§†å…·ä½“ä¸šåŠ¡é€»è¾‘è€Œå®šï¼‰
+// è¿™é‡Œä»…ä½œä¸ºå…¨é‡æ•°æ®å¯¼å‡ºä¾›åˆ—è¡¨ä½¿ç”¨
+ÀÔrE‘µ../model/CuisineModelÔrF—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÂÙID:\workspace\ideaproject\huawei\entry\src\main\ets\model\CuisineModel.etsAÃªoh-resolveÂ“ÔrG–§version¤fileªsourceRoot§sources¥names¨mappings­RecipeData.js ‘®RecipeData.etsÜµ˜”    ”  ”	  ”  ”  )”  /”3  ÌF”4  ÌF’”   ”ÌP ÌP’”   ” ’”   ”ÌP ÌP–”   ” ” ” ” ” &’” ”	 ‘” ”” 	”
+ 	” 	” 	”” 
+” 
+” 
+
+” 
+–” ” ” ”  ”! ”( $”” ” ” ”( $”” ” 	” ” ”” ” ” ” ”” ” ” ” ” ” ” ” ” ” ”! ”# ”( $”* &”. *”0 ,”4 0”5 1“” ” 	” ’” ” ’” ” ’” ” ’” ” ’” ” ‘”	 Ü ” ” ” ” ” ” ”" ”$  ”+ '”- )”/ +”1 -”6 2”8 4”: 6”< 8”? ;”ÌA =”ÌC ?”ÌE ÌNœ” ” ” 
+” ” ” ” ” ” ”! ”& "”' #‘” ‘” ”” ”
+ ” ” ”” ” ” 
+” –” ” ” ”  ”! ”( $”” ” ” ”& "””  ”  	”  ”  ”” !” !” !” !”” "” "” "” "” #” #” #” #” #” #”" #”$ # ”) #%”+ #'”/ #+”1 #-”5 #1”6 #2“” $” $	” $’” %” %’” &” &’” '” '’” (” (’” )”  )’” *” *‘”	 +Ü ” ,” ,” ,” ,” ,” ,”" ,”$ , ”+ ,'”- ,)”/ ,+”1 ,-”6 ,2”8 ,4”: ,6”< ,8”? ,;”ÌA ,=”ÌC ,?”ÌE ,ÌNš” -” -” -
+” -” -” -” -” -” -”  -‘” .‘” /”” 0”
+ 0” 0” 0”” 1” 1” 1
+” 1–” 2” 2” 2”  2”! 2”( 2$”” 3” 3” 3”, 3(”” 4” 4	” 4” 4”” 5” 5” 5” 5”” 6” 6” 6” 6Ü ” 7” 7” 7” 7” 7” 7”  7”" 7”& 7"”( 7$”- 7)”/ 7+”3 7/”5 71”: 76”; 77“” 8” 8	” 8’” 9” 9’” :” :’” ;” ;’” <” <’” =”% =‘”	 >Ü ” ?” ?” ?” ?” ?” ?”" ?”$ ? ”+ ?'”- ?)”/ ?+”1 ?-”6 ?2”8 ?4”9 ?5”; ?7”> ?:”Ì@ ?<”ÌB ?>”ÌD ?ÌMš” Ì@” Ì@” Ì@
+” Ì@” Ì@” Ì@” Ì@” Ì@”! Ì@”" Ì@‘” ÌA‘” ÌB”” ÌC”
+ ÌC” ÌC” ÌC”” ÌD” ÌD” ÌD
+” ÌD–” ÌE” ÌE” ÌE”  ÌE”! ÌE”( ÌE$”” ÌF” ÌF” ÌF”& ÌF"”” ÌG” ÌG	” ÌG” ÌG”” ÌH” ÌH” ÌH” ÌH”” ÌI” ÌI” ÌI” ÌI” ÌJ” ÌJ” ÌJ” ÌJ” ÌJ” ÌJ”! ÌJ”# ÌJ”' ÌJ#”) ÌJ%”. ÌJ*”0 ÌJ,”5 ÌJ1”6 ÌJ2“” ÌK” ÌK	” ÌK’” ÌL” ÌL’” ÌM” ÌM’” ÌN” ÌN’” ÌO” ÌO’” ÌP”! ÌP‘”	 ÌQÜ ” ÌR” ÌR” ÌR” ÌR” ÌR” ÌR”" ÌR”$ ÌR ”+ ÌR'”- ÌR)”/ ÌR+”1 ÌR-”6 ÌR2”8 ÌR4”: ÌR6”< ÌR8”? ÌR;”ÌA ÌR=”ÌC ÌR?”ÌE ÌRÌNš” ÌS” ÌS” ÌS
+” ÌS” ÌS” ÌS” ÌS” ÌS” ÌS”  ÌS‘” ÌT‘” ÌU”” ÌV”
+ ÌV” ÌV” ÌV”” ÌW” ÌW” ÌW
+” ÌW–” ÌX” ÌX” ÌX”  ÌX”! ÌX”( ÌX$”” ÌY” ÌY” ÌY”( ÌY$”” ÌZ” ÌZ	” ÌZ” ÌZ”” Ì[” Ì[” Ì[” Ì[”” Ì\” Ì\” Ì\” Ì\Ü ” Ì]” Ì]” Ì]” Ì]” Ì]” Ì]”  Ì]”" Ì]”& Ì]"”( Ì]$”- Ì])”/ Ì]+”4 Ì]0”6 Ì]2”; Ì]7”< Ì]8“” Ì^” Ì^	” Ì^’” Ì_” Ì_’” Ì`” Ì`’” Ìa”" Ìa’” Ìb” Ìb’” Ìc” Ìc‘”	 ÌdÜ ” Ìe” Ìe” Ìe” Ìe” Ìe” Ìe”" Ìe”$ Ìe ”+ Ìe'”- Ìe)”/ Ìe+”1 Ìe-”6 Ìe2”8 Ìe4”9 Ìe5”; Ìe7”> Ìe:”Ì@ Ìe<”ÌB Ìe>”ÌD ÌeÌMš” Ìf” Ìf” Ìf
+” Ìf” Ìf” Ìf” Ìf” Ìf” Ìf”  Ìf‘” Ìg‘” Ìh”” Ìi”
+ Ìi” Ìi” Ìi”” Ìj” Ìj” Ìj
+” Ìj–” Ìk” Ìk” Ìk”  Ìk”! Ìk”( Ìk$”” Ìl” Ìl” Ìl”- Ìl)”” Ìm” Ìm	” Ìm” Ìm”” Ìn” Ìn” Ìn” Ìn”” Ìo” Ìo” Ìo” ÌoÜ ” Ìp” Ìp” Ìp” Ìp” Ìp” Ìp”" Ìp”$ Ìp ”) Ìp%”+ Ìp'”/ Ìp+”1 Ìp-”4 Ìp0”6 Ìp2”9 Ìp5”: Ìp6“” Ìq” Ìq	” Ìq’” Ìr” Ìr’” Ìs” Ìs’” Ìt” Ìt’” Ìu” Ìu’” Ìv”# Ìv‘”	 ÌwÜ ” Ìx” Ìx” Ìx” Ìx” Ìx” Ìx”" Ìx”$ Ìx ”+ Ìx'”- Ìx)”/ Ìx+”1 Ìx-”6 Ìx2”8 Ìx4”: Ìx6”< Ìx8”? Ìx;”ÌA Ìx=”ÌC Ìx?”ÌE ÌxÌNš” Ìy” Ìy” Ìy
+” Ìy” Ìy” Ìy” Ìy” Ìy” Ìy”  Ìy‘” Ìz’” Ì{” Ì{–”  Ì} ” Ì}” Ì}” Ì}” Ì}” Ì}%’” Ì~”	 Ì~‘” Ì”” Ì€”
+ Ì€” Ì€” Ì€”” Ì” Ì” Ì
+” Ì–” Ì‚” Ì‚” Ì‚”  Ì‚”! Ì‚”* Ì‚&”” Ìƒ” Ìƒ” Ìƒ”( Ìƒ$”” Ì„” Ì„	” Ì„” Ì„”” Ì…” Ì…” Ì…” Ì…”” Ì†” Ì†” Ì†” Ì†” Ì‡” Ì‡” Ì‡” Ì‡” Ì‡” Ì‡”! Ì‡”# Ì‡”' Ì‡#”) Ì‡%”- Ì‡)”/ Ì‡+”3 Ì‡/”4 Ì‡0š” Ìˆ” Ìˆ	” Ìˆ” Ìˆ” Ìˆ” Ìˆ”" Ìˆ”$ Ìˆ ”6 Ìˆ2”7 Ìˆ3Ü ” Ì‰” Ì‰” Ì‰” Ì‰” Ì‰” Ì‰”" Ì‰”$ Ì‰ ”+ Ì‰'”- Ì‰)”/ Ì‰+”1 Ì‰-”6 Ì‰2”8 Ì‰4”: Ì‰6”< Ì‰8”? Ì‰;”ÌA Ì‰=”ÌC Ì‰?”ÌE Ì‰ÌNš” ÌŠ” ÌŠ” ÌŠ
+” ÌŠ” ÌŠ” ÌŠ” ÌŠ” ÌŠ” ÌŠ”  ÌŠ‘” Ì‹‘” ÌŒ”” Ì”
+ Ì” Ì” Ì”” Ì” Ì” Ì
+” Ì–” Ì” Ì” Ì”  Ì”! Ì”* Ì&”” Ì” Ì” Ì”, Ì(”” Ì‘” Ì‘	” Ì‘” Ì‘”” Ì’” Ì’” Ì’” Ì’”” Ì“” Ì“” Ì“” Ì“” Ì”” Ì”” Ì”” Ì”” Ì”” Ì””  Ì””" Ì””& Ì”"”( Ì”$”, Ì”(”. Ì”*”1 Ì”-”2 Ì”.š” Ì•” Ì•	” Ì•” Ì•”" Ì•”$ Ì• ”. Ì•*”0 Ì•,”Ì@ Ì•<”ÌA Ì•=Ü ” Ì–” Ì–” Ì–” Ì–” Ì–” Ì–”" Ì–”$ Ì– ”+ Ì–'”- Ì–)”/ Ì–+”1 Ì–-”6 Ì–2”8 Ì–4”: Ì–6”< Ì–8”? Ì–;”ÌA Ì–=”ÌC Ì–?”ÌE Ì–ÌNœ” Ì—” Ì—” Ì—
+” Ì—” Ì—” Ì—” Ì—” Ì—” Ì—”! Ì—”% Ì—!”& Ì—"‘” Ì˜‘” Ì™”” Ìš”
+ Ìš” Ìš” Ìš”” Ì›” Ì›” Ì›
+” Ì›–” Ìœ” Ìœ” Ìœ”  Ìœ”! Ìœ”* Ìœ&”” Ì” Ì” Ì”( Ì$”” Ì” Ì	” Ì” Ì”” ÌŸ” ÌŸ” ÌŸ” ÌŸ”” Ì ” Ì ” Ì ” Ì ” Ì¡” Ì¡” Ì¡” Ì¡” Ì¡” Ì¡”  Ì¡”" Ì¡”& Ì¡"”( Ì¡$”- Ì¡)”/ Ì¡+”2 Ì¡.”3 Ì¡/œ” Ì¢” Ì¢	” Ì¢” Ì¢” Ì¢” Ì¢”& Ì¢"”( Ì¢$”8 Ì¢4”: Ì¢6”ÌC Ì¢?”ÌD Ì¢Ì@Ü ” Ì£” Ì£” Ì£” Ì£” Ì£” Ì£”" Ì£”$ Ì£ ”+ Ì£'”- Ì£)”/ Ì£+”1 Ì£-”6 Ì£2”8 Ì£4”: Ì£6”< Ì£8”? Ì£;”ÌA Ì£=”ÌC Ì£?”ÌE Ì£ÌNš” Ì¤” Ì¤” Ì¤
+” Ì¤” Ì¤” Ì¤” Ì¤” Ì¤” Ì¤”  Ì¤‘” Ì¥‘” Ì§”” Ì¨”
+ Ì¨” Ì¨” Ì¨”” Ì©” Ì©” Ì©
+” Ì©–” Ìª” Ìª” Ìª”  Ìª”! Ìª”& Ìª"”” Ì«” Ì«” Ì«”# Ì«”” Ì¬” Ì¬	” Ì¬” Ì¬”” Ì­” Ì­” Ì­” Ì­”” Ì®” Ì®” Ì®” Ì®” Ì¯” Ì¯” Ì¯” Ì¯” Ì¯” Ì¯”# Ì¯”% Ì¯!”* Ì¯&”, Ì¯(”0 Ì¯,”2 Ì¯.”7 Ì¯3”8 Ì¯4š” Ì°” Ì°	” Ì°” Ì°” Ì°” Ì°”" Ì°”$ Ì° ”* Ì°&”+ Ì°'Ü ” Ì±” Ì±” Ì±” Ì±” Ì±” Ì±”" Ì±”$ Ì± ”+ Ì±'”- Ì±)”/ Ì±+”1 Ì±-”6 Ì±2”8 Ì±4”: Ì±6”< Ì±8”? Ì±;”ÌA Ì±=”ÌC Ì±?”ÌE Ì±ÌNš” Ì²” Ì²” Ì²
+” Ì²” Ì²” Ì²” Ì²” Ì²” Ì²”  Ì²‘” Ì³‘” Ì´”” Ìµ”
+ Ìµ” Ìµ” Ìµ”” Ì¶” Ì¶” Ì¶
+” Ì¶–” Ì·” Ì·” Ì·”  Ì·”! Ì·”& Ì·"”” Ì¸” Ì¸” Ì¸”& Ì¸"”” Ì¹” Ì¹	” Ì¹” Ì¹”” Ìº” Ìº” Ìº” Ìº”” Ì»” Ì»” Ì»” Ì»” Ì¼” Ì¼” Ì¼” Ì¼” Ì¼” Ì¼”! Ì¼”# Ì¼”( Ì¼$”* Ì¼&”. Ì¼*”0 Ì¼,”3 Ì¼/”4 Ì¼0š” Ì½” Ì½	” Ì½” Ì½” Ì½” Ì½”! Ì½”# Ì½”+ Ì½'”, Ì½(Ü ” Ì¾” Ì¾” Ì¾” Ì¾” Ì¾” Ì¾”" Ì¾”$ Ì¾ ”+ Ì¾'”- Ì¾)”/ Ì¾+”1 Ì¾-”6 Ì¾2”8 Ì¾4”: Ì¾6”< Ì¾8”? Ì¾;”ÌA Ì¾=”ÌC Ì¾?”ÌE Ì¾ÌNš” Ì¿” Ì¿” Ì¿
+” Ì¿” Ì¿” Ì¿” Ì¿” Ì¿” Ì¿”  Ì¿‘” ÌÀ‘” ÌÁ”” ÌÂ”
+ ÌÂ” ÌÂ” ÌÂ”” ÌÃ” ÌÃ” ÌÃ
+” ÌÃ–” ÌÄ” ÌÄ” ÌÄ”  ÌÄ”! ÌÄ”& ÌÄ"”” ÌÅ” ÌÅ” ÌÅ”  ÌÅ”” ÌÆ” ÌÆ	” ÌÆ” ÌÆ”” ÌÇ” ÌÇ” ÌÇ” ÌÇ”” ÌÈ” ÌÈ” ÌÈ” ÌÈ” ÌÉ” ÌÉ” ÌÉ” ÌÉ” ÌÉ” ÌÉ”  ÌÉ”" ÌÉ”& ÌÉ"”( ÌÉ$”+ ÌÉ'”- ÌÉ)”2 ÌÉ.”3 ÌÉ/˜” ÌÊ” ÌÊ	” ÌÊ” ÌÊ” ÌÊ” ÌÊ”' ÌÊ#”( ÌÊ$Ü ” ÌË” ÌË” ÌË” ÌË” ÌË” ÌË”" ÌË”$ ÌË ”+ ÌË'”- ÌË)”/ ÌË+”1 ÌË-”6 ÌË2”8 ÌË4”: ÌË6”< ÌË8”? ÌË;”ÌA ÌË=”ÌB ÌË>”ÌD ÌËÌMš” ÌÌ” ÌÌ” ÌÌ
+” ÌÌ” ÌÌ” ÌÌ” ÌÌ” ÌÌ”  ÌÌ”! ÌÌ‘” ÌÍ‘” ÌÎ”” ÌÏ”
+ ÌÏ” ÌÏ” ÌÏ”” ÌĞ” ÌĞ” ÌĞ
+”# ÌĞ–” ÌÑ” ÌÑ” ÌÑ”  ÌÑ”! ÌÑ”& ÌÑ"”” ÌÒ” ÌÒ” ÌÒ”( ÌÒ$”” ÌÓ” ÌÓ	” ÌÓ” ÌÓ”” ÌÔ” ÌÔ” ÌÔ” ÌÔ”” ÌÕ” ÌÕ” ÌÕ” ÌÕ” ÌÖ” ÌÖ” ÌÖ” ÌÖ” ÌÖ” ÌÖ” ÌÖ”! ÌÖ”& ÌÖ"”( ÌÖ$”, ÌÖ(”. ÌÖ*”3 ÌÖ/”4 ÌÖ0š” Ì×” Ì×	” Ì×” Ì×” Ì×” Ì×”  Ì×”" Ì×”+ Ì×'”, Ì×(Ü ” ÌØ” ÌØ” ÌØ” ÌØ” ÌØ” ÌØ”" ÌØ”$ ÌØ ”+ ÌØ'”- ÌØ)”/ ÌØ+”1 ÌØ-”6 ÌØ2”8 ÌØ4”: ÌØ6”< ÌØ8”? ÌØ;”ÌA ÌØ=”ÌC ÌØ?”ÌE ÌØÌNš” ÌÙ” ÌÙ” ÌÙ
+” ÌÙ” ÌÙ” ÌÙ” ÌÙ” ÌÙ”# ÌÙ”$ ÌÙ ‘” ÌÚ‘” ÌÛ”” ÌÜ”
+ ÌÜ” ÌÜ” ÌÜ”” Ìİ” Ìİ” Ìİ
+” Ìİ–” ÌŞ” ÌŞ” ÌŞ”  ÌŞ”! ÌŞ”& ÌŞ"”” Ìß” Ìß” Ìß”( Ìß$”” Ìà” Ìà	” Ìà” Ìà”” Ìá” Ìá” Ìá” Ìá”” Ìâ” Ìâ” Ìâ” Ìâ” Ìã” Ìã” Ìã” Ìã” Ìã” Ìã”! Ìã”# Ìã”' Ìã#”) Ìã%”- Ìã)”/ Ìã+”2 Ìã.”3 Ìã/š” Ìä” Ìä	” Ìä” Ìä” Ìä” Ìä” Ìä”  Ìä”& Ìä"”' Ìä#Ü ” Ìå” Ìå” Ìå” Ìå” Ìå” Ìå”" Ìå”$ Ìå ”+ Ìå'”- Ìå)”/ Ìå+”1 Ìå-”6 Ìå2”8 Ìå4”: Ìå6”< Ìå8”? Ìå;”ÌA Ìå=”ÌC Ìå?”ÌE ÌåÌNš” Ìæ” Ìæ” Ìæ
+” Ìæ” Ìæ” Ìæ” Ìæ” Ìæ”  Ìæ”! Ìæ‘” Ìç‘” Ìè”” Ìé”
+ Ìé” Ìé” Ìé”” Ìê” Ìê” Ìê
+” Ìê–” Ìë” Ìë” Ìë”  Ìë”! Ìë”& Ìë"”” Ìì” Ìì” Ìì”) Ìì%”” Ìí” Ìí	” Ìí” Ìí”” Ìî” Ìî” Ìî” Ìî”” Ìï” Ìï” Ìï” Ìï” Ìğ” Ìğ” Ìğ” Ìğ” Ìğ” Ìğ”  Ìğ”" Ìğ”& Ìğ"”( Ìğ$”, Ìğ(”. Ìğ*”3 Ìğ/”4 Ìğ0˜” Ìñ” Ìñ	” Ìñ” Ìñ” Ìñ” Ìñ”! Ìñ”" ÌñÜ ” Ìò” Ìò” Ìò” Ìò” Ìò” Ìò”" Ìò”$ Ìò ”+ Ìò'”- Ìò)”/ Ìò+”1 Ìò-”6 Ìò2”8 Ìò4”: Ìò6”< Ìò8”? Ìò;”ÌA Ìò=”ÌC Ìò?”ÌE ÌòÌNš” Ìó” Ìó” Ìó
+” Ìó” Ìó” Ìó” Ìó” Ìó”! Ìó”" Ìó‘” Ìô‘” Ìõ”” Ìö”
+ Ìö” Ìö” Ìö”” Ì÷” Ì÷” Ì÷
+” Ì÷–” Ìø” Ìø” Ìø”  Ìø”! Ìø”& Ìø"”” Ìù” Ìù” Ìù”& Ìù"”” Ìú” Ìú	” Ìú” Ìú”” Ìû” Ìû” Ìû” Ìû”” Ìü” Ìü” Ìü” Ìü” Ìı” Ìı” Ìı” Ìı” Ìı” Ìı”" Ìı”$ Ìı ”( Ìı$”* Ìı&”- Ìı)”/ Ìı+”2 Ìı.”3 Ìı/˜” Ìş” Ìş	” Ìş” Ìş” Ìş” Ìş”# Ìş”$ Ìş Ü ” Ìÿ” Ìÿ” Ìÿ” Ìÿ” Ìÿ” Ìÿ”" Ìÿ”$ Ìÿ ”+ Ìÿ'”- Ìÿ)”/ Ìÿ+”1 Ìÿ-”6 Ìÿ2”8 Ìÿ4”: Ìÿ6”< Ìÿ8”? Ìÿ;”ÌA Ìÿ=”ÌB Ìÿ>”ÌD ÌÿÌMš” Í ” Í ” Í 
+” Í ” Í ” Í ” Í ” Í ”  Í ”! Í ‘” Í’” Í” Í–”  Í ” Í” Í” Í” Í” Í)‘” Í”” Í”
+ Í” Í” Í”” Í” Í” Í
+” Í–” Í” Í” Í”  Í”! Í”' Í#”” Í	” Í	” Í	”& Í	"”” Í
+” Í
+	” Í
+” Í
+”” Í” Í” Í” Í”” Í” Í” Í” Íœ” Í” Í” Í” Í” Í” Í” Í”! Í”$ Í ”& Í"”+ Í'”, Í(š” Í” Í	” Í” Í” Í” Í”* Í&”, Í(”7 Í3”8 Í4Ü ” Í” Í” Í” Í” Í” Í”" Í”$ Í ”+ Í'”- Í)”. Í*”0 Í,”5 Í1”7 Í3”9 Í5”; Í7”> Í:”Ì@ Í<”ÌB Í>”ÌD ÍÌMš” Í” Í” Í
+” Í” Í” Í” Í” Í” Í”  Í‘” Í‘” Í”” Í”
+ Í” Í” Í”” Í” Í” Í
+” Í–” Í” Í” Í”  Í”! Í”' Í#”” Í” Í” Í”! Í”” Í” Í	” Í” Í”” Í” Í” Í” Í”” Í” Í” Í” Íš” Í” Í” Í” Í” Í” Í” Í”! Í”( Í$”) Í%œ” Í” Í	” Í” Í” Í” Í”# Í”% Í!”/ Í+”1 Í-”: Í6”; Í7Ü ” Í” Í” Í” Í” Í” Í”" Í”$ Í ”+ Í'”- Í)”. Í*”0 Í,”5 Í1”7 Í3”9 Í5”; Í7”> Í:”Ì@ Í<”ÌA Í=”ÌC ÍÌL˜” Í” Í” Í
+” Í” Í” Í” Í” Í‘” Í‘” Í”” Í ”
+ Í ” Í ” Í ”” Í!” Í!” Í!
+” Í!–” Í"” Í"” Í"”  Í"”! Í"”' Í"#”” Í#” Í#” Í#”! Í#”” Í$” Í$	” Í$” Í$”” Í%” Í%” Í%” Í%”” Í&” Í&” Í&” Í&œ” Í'” Í'” Í'” Í'” Í'” Í'”! Í'”# Í'”' Í'#”) Í'%”. Í'*”/ Í'+š” Í(” Í(	” Í(” Í(” Í(” Í(”( Í($”* Í(&”1 Í(-”2 Í(.Ü ” Í)” Í)” Í)” Í)” Í)” Í)”" Í)”$ Í) ”+ Í)'”- Í))”/ Í)+”1 Í)-”6 Í)2”8 Í)4”: Í)6”< Í)8”? Í);”ÌA Í)=”ÌC Í)?”ÌE Í)ÌNš” Í*” Í*” Í*
+” Í*” Í*” Í*” Í*” Í*”! Í*”" Í*‘” Í+’” Í,” Í,–”  Í. ” Í.” Í.” Í.” Í.” Í.)‘” Í/”” Í0”
+ Í0” Í0” Í0”” Í1” Í1” Í1
+” Í1–” Í2” Í2” Í2”  Í2”! Í2”' Í2#”” Í3” Í3” Í3”% Í3!”” Í4” Í4	” Í4” Í4”” Í5” Í5” Í5” Í5”” Í6” Í6” Í6” Í6š” Í7” Í7” Í7” Í7” Í7” Í7”" Í7”$ Í7 ”' Í7#”( Í7$š” Í8” Í8	” Í8” Í8” Í8” Í8”# Í8”% Í8!”. Í8*”/ Í8+Ü ” Í9” Í9” Í9” Í9” Í9” Í9”" Í9”$ Í9 ”+ Í9'”- Í9)”. Í9*”0 Í9,”5 Í91”7 Í93”9 Í95”; Í97”> Í9:”Ì@ Í9<”ÌA Í9=”ÌC Í9ÌLš” Í:” Í:” Í:
+” Í:” Í:” Í:” Í:” Í:”  Í:”! Í:‘” Í;‘” Í<”” Í=”
+ Í=” Í=” Í=”” Í>” Í>” Í>
+” Í>–” Í?” Í?” Í?”  Í?”! Í?”' Í?#”” Í@” Í@” Í@”# Í@”” ÍA” ÍA	” ÍA” ÍA”” ÍB” ÍB” ÍB” ÍB”” ÍC” ÍC” ÍC” ÍCœ” ÍD” ÍD” ÍD” ÍD” ÍD” ÍD”  ÍD”" ÍD”, ÍD(”. ÍD*”2 ÍD.”3 ÍD/š” ÍE” ÍE	” ÍE” ÍE” ÍE” ÍE”# ÍE”% ÍE!”2 ÍE.”3 ÍE/Ü ” ÍF” ÍF” ÍF” ÍF” ÍF” ÍF”" ÍF”$ ÍF ”+ ÍF'”- ÍF)”. ÍF*”0 ÍF,”5 ÍF1”7 ÍF3”9 ÍF5”; ÍF7”> ÍF:”Ì@ ÍF<”ÌA ÍF=”ÌC ÍFÌL˜” ÍG” ÍG” ÍG
+” ÍG” ÍG” ÍG” ÍG” ÍG‘” ÍH‘” ÍI”” ÍJ”
+ ÍJ” ÍJ” ÍJ”” ÍK” ÍK” ÍK
+” ÍK–” ÍL” ÍL” ÍL”  ÍL”! ÍL”' ÍL#”” ÍM” ÍM” ÍM”" ÍM”” ÍN” ÍN	” ÍN” ÍN”” ÍO” ÍO” ÍO” ÍO”” ÍP” ÍP” ÍP” ÍPœ” ÍQ” ÍQ” ÍQ” ÍQ” ÍQ” ÍQ”" ÍQ”$ ÍQ ”( ÍQ$”* ÍQ&”/ ÍQ+”0 ÍQ,œ” ÍR” ÍR	” ÍR” ÍR” ÍR” ÍR”! ÍR”# ÍR”, ÍR(”. ÍR*”5 ÍR1”6 ÍR2Ü ” ÍS” ÍS” ÍS” ÍS” ÍS” ÍS”! ÍS”# ÍS”* ÍS&”, ÍS(”- ÍS)”/ ÍS+”4 ÍS0”6 ÍS2”8 ÍS4”: ÍS6”= ÍS9”? ÍS;”Ì@ ÍS<”ÌB ÍSÌKš” ÍT” ÍT” ÍT
+” ÍT” ÍT” ÍT” ÍT” ÍT” ÍT”  ÍT‘” ÍU’” ÍV” ÍV’”  ÍX ”ÌP ÍXÌP’”  ÍY ” ÍY’”  ÍZ ”ÌP ÍZÌP’”  Í\ ” Í\Ü ”  Í] ” Í]” Í]” Í]” Í]” Í]” Í]” Í]”  Í] ”$ Í]$”& Í]&”* Í]*”, Í],”0 Í]0”2 Í]2”6 Í]6”8 Í]8”< Í]<”> Í]>”ÌB Í]ÌB”ÌD Í]ÌD”ÌH Í]ÌH”ÌJ Í]ÌJ”ÌN Í]ÌN”ÌP Í]ÌP”ÌT Í]ÌT”ÌV Í]ÌV”ÌZ Í]ÌZ”Ì[ Í]Ì[”Ì\ Í]Ì[Ü  ”  Í^ ” Í^” Í^” Í^” Í^” Í^”  Í^ ”$ Í^$”& Í^&”* Í^*”, Í^,”0 Í^0”2 Í^2”6 Í^6”8 Í^8”< Í^<”> Í^>”ÌB Í^ÌB”ÌD Í^ÌD”ÌH Í^ÌH”ÌJ Í^ÌJ”ÌN Í^ÌN”ÌP Í^ÌP”ÌT Í^ÌT”ÌV Í^ÌV”ÌZ Í^ÌZ”Ì\ Í^Ì\”Ì` Í^Ì`”Ìb Í^Ìb”Ìf Í^Ìf”Ìg Í^Ìg”Ìh Í^ÌgÜ ”  Í_ ” Í_” Í_” Í_” Í_” Í_” Í_” Í_” Í_” Í_”! Í_!”$ Í_$”& Í_&”) Í_)”+ Í_+”/ Í_/”1 Í_1”5 Í_5”7 Í_7”; Í_;”= Í_=”Ì@ Í_Ì@”ÌB Í_ÌB”ÌE Í_ÌE”ÌG Í_ÌG”ÌJ Í_ÌJ”ÌL Í_ÌL”ÌO Í_ÌO”ÌP Í_ÌP”ÌQ Í_ÌPÜ "”  Í` ” Í`” Í`” Í`” Í`” Í`” Í`” Í`”! Í`!”% Í`%”' Í`'”+ Í`+”- Í`-”1 Í`1”3 Í`3”7 Í`7”9 Í`9”= Í`=”? Í`?”ÌC Í`ÌC”ÌE Í`ÌE”ÌI Í`ÌI”ÌK Í`ÌK”ÌO Í`ÌO”ÌQ Í`ÌQ”ÌU Í`ÌU”ÌW Í`ÌW”Ì[ Í`Ì[”Ì] Í`Ì]”Ìa Í`Ìa”Ìc Í`Ìc”Ìg Í`Ìg”Ìh Í`Ìh”Ìi Í`ÌhÜ ”  Ía ” Ía” Ía” Ía” Ía” Ía” Ía” Ía” Ía”# Ía#”% Ía%”) Ía)”+ Ía+”/ Ía/”1 Ía1”5 Ía5”7 Ía7”; Ía;”= Ía=”ÌA ÍaÌA”ÌC ÍaÌC”ÌG ÍaÌG”ÌH ÍaÌH”ÌI ÍaÌH‘”  Íc ‘” Íe•”  Íf ”	 Íf	” Íf” Íf” Íf"Ü ” Íg” Íg	” Íg” Íg” Íg” Íg” Íg” Íg” Íg” Íg”% Íg#”' Íg%”* Íg(”- Íg+”. Íg,”4 Íg2”5 Íg3”6 Íg4”7 Íg4’”  Íh ” Íh‘”  Íj ‘” Íl—”  Ím ”	 Ím	” Ím” Ím” Ím!” Ím#” Ím.Ü ” Ín” Ín	” Ín” Ín” Ín” Ín” Ín” Ín”! Ín”# Ín!”& Ín$”' Ín%”* Ín(”- Ín+”0 Ín.”3 Ín1”4 Ín2”5 Ín3”6 Ín4”9 Ín7”< Ín:”= Ín:’”  Ío ” Ío‘”  Íq ‘” Ív—”  Íw ”	 Íw	” Íw” Íw”$ Íw,”& Íw.”+ Íw;–” Íx”
+ Íx” Íx” Íx ” Íx"” Íx"” Íz”	 Íz” Íz” Íz” Íz” Íz” Íz” Íz” Íz” Íz” Íz”  Íz”" Íz ”$ Íz"” Í{” Í{
+” Í{” Í{” Í{” Í{” Í{” Í{”  Í{”! Í{”) Í{%”+ Í{'”, Í{'™” Í|” Í|
+” Í|” Í|”! Í|”" Í|”, Í|(”- Í|)”. Í|)™” Í}” Í}
+” Í}” Í}”" Í}”# Í}”3 Í}/”4 Í}0”5 Í}0™” Í~” Í~
+” Í~” Í~”$ Í~ ”% Í~!”- Í~)”. Í~*”/ Í~*’” Í€” Í€”” Í” Í” Í” Í˜” Í‚” Í‚
+” Í‚” Í‚” Í‚” Í‚” Í‚”  Í‚•” Íƒ” Íƒ” Íƒ” Íƒ” Íƒ—” Íƒ” Íƒ” Íƒ ” Íƒ+” Íƒ,”& Íƒ3”' Íƒ3•” Í„	” Í„” Í„” Í„”  Í„—” Í„” Í„"” Í„%” Í„0” Í„1”( Í„:”) Í„:•” Í…	” Í…” Í…” Í…”  Í…—” Í…” Í…"” Í…%” Í…0” Í…1”% Í…7”& Í…7—” Í†	” Í†” Í†” Í†” Í†”% Í†"”& Í†"’” Íˆ” Íˆ›” Í‰” Í‰
+” Í‰” Í‰”  Í‰”! Í‰”$ Í‰ ”& Í‰"”) Í‰%”* Í‰&”+ Í‰&’” Í‹” Í‹–” ÍŒ” ÍŒ
+” ÍŒ” ÍŒ” ÍŒ” ÍŒ›” Í” Í
+” Í” Í”% Í!”& Í"”' Í#”) Í%”* Í&”+ Í'”, Í'” Í” Í” Í” Í” Í” Í” Í” Í” Í”$ Í”& Í”' Í”) Í ”+ Í"™” Í” Í” Í” Í”# Í”$ Í”- Í'”. Í(”/ Í(™” Í” Í	” Í
+” Í” Í” Í” Í”  Í”! Í˜” Í” Í ” Í!” Í%” Í&” Í'” Í(” Í(‘”	 Í‘•” Í“” Í“” Í“” Í“” Í“”” Í”” Í”” Í”
+” Í”š” Í•” Í•
+” Í•” Í•” Í•” Í•” Í•”" Í•”( Í•"”* Í•$”” Í–” Í–” Í–” Í–˜” Í—” Í—” Í—”# Í—”& Í— ”4 Í—.”8 Í—2”ÌE Í—?—” Í˜” Í˜” Í˜”  Í˜”! Í˜”, Í˜&”- Í˜'™” Í™” Í™” Í™”% Í™”& Í™ ”( Í™"”* Í™$”- Í™'”. Í™(” Íš” Íš” Íš”% Íš”& Íš ”' Íš!”- Íš'”/ Íš)”7 Íš1”9 Íš3”? Íš9”Ì@ Íš:”ÌA Íš;œ” Í›” Í›” Í›” Í›” Í›”  Í›”% Í›”' Í›!”* Í›$”, Í›&”2 Í›,”3 Í›-“” Íœ” Íœ” Íœ”” Í” Í” Í”! Í”” Í” Í” Í”" Í’” ÍŸ” ÍŸ’” Í ” Í ’” Í¡” Í¡‘” Í¢“” Í£” Í£” Í£”” Í¤” Í¤” Í¤” Í¤™” Í¥” Í¥” Í¥”% Í¥”& Í¥”' Í¥”) Í¥!”+ Í¥#”, Í¥$™” Í¦” Í¦” Í¦”# Í¦”$ Í¦”% Í¦”' Í¦”) Í¦!”* Í¦"™” Í§” Í§” Í§”! Í§”" Í§”# Í§”% Í§”' Í§”( Í§ ‘” Í¨”” Í©” Í©
+” Í©” Í©“”	 Íª”
+ Íª” Íª‘” Í«”” Í¬” Í¬	” Í¬” Í¬’”  Í­ ” Í­’”  Í¯ ”ÌP Í¯ÌP’”  Í° ” Í°’”  Í± ”ÌP Í±ÌP’”  Í³ ” Í³””  Í´ ” Í´” Í´” Í´“” Íµ” Íµ” Íµ“” Í¶” Í¶” Í¶“” Í·” Í·” Í·“” Í¸” Í¸” Í¸’” Í¹” Í¹’”  Í» ” Í»–”  Í¼ ” Í¼” Í¼” Í¼” Í¼” Í¼˜”  Í½ ” Í½” Í½” Í½”# Í½#”$ Í½$”* Í½*”+ Í½*Ÿ”  Í¾ ” Í¾” Í¾” Í¾” Í¾” Í¾”! Í¾!”" Í¾"”# Í¾#”% Í¾%”1 Í¾1”4 Í¾4”Ì@ Í¾Ì@”ÌA Í¾ÌA”ÌB Í¾ÌA’”  ÍÀ ” ÍÀ›”  ÍÁ ” ÍÁ” ÍÁ” ÍÁ”- ÍÁ-”. ÍÁ.”3 ÍÁ3”5 ÍÁ5”ÌE ÍÁÌE”ÌF ÍÁÌF”ÌG ÍÁÌF’”  ÍÃ ”	 ÍÃ	”  ÍÄ ” ÍÄ” ÍÄ” ÍÄ” ÍÄ” ÍÄ%” ÍÄ&” ÍÄ)”- ÍÄ7”/ ÍÄ9”2 ÍÄ<”ÌC ÍÄÌM”ÌD ÍÄÌN”ÌE ÍÄÌNÔrH–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜ¶‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
+ ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ì ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ‘”  Ì¶ ‘”  Ì· ‘”  Ì¸ ‘”  Ì¹ ‘”  Ìº ‘”  Ì» ‘”  Ì¼ ‘”  Ì½ ‘”  Ì¾ ‘”  Ì¿ ‘”  ÌÀ ‘”  ÌÁ ‘”  ÌÂ ‘”  ÌÃ ‘”  ÌÄ ‘”  ÌÅ ‘”  ÌÆ ‘”  ÌÇ ‘”  ÌÈ ‘”  ÌÉ ‘”  ÌÊ ‘”  ÌË ‘”  ÌÌ ‘”  ÌÍ ‘”  ÌÎ ‘”  ÌÏ ‘”  ÌĞ ‘”  ÌÑ ‘”  ÌÒ ‘”  ÌÓ ‘”  ÌÔ ‘”  ÌÕ ‘”  ÌÖ ‘”  Ì× ‘”  ÌØ ‘”  ÌÙ ‘”  ÌÚ ‘”  ÌÛ ‘”  ÌÜ ‘”  Ìİ ‘”  ÌŞ ‘”  Ìß ‘”  Ìà ‘”  Ìá ‘”  Ìâ ‘”  Ìã ‘”  Ìä ‘”  Ìå ‘”  Ìæ ‘”  Ìç ‘”  Ìè ‘”  Ìé ‘”  Ìê ‘”  Ìë ‘”  Ìì ‘”  Ìí ‘”  Ìî ‘”  Ìï ‘”  Ìğ ‘”  Ìñ ‘”  Ìò ‘”  Ìó ‘”  Ìô ‘”  Ìõ ‘”  Ìö ‘”  Ì÷ ‘”  Ìø ‘”  Ìù ‘”  Ìú ‘”  Ìû ‘”  Ìü ‘”  Ìı ‘”  Ìş ‘”  Ìÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Í ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ‘”  Í© ‘”  Íª ‘”  Í« ‘”  Í¬ ‘”  Í­ ‘”  Í® ‘”  Í¯ ‘”  Í° ‘”  Í± ‘”  Í² ‘”  Í³ ‘”  Í´ ‘”  Íµ ÔrI’§missing¦pluginÃ¦genAbcÂÔ  ÔrJ”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache•ÔrK–¤type¥start£end«declarationªspecifiers¦source¶ExportNamedDeclarationÌ÷Í¬ÔrL•¤type¥start£end¬declarations¤kind³VariableDeclarationÌşÍ¬‘ÔrM•¤type¥start£end¢id¤init²VariableDeclaratorÍÍ«ÔrN”¤type¥start£end¤nameªIdentifierÍÍ¬RECIPES_BASEÔrO”¤type¥start£end¨elements¯ArrayExpressionÍÍ«–ÔrP”¤type¥start£endªproperties°ObjectExpressionÍ%Í\›ÔrQ™¤type¥start£end¦method©shorthand¨computed£key¥value¤kind¨PropertyÍ0Í7ÂÂÂNªIdentifierÍ0Í2¢idÔrR•¤type¥start£end¥value£raw§LiteralÍ4Í7¡1£'1'¤initQ¨PropertyÍBÍNÂÂÂNªIdentifierÍBÍF¤nameR§LiteralÍHÍN¬éº»å©†è±†è…®'éº»å©†è±†è…'¤initQ¨PropertyÍYÍyÂÂÂNªIdentifierÍYÍd«cuisineTypeÔrS—¤type¥start£end¦object¨property¨computed¨optional°MemberExpressionÍfÍyNªIdentifierÍfÍq«CuisineTypeNªIdentifierÍrÍy§SICHUANÂÂ¤initQ¨PropertyÍ„Í¤ÂÂÂNªIdentifierÍ„Í«descriptionR§LiteralÍ‘Í¤Ù3ç»å…¸å·èœï¼Œéº»è¾£é²œé¦™ï¼Œè±†è…å«©æ»‘å…¥å‘³ã€‚Ù5'ç»å…¸å·èœï¼Œéº»è¾£é²œé¦™ï¼Œè±†è…å«©æ»‘å…¥å‘³ã€‚'¤initQ¨PropertyÍ¯ÍºÂÂÂNªIdentifierÍ¯Í´¥imageR§LiteralÍ¶Íº¤ğŸ§ˆ¦'ğŸ§ˆ'¤initQ¨PropertyÍÅÍÔÂÂÂNªIdentifierÍÅÍĞ«cookingTimeR§LiteralÍÒÍÔ¢20¤initQ¨PropertyÍßÍñÂÂÂNªIdentifierÍßÍéªdifficultyR§LiteralÍëÍñ¤easy¦'easy'¤initQ¨PropertyÍüÍ)ÂÂÂNªIdentifierÍüÍ«ingredientsO¯ArrayExpressionÍ	Í)•R§LiteralÍ
+Í¦è±†è…¨'è±†è…'R§LiteralÍÍ©ç‰›è‚‰æœ««'ç‰›è‚‰æœ«'R§LiteralÍÍ©è±†ç“£é…±«'è±†ç“£é…±'R§LiteralÍÍ"¦èŠ±æ¤’¨'èŠ±æ¤’'R§LiteralÍ$Í(¦è‘±èŠ±¨'è‘±èŠ±'¤initQ¨PropertyÍ4ÍãÂÂÂNªIdentifierÍ4Í9¥stepsO¯ArrayExpressionÍ;Íã•R§LiteralÍJÍ\Ù0è±†è…åˆ‡å—ï¼Œç”¨å¼€æ°´ç„¯ä¸€ä¸‹å»é™¤è±†è…¥å‘³Ù2'è±†è…åˆ‡å—ï¼Œç”¨å¼€æ°´ç„¯ä¸€ä¸‹å»é™¤è±†è…¥å‘³'R§LiteralÍkÍzÙ'çƒ­é”…ä¸‹æ²¹ï¼Œçˆ†ç‚’ç‰›è‚‰æœ«è‡³å˜è‰²Ù)'çƒ­é”…ä¸‹æ²¹ï¼Œçˆ†ç‚’ç‰›è‚‰æœ«è‡³å˜è‰²'R§LiteralÍ‰Í”»åŠ å…¥è±†ç“£é…±ç‚’å‡ºçº¢æ²¹½'åŠ å…¥è±†ç“£é…±ç‚’å‡ºçº¢æ²¹'R§LiteralÍ£Í¶Ù1ä¸‹è±†è…å—ï¼ŒåŠ å°‘é‡æ°´å’Œè°ƒæ–™ç‚–ç…®3åˆ†é’ŸÙ3'ä¸‹è±†è…å—ï¼ŒåŠ å°‘é‡æ°´å’Œè°ƒæ–™ç‚–ç…®3åˆ†é’Ÿ'R§LiteralÍÅÍØÙ3å‹¾èŠ¡æ”¶æ±ï¼Œæ’’ä¸ŠèŠ±æ¤’ç²‰å’Œè‘±èŠ±å³å¯å‡ºé”…Ù5'å‹¾èŠ¡æ”¶æ±ï¼Œæ’’ä¸ŠèŠ±æ¤’ç²‰å’Œè‘±èŠ±å³å¯å‡ºé”…'¤initQ¨PropertyÍîÍ+ÂÂÂNªIdentifierÍîÍ÷©nutritionP°ObjectExpressionÍùÍ+”Q¨PropertyÍûÍÂÂÂNªIdentifierÍûÍ¨caloriesR§LiteralÍÍÍ£280¤initQ¨PropertyÍ
+ÍÂÂÂNªIdentifierÍ
+Í§proteinR§LiteralÍÍ¢15¤initQ¨PropertyÍÍ ÂÂÂNªIdentifierÍÍ¥carbsR§LiteralÍÍ ¢12¤initQ¨PropertyÍ"Í)ÂÂÂNªIdentifierÍ"Í%£fatR§LiteralÍ'Í)¢18¤init¤initQ¨PropertyÍ6ÍUÂÂÂNªIdentifierÍ6Í:¤tagsO¯ArrayExpressionÍ<ÍU”R§LiteralÍ=ÍA¦éº»è¾£¨'éº»è¾£'R§LiteralÍCÍG¦ä¸‹é¥­¨'ä¸‹é¥­'R§LiteralÍIÍM¦ç»å…¸¨'ç»å…¸'R§LiteralÍOÍT©å®¶å¸¸èœ«'å®¶å¸¸èœ'¤initP°ObjectExpressionÍcÍ³›Q¨PropertyÍnÍuÂÂÂNªIdentifierÍnÍp¢idR§LiteralÍrÍu¡2£'2'¤initQ¨PropertyÍ€ÍŒÂÂÂNªIdentifierÍ€Í„¤nameR§LiteralÍ†ÍŒ¬å®«ä¿é¸¡ä¸®'å®«ä¿é¸¡ä¸'¤initQ¨PropertyÍ—Í·ÂÂÂNªIdentifierÍ—Í¢«cuisineTypeS°MemberExpressionÍ¤Í·NªIdentifierÍ¤Í¯«CuisineTypeNªIdentifierÍ°Í·§SICHUANÂÂ¤initQ¨PropertyÍÂÍàÂÂÂNªIdentifierÍÂÍÍ«descriptionR§LiteralÍÏÍàÙ-é…¸ç”œå¾®è¾£ï¼ŒèŠ±ç”Ÿé…¥è„†ï¼Œé¸¡è‚‰å«©æ»‘ã€‚Ù/'é…¸ç”œå¾®è¾£ï¼ŒèŠ±ç”Ÿé…¥è„†ï¼Œé¸¡è‚‰å«©æ»‘ã€‚'¤initQ¨PropertyÍëÍöÂÂÂNªIdentifierÍëÍğ¥imageR§LiteralÍòÍö¤ğŸ—¦'ğŸ—'¤initQ¨PropertyÍÍÂÂÂNªIdentifierÍÍ«cookingTimeR§LiteralÍÍ¢25¤initQ¨PropertyÍÍ/ÂÂÂNªIdentifierÍÍ%ªdifficultyR§LiteralÍ'Í/¦medium¨'medium'¤initQ¨PropertyÍ:ÍhÂÂÂNªIdentifierÍ:ÍE«ingredientsO¯ArrayExpressionÍGÍh•R§LiteralÍHÍM©é¸¡èƒ¸è‚‰«'é¸¡èƒ¸è‚‰'R§LiteralÍOÍT©èŠ±ç”Ÿç±³«'èŠ±ç”Ÿç±³'R§LiteralÍVÍ[©å¹²è¾£æ¤’«'å¹²è¾£æ¤’'R§LiteralÍ]Ía¦èŠ±æ¤’¨'èŠ±æ¤’'R§LiteralÍcÍg¦è‘±æ®µ¨'è‘±æ®µ'¤initQ¨PropertyÍsÍAÂÂÂNªIdentifierÍsÍx¥stepsO¯ArrayExpressionÍzÍA–R§LiteralÍ‰ÍœÙ/é¸¡è‚‰åˆ‡ä¸ï¼Œç”¨æ–™é…’ã€æ·€ç²‰è…Œåˆ¶15åˆ†é’ŸÙ1'é¸¡è‚‰åˆ‡ä¸ï¼Œç”¨æ–™é…’ã€æ·€ç²‰è…Œåˆ¶15åˆ†é’Ÿ'R§LiteralÍ«Í¸Ù!èŠ±ç”Ÿç±³ç‚¸è‡³é‡‘é»„é…¥è„†å¤‡ç”¨Ù#'èŠ±ç”Ÿç±³ç‚¸è‡³é‡‘é»„é…¥è„†å¤‡ç”¨'R§LiteralÍÇÍ×Ù*çƒ­é”…å‡‰æ²¹ï¼Œçˆ†ç‚’é¸¡ä¸è‡³å˜è‰²ç››å‡ºÙ,'çƒ­é”…å‡‰æ²¹ï¼Œçˆ†ç‚’é¸¡ä¸è‡³å˜è‰²ç››å‡º'R§LiteralÍæÍõÙ'é”…ç•™åº•æ²¹ï¼Œç‚’é¦™å¹²è¾£æ¤’å’ŒèŠ±æ¤’Ù)'é”…ç•™åº•æ²¹ï¼Œç‚’é¦™å¹²è¾£æ¤’å’ŒèŠ±æ¤’'R§LiteralÍÍÙ6å€’å…¥é¸¡ä¸å’Œè°ƒå¥½çš„å®«ä¿æ±ï¼ˆç³–é†‹ç›é…±æ²¹ï¼‰Ù8'å€’å…¥é¸¡ä¸å’Œè°ƒå¥½çš„å®«ä¿æ±ï¼ˆç³–é†‹ç›é…±æ²¹ï¼‰'R§LiteralÍ'Í6Ù'æœ€ååŠ å…¥èŠ±ç”Ÿç±³å¿«é€Ÿç¿»ç‚’å‡åŒ€Ù)'æœ€ååŠ å…¥èŠ±ç”Ÿç±³å¿«é€Ÿç¿»ç‚’å‡åŒ€'¤initQ¨PropertyÍLÍ‰ÂÂÂNªIdentifierÍLÍU©nutritionP°ObjectExpressionÍWÍ‰”Q¨PropertyÍYÍfÂÂÂNªIdentifierÍYÍa¨caloriesR§LiteralÍcÍfÍ@£320¤initQ¨PropertyÍhÍsÂÂÂNªIdentifierÍhÍo§proteinR§LiteralÍqÍs¢25¤initQ¨PropertyÍuÍ~ÂÂÂNªIdentifierÍuÍz¥carbsR§LiteralÍ|Í~¢15¤initQ¨PropertyÍ€Í‡ÂÂÂNªIdentifierÍ€Íƒ£fatR§LiteralÍ…Í‡¢20¤init¤initQ¨PropertyÍ”Í¬ÂÂÂNªIdentifierÍ”Í˜¤tagsO¯ArrayExpressionÍšÍ¬“R§LiteralÍ›ÍŸ¦é…¸ç”œ¨'é…¸ç”œ'R§LiteralÍ¡Í¥¦ä¸‹é…’¨'ä¸‹é…’'R§LiteralÍ§Í«¦ç»å…¸¨'ç»å…¸'¤initP°ObjectExpressionÍºÍù›Q¨PropertyÍÅÍÍÂÂÂNªIdentifierÍÅÍÇ¢idR§LiteralÍÉÍÍ¢11¤'11'¤initQ¨PropertyÍØÍãÂÂÂNªIdentifierÍØÍÜ¤nameR§LiteralÍŞÍã©æ°´ç…®é±¼«'æ°´ç…®é±¼'¤initQ¨PropertyÍîÍÂÂÂNªIdentifierÍîÍù«cuisineTypeS°MemberExpressionÍûÍNªIdentifierÍûÍ«CuisineTypeNªIdentifierÍÍ§SICHUANÂÂ¤initQ¨PropertyÍÍ=ÂÂÂNªIdentifierÍÍ$«descriptionR§LiteralÍ&Í=Ù?é±¼è‚‰å£æ„Ÿæ»‘å«©ï¼Œæ²¹è€Œä¸è…»ï¼Œæ»¡ç›®è¾£æ¤’çº¢äº®å…»çœ¼ã€‚ÙA'é±¼è‚‰å£æ„Ÿæ»‘å«©ï¼Œæ²¹è€Œä¸è…»ï¼Œæ»¡ç›®è¾£æ¤’çº¢äº®å…»çœ¼ã€‚'¤initQ¨PropertyÍHÍSÂÂÂNªIdentifierÍHÍM¥imageR§LiteralÍOÍS¤ğŸŸ¦'ğŸŸ'¤initQ¨PropertyÍ^ÍmÂÂÂNªIdentifierÍ^Íi«cookingTimeR§LiteralÍkÍm#¢35¤initQ¨PropertyÍxÍŠÂÂÂNªIdentifierÍxÍ‚ªdifficultyR§LiteralÍ„ÍŠ¤hard¦'hard'¤initQ¨PropertyÍ•ÍÈÂÂÂNªIdentifierÍ•Í «ingredientsO¯ArrayExpressionÍ¢ÍÈ–R§LiteralÍ£Í§¦è‰é±¼¨'è‰é±¼'R§LiteralÍ©Í­¦è±†èŠ½¨'è±†èŠ½'R§LiteralÍ¯Í³¦ç™½èœ¨'ç™½èœ'R§LiteralÍµÍº©è±†ç“£é…±«'è±†ç“£é…±'R§LiteralÍ¼ÍÀ¦èŠ±æ¤’¨'èŠ±æ¤’'R§LiteralÍÂÍÇ©å¹²è¾£æ¤’«'å¹²è¾£æ¤’'¤initQ¨PropertyÍÓÍ†ÂÂÂNªIdentifierÍÓÍØ¥stepsO¯ArrayExpressionÍÚÍ†•R§LiteralÍéÍúÙ-è‰é±¼ç‰‡æˆè–„ç‰‡ï¼Œç”¨è›‹æ¸…å’Œæ·€ç²‰è…Œåˆ¶Ù/'è‰é±¼ç‰‡æˆè–„ç‰‡ï¼Œç”¨è›‹æ¸…å’Œæ·€ç²‰è…Œåˆ¶'R§LiteralÍ	ÍÙ*è±†èŠ½å’Œç™½èœç„¯æ°´æ–­ç”Ÿï¼Œé“ºåœ¨ç›†åº•Ù,'è±†èŠ½å’Œç™½èœç„¯æ°´æ–­ç”Ÿï¼Œé“ºåœ¨ç›†åº•'R§LiteralÍ(Í9Ù-çƒ­é”…çˆ†ç‚’è±†ç“£é…±å‡ºçº¢æ²¹ï¼ŒåŠ æ°´ç…®å¼€Ù/'çƒ­é”…çˆ†ç‚’è±†ç“£é…±å‡ºçº¢æ²¹ï¼ŒåŠ æ°´ç…®å¼€'R§LiteralÍHÍS¹ä¸‹é±¼ç‰‡ç…®2åˆ†é’Ÿè‡³ç†Ÿ»'ä¸‹é±¼ç‰‡ç…®2åˆ†é’Ÿè‡³ç†Ÿ'R§LiteralÍbÍ{ÙEå€’å…¥ç›†ä¸­ï¼Œæ’’å¤§é‡è¾£æ¤’èŠ±æ¤’ï¼Œæ·‹ä¸Šæ»šçƒ«çƒ­æ²¹æ¿€å‘é¦™å‘³ÙG'å€’å…¥ç›†ä¸­ï¼Œæ’’å¤§é‡è¾£æ¤’èŠ±æ¤’ï¼Œæ·‹ä¸Šæ»šçƒ«çƒ­æ²¹æ¿€å‘é¦™å‘³'¤initQ¨PropertyÍ‘ÍÍÂÂÂNªIdentifierÍ‘Íš©nutritionP°ObjectExpressionÍœÍÍ”Q¨PropertyÍÍ«ÂÂÂNªIdentifierÍÍ¦¨caloriesR§LiteralÍ¨Í«Í^£350¤initQ¨PropertyÍ­Í¸ÂÂÂNªIdentifierÍ­Í´§proteinR§LiteralÍ¶Í¸¢30¤initQ¨PropertyÍºÍÂÂÂÂNªIdentifierÍºÍ¿¥carbsR§LiteralÍÁÍÂ¡8¤initQ¨PropertyÍÄÍËÂÂÂNªIdentifierÍÄÍÇ£fatR§LiteralÍÉÍË¢22¤init¤initQ¨PropertyÍØÍòÂÂÂNªIdentifierÍØÍÜ¤tagsO¯ArrayExpressionÍŞÍò“R§LiteralÍßÍã¦éº»è¾£¨'éº»è¾£'R§LiteralÍåÍé¦é²œå«©¨'é²œå«©'R§LiteralÍëÍñ¬èšé¤ç¡¬èœ®'èšé¤ç¡¬èœ'¤initP°ObjectExpressionÍ Í
+0›Q¨PropertyÍÍÂÂÂNªIdentifierÍÍ¢idR§LiteralÍÍ¢12¤'12'¤initQ¨PropertyÍÍ)ÂÂÂNªIdentifierÍÍ"¤nameR§LiteralÍ$Í)©å›é”…è‚‰«'å›é”…è‚‰'¤initQ¨PropertyÍ4ÍTÂÂÂNªIdentifierÍ4Í?«cuisineTypeS°MemberExpressionÍAÍTNªIdentifierÍAÍL«CuisineTypeNªIdentifierÍMÍT§SICHUANÂÂ¤initQ¨PropertyÍ_Í}ÂÂÂNªIdentifierÍ_Íj«descriptionR§LiteralÍlÍ}Ù-è‰²æ³½çº¢äº®ï¼Œè‚¥è€Œä¸è…»ï¼Œå·èœä¹‹é¦–ã€‚Ù/'è‰²æ³½çº¢äº®ï¼Œè‚¥è€Œä¸è…»ï¼Œå·èœä¹‹é¦–ã€‚'¤initQ¨PropertyÍˆÍ“ÂÂÂNªIdentifierÍˆÍ¥imageR§LiteralÍÍ“¤ğŸ¥“¦'ğŸ¥“'¤initQ¨PropertyÍÍ­ÂÂÂNªIdentifierÍÍ©«cookingTimeR§LiteralÍ«Í­¢30¤initQ¨PropertyÍ¸ÍÌÂÂÂNªIdentifierÍ¸ÍÂªdifficultyR§LiteralÍÄÍÌ¦medium¨'medium'¤initQ¨PropertyÍ×Í	ÂÂÂNªIdentifierÍ×Íâ«ingredientsO¯ArrayExpressionÍäÍ	•R§LiteralÍåÍê©äº”èŠ±è‚‰«'äº”èŠ±è‚‰'R§LiteralÍìÍğ¦é’æ¤’¨'é’æ¤’'R§LiteralÍòÍö¦è’œè‹—¨'è’œè‹—'R§LiteralÍøÍı©è±†ç“£é…±«'è±†ç“£é…±'R§LiteralÍÿÍ	©ç”œé¢é…±«'ç”œé¢é…±'¤initQ¨PropertyÍ	Í	¾ÂÂÂNªIdentifierÍ	Í	¥stepsO¯ArrayExpressionÍ	Í	¾•R§LiteralÍ	&Í	7Ù-äº”èŠ±è‚‰æ•´å—å†·æ°´ä¸‹é”…ï¼Œç…®è‡³å…«æˆç†ŸÙ/'äº”èŠ±è‚‰æ•´å—å†·æ°´ä¸‹é”…ï¼Œç…®è‡³å…«æˆç†Ÿ'R§LiteralÍ	FÍ	UÙ'æ™¾å‡‰ååˆ‡æˆè–„ç‰‡ï¼ˆç¯ç›çªçŠ¶ï¼‰Ù)'æ™¾å‡‰ååˆ‡æˆè–„ç‰‡ï¼ˆç¯ç›çªçŠ¶ï¼‰'R§LiteralÍ	dÍ	o»é’æ¤’åˆ‡å—ï¼Œè’œè‹—åˆ‡æ®µ½'é’æ¤’åˆ‡å—ï¼Œè’œè‹—åˆ‡æ®µ'R§LiteralÍ	~Í	Ù-çƒ­é”…ä¸‹è‚‰ç‰‡ç…¸ç‚’å‡ºæ²¹ï¼ˆèµ·ç¯ç›çªï¼‰Ù/'çƒ­é”…ä¸‹è‚‰ç‰‡ç…¸ç‚’å‡ºæ²¹ï¼ˆèµ·ç¯ç›çªï¼‰'R§LiteralÍ	Í	³Ù9åŠ è±†ç“£é…±å’Œç”œé¢é…±ç‚’åŒ€ï¼Œä¸‹è”¬èœç‚’æ–­ç”Ÿå³å¯Ù;'åŠ è±†ç“£é…±å’Œç”œé¢é…±ç‚’åŒ€ï¼Œä¸‹è”¬èœç‚’æ–­ç”Ÿå³å¯'¤initQ¨PropertyÍ	ÉÍ
+ÂÂÂNªIdentifierÍ	ÉÍ	Ò©nutritionP°ObjectExpressionÍ	ÔÍ
+”Q¨PropertyÍ	ÖÍ	ãÂÂÂNªIdentifierÍ	ÖÍ	Ş¨caloriesR§LiteralÍ	àÍ	ãÍ¤£420¤initQ¨PropertyÍ	åÍ	ğÂÂÂNªIdentifierÍ	åÍ	ì§proteinR§LiteralÍ	îÍ	ğ¢18¤initQ¨PropertyÍ	òÍ	ûÂÂÂNªIdentifierÍ	òÍ	÷¥carbsR§LiteralÍ	ùÍ	û
+¢10¤initQ¨PropertyÍ	ıÍ
+ÂÂÂNªIdentifierÍ	ıÍ
+ £fatR§LiteralÍ
+Í
+#¢35¤init¤initQ¨PropertyÍ
+Í
+)ÂÂÂNªIdentifierÍ
+Í
+¤tagsO¯ArrayExpressionÍ
+Í
+)“R§LiteralÍ
+Í
+¦é¦™è¾£¨'é¦™è¾£'R§LiteralÍ
+Í
+"¦ä¸‹é¥­¨'ä¸‹é¥­'R§LiteralÍ
+$Í
+(¦ç»å…¸¨'ç»å…¸'¤initP°ObjectExpressionÍ
+7Íj›Q¨PropertyÍ
+BÍ
+JÂÂÂNªIdentifierÍ
+BÍ
+D¢idR§LiteralÍ
+FÍ
+J¢13¤'13'¤initQ¨PropertyÍ
+UÍ
+aÂÂÂNªIdentifierÍ
+UÍ
+Y¤nameR§LiteralÍ
+[Í
+a¬å¤«å¦»è‚ºç‰‡®'å¤«å¦»è‚ºç‰‡'¤initQ¨PropertyÍ
+lÍ
+ŒÂÂÂNªIdentifierÍ
+lÍ
+w«cuisineTypeS°MemberExpressionÍ
+yÍ
+ŒNªIdentifierÍ
+yÍ
+„«CuisineTypeNªIdentifierÍ
+…Í
+Œ§SICHUANÂÂ¤initQ¨PropertyÍ
+—Í
+·ÂÂÂNªIdentifierÍ
+—Í
+¢«descriptionR§LiteralÍ
+¤Í
+·Ù3è‰²æ³½çº¢äº®ï¼Œè´¨åœ°è½¯å«©ï¼Œå£å‘³éº»è¾£æµ“é¦™ã€‚Ù5'è‰²æ³½çº¢äº®ï¼Œè´¨åœ°è½¯å«©ï¼Œå£å‘³éº»è¾£æµ“é¦™ã€‚'¤initQ¨PropertyÍ
+ÂÍ
+ÍÂÂÂNªIdentifierÍ
+ÂÍ
+Ç¥imageR§LiteralÍ
+ÉÍ
+Í¤ğŸ¥©¦'ğŸ¥©'¤initQ¨PropertyÍ
+ØÍ
+çÂÂÂNªIdentifierÍ
+ØÍ
+ã«cookingTimeR§LiteralÍ
+åÍ
+ç(¢40¤initQ¨PropertyÍ
+òÍÂÂÂNªIdentifierÍ
+òÍ
+üªdifficultyR§LiteralÍ
+şÍ¦medium¨'medium'¤initQ¨PropertyÍÍEÂÂÂNªIdentifierÍÍ«ingredientsO¯ArrayExpressionÍÍE–R§LiteralÍÍ#¦ç‰›è‚‰¨'ç‰›è‚‰'R§LiteralÍ%Í)¦ç‰›èˆŒ¨'ç‰›èˆŒ'R§LiteralÍ+Í/¦ç‰›è‚š¨'ç‰›è‚š'R§LiteralÍ1Í6©èŠ±æ¤’æ²¹«'èŠ±æ¤’æ²¹'R§LiteralÍ8Í=©è¾£æ¤’æ²¹«'è¾£æ¤’æ²¹'R§LiteralÍ?ÍD©èŠ±ç”Ÿç¢«'èŠ±ç”Ÿç¢'¤initQ¨PropertyÍPÍùÂÂÂNªIdentifierÍPÍU¥stepsO¯ArrayExpressionÍWÍù•R§LiteralÍfÍwÙ-ç‰›è‚‰ç‰›èˆŒç‰›è‚šåˆ†åˆ«åŠ é¦™æ–™å¤åˆ¶æˆç†ŸÙ/'ç‰›è‚‰ç‰›èˆŒç‰›è‚šåˆ†åˆ«åŠ é¦™æ–™å¤åˆ¶æˆç†Ÿ'R§LiteralÍ†Í’¾æ™¾å‡‰ååˆ‡æˆè–„ä¸”å¤§çš„ç‰‡Ù 'æ™¾å‡‰ååˆ‡æˆè–„ä¸”å¤§çš„ç‰‡'R§LiteralÍ¡Í·Ù<è°ƒåˆ¶ç§˜åˆ¶çº¢æ²¹æ±æ–™ï¼ˆçº¢æ²¹ã€èŠ±æ¤’ç²‰ã€é…±æ²¹ç­‰ï¼‰Ù>'è°ƒåˆ¶ç§˜åˆ¶çº¢æ²¹æ±æ–™ï¼ˆçº¢æ²¹ã€èŠ±æ¤’ç²‰ã€é…±æ²¹ç­‰ï¼‰'R§LiteralÍÆÍÒ¾å°†è‚‰ç‰‡æ‘†ç›˜ï¼Œæ·‹ä¸Šæ±æ–™Ù 'å°†è‚‰ç‰‡æ‘†ç›˜ï¼Œæ·‹ä¸Šæ±æ–™'R§LiteralÍáÍîÙ!æ’’ä¸ŠèŠ±ç”Ÿç¢ã€èŠéº»å’Œé¦™èœÙ#'æ’’ä¸ŠèŠ±ç”Ÿç¢ã€èŠéº»å’Œé¦™èœ'¤initQ¨PropertyÍÍ@ÂÂÂNªIdentifierÍÍ©nutritionP°ObjectExpressionÍÍ@”Q¨PropertyÍÍÂÂÂNªIdentifierÍÍ¨caloriesR§LiteralÍÍÍ|£380¤initQ¨PropertyÍ Í+ÂÂÂNªIdentifierÍ Í'§proteinR§LiteralÍ)Í+¢28¤initQ¨PropertyÍ-Í5ÂÂÂNªIdentifierÍ-Í2¥carbsR§LiteralÍ4Í5¡5¤initQ¨PropertyÍ7Í>ÂÂÂNªIdentifierÍ7Í:£fatR§LiteralÍ<Í>¢28¤init¤initQ¨PropertyÍKÍcÂÂÂNªIdentifierÍKÍO¤tagsO¯ArrayExpressionÍQÍc“R§LiteralÍRÍV¦éº»è¾£¨'éº»è¾£'R§LiteralÍXÍ\¦å‡‰èœ¨'å‡‰èœ'R§LiteralÍ^Íb¦ä¸‹é…’¨'ä¸‹é…’'¤initP°ObjectExpressionÍqÍ¨›Q¨PropertyÍ|Í„ÂÂÂNªIdentifierÍ|Í~¢idR§LiteralÍ€Í„¢14¤'14'¤initQ¨PropertyÍÍ›ÂÂÂNªIdentifierÍÍ“¤nameR§LiteralÍ•Í›¬é±¼é¦™è‚‰ä¸®'é±¼é¦™è‚‰ä¸'¤initQ¨PropertyÍ¦ÍÆÂÂÂNªIdentifierÍ¦Í±«cuisineTypeS°MemberExpressionÍ³ÍÆNªIdentifierÍ³Í¾«CuisineTypeNªIdentifierÍ¿ÍÆ§SICHUANÂÂ¤initQ¨PropertyÍÑÍöÂÂÂNªIdentifierÍÑÍÜ«descriptionR§LiteralÍŞÍöÙBå’¸ç”œé…¸è¾£å…¼å¤‡ï¼Œè‘±å§œè’œå‘³æµ“éƒï¼Œæ²¡æœ‰é±¼çš„é±¼é¦™èœã€‚ÙD'å’¸ç”œé…¸è¾£å…¼å¤‡ï¼Œè‘±å§œè’œå‘³æµ“éƒï¼Œæ²¡æœ‰é±¼çš„é±¼é¦™èœã€‚'¤initQ¨PropertyÍÍÂÂÂNªIdentifierÍÍ¥imageR§LiteralÍÍ¤ğŸ–¦'ğŸ–'¤initQ¨PropertyÍÍ&ÂÂÂNªIdentifierÍÍ"«cookingTimeR§LiteralÍ$Í&¢25¤initQ¨PropertyÍ1ÍEÂÂÂNªIdentifierÍ1Í;ªdifficultyR§LiteralÍ=ÍE¦medium¨'medium'¤initQ¨PropertyÍPÍ‚ÂÂÂNªIdentifierÍPÍ[«ingredientsO¯ArrayExpressionÍ]Í‚–R§LiteralÍ^Íc©çŒªè‚‰ä¸«'çŒªè‚‰ä¸'R§LiteralÍeÍj©å†¬ç¬‹ä¸«'å†¬ç¬‹ä¸'R§LiteralÍlÍq©æœ¨è€³ä¸«'æœ¨è€³ä¸'R§LiteralÍsÍw¦æ³¡æ¤’¨'æ³¡æ¤’'R§LiteralÍyÍ|£ç³–¥'ç³–'R§LiteralÍ~Í£é†‹¥'é†‹'¤initQ¨PropertyÍÍ6ÂÂÂNªIdentifierÍÍ’¥stepsO¯ArrayExpressionÍ”Í6•R§LiteralÍ£Í±Ù$è‚‰ä¸ç”¨æ·€ç²‰å’Œæ–™é…’è…Œåˆ¶ä¸Šæµ†Ù&'è‚‰ä¸ç”¨æ·€ç²‰å’Œæ–™é…’è…Œåˆ¶ä¸Šæµ†'R§LiteralÍÀÍÏÙ'è°ƒåˆ¶é±¼é¦™æ±ï¼ˆç³–é†‹æ¯”ä¾‹å…³é”®ï¼‰Ù)'è°ƒåˆ¶é±¼é¦™æ±ï¼ˆç³–é†‹æ¯”ä¾‹å…³é”®ï¼‰'R§LiteralÍŞÍê¾çƒ­é”…å‡‰æ²¹æ»‘ç‚’è‚‰ä¸ç››èµ·Ù 'çƒ­é”…å‡‰æ²¹æ»‘ç‚’è‚‰ä¸ç››èµ·'R§LiteralÍùÍ¾çˆ†ç‚’æ³¡æ¤’å‡ºçº¢æ²¹å’Œé¦™å‘³Ù 'çˆ†ç‚’æ³¡æ¤’å‡ºçº¢æ²¹å’Œé¦™å‘³'R§LiteralÍÍ+Ù?ä¸‹é…èœç‚’æ–­ç”Ÿï¼Œå›é”…è‚‰ä¸ï¼Œå€’å…¥é±¼é¦™æ±å¿«é€Ÿç¿»ç‚’ÙA'ä¸‹é…èœç‚’æ–­ç”Ÿï¼Œå›é”…è‚‰ä¸ï¼Œå€’å…¥é±¼é¦™æ±å¿«é€Ÿç¿»ç‚’'¤initQ¨PropertyÍAÍ~ÂÂÂNªIdentifierÍAÍJ©nutritionP°ObjectExpressionÍLÍ~”Q¨PropertyÍNÍ[ÂÂÂNªIdentifierÍNÍV¨caloriesR§LiteralÍXÍ[Í,£300¤initQ¨PropertyÍ]ÍhÂÂÂNªIdentifierÍ]Íd§proteinR§LiteralÍfÍh¢22¤initQ¨PropertyÍjÍsÂÂÂNªIdentifierÍjÍo¥carbsR§LiteralÍqÍs¢12¤initQ¨PropertyÍuÍ|ÂÂÂNªIdentifierÍuÍx£fatR§LiteralÍzÍ|¢18¤init¤initQ¨PropertyÍ‰Í¡ÂÂÂNªIdentifierÍ‰Í¤tagsO¯ArrayExpressionÍÍ¡“R§LiteralÍÍ”¦é±¼é¦™¨'é±¼é¦™'R§LiteralÍ–Íš¦ä¸‹é¥­¨'ä¸‹é¥­'R§LiteralÍœÍ ¦ç»å…¸¨'ç»å…¸'¤init¥constÀK¶ExportNamedDeclarationÍ®ÍÙL³VariableDeclarationÍµÍÙ‘M²VariableDeclaratorÍ»ÍØNªIdentifierÍ»ÍÆ«RECIPES_NEWO¯ArrayExpressionÍÉÍØšP°ObjectExpressionÍÛÍ‘›Q¨PropertyÍæÍïÂÂÂNªIdentifierÍæÍè¢idR§LiteralÍêÍï£100¥'100'¤initQ¨PropertyÍúÍÂÂÂNªIdentifierÍúÍş¤nameR§LiteralÍ Í¯å—ä¹³äº”èŠ±è‚‰±'å—ä¹³äº”èŠ±è‚‰'¤initQ¨PropertyÍÍ4ÂÂÂNªIdentifierÍÍ«cuisineTypeS°MemberExpressionÍÍ4NªIdentifierÍÍ*«CuisineTypeNªIdentifierÍ+Í4©CANTONESEÂÂ¤initQ¨PropertyÍ?Í_ÂÂÂNªIdentifierÍ?ÍJ«descriptionR§LiteralÍLÍ_Ù3è‰²æ³½çº¢äº®ã€è‚¥è€Œä¸è…»ï¼Œå—ä¹³é¦™æ°”æµ“éƒã€‚Ù5'è‰²æ³½çº¢äº®ã€è‚¥è€Œä¸è…»ï¼Œå—ä¹³é¦™æ°”æµ“éƒã€‚'¤initQ¨PropertyÍjÍuÂÂÂNªIdentifierÍjÍo¥imageR§LiteralÍqÍu¤ğŸ¥“¦'ğŸ¥“'¤initQ¨PropertyÍ€ÍÂÂÂNªIdentifierÍ€Í‹«cookingTimeR§LiteralÍÍ<¢60¤initQ¨PropertyÍšÍ®ÂÂÂNªIdentifierÍšÍ¤ªdifficultyR§LiteralÍ¦Í®¦medium¨'medium'¤initQ¨PropertyÍ¹ÍåÂÂÂNªIdentifierÍ¹ÍÄ«ingredientsO¯ArrayExpressionÍÆÍå•R§LiteralÍÇÍÌ©äº”èŠ±è‚‰«'äº”èŠ±è‚‰'R§LiteralÍÎÍÒ¦å—ä¹³¨'å—ä¹³'R§LiteralÍÔÍØ¦å†°ç³–¨'å†°ç³–'R§LiteralÍÚÍŞ¦æ–™é…’¨'æ–™é…’'R§LiteralÍàÍä¦ç”ŸæŠ½¨'ç”ŸæŠ½'¤initQ¨PropertyÍğÍÂÂÂNªIdentifierÍğÍõ¥stepsO¯ArrayExpressionÍ÷Í“R§LiteralÍøÍµäº”èŠ±è‚‰ç„¯æ°´åˆ‡å—·'äº”èŠ±è‚‰ç„¯æ°´åˆ‡å—'R§LiteralÍÍ
+¯ç‚’ç³–è‰²ä¸Šè‰²±'ç‚’ç³–è‰²ä¸Šè‰²'R§LiteralÍÍÙ,åŠ å…¥å—ä¹³ä¸è°ƒæ–™ç„–ç…®40åˆ†é’Ÿè‡³è½¯çƒ‚Ù.'åŠ å…¥å—ä¹³ä¸è°ƒæ–™ç„–ç…®40åˆ†é’Ÿè‡³è½¯çƒ‚'¤initQ¨PropertyÍ*ÍgÂÂÂNªIdentifierÍ*Í3©nutritionP°ObjectExpressionÍ5Íg”Q¨PropertyÍ7ÍDÂÂÂNªIdentifierÍ7Í?¨caloriesR§LiteralÍAÍDÍ£520¤initQ¨PropertyÍFÍQÂÂÂNªIdentifierÍFÍM§proteinR§LiteralÍOÍQ¢20¤initQ¨PropertyÍSÍ\ÂÂÂNªIdentifierÍSÍX¥carbsR§LiteralÍZÍ\¢18¤initQ¨PropertyÍ^ÍeÂÂÂNªIdentifierÍ^Ía£fatR§LiteralÍcÍe$¢36¤init¤initQ¨PropertyÍrÍŠÂÂÂNªIdentifierÍrÍv¤tagsO¯ArrayExpressionÍxÍŠ“R§LiteralÍyÍ}¦ç¡¬èœ¨'ç¡¬èœ'R§LiteralÍÍƒ¦å®¶å¸¸¨'å®¶å¸¸'R§LiteralÍ…Í‰¦ç²¤èœ¨'ç²¤èœ'¤initP°ObjectExpressionÍ˜Í^›Q¨PropertyÍ£Í¬ÂÂÂNªIdentifierÍ£Í¥¢idR§LiteralÍ§Í¬£101¥'101'¤initQ¨PropertyÍ·ÍÄÂÂÂNªIdentifierÍ·Í»¤nameR§LiteralÍ½ÍÄ¯å—ç“œè’¸æ’éª¨±'å—ç“œè’¸æ’éª¨'¤initQ¨PropertyÍÏÍñÂÂÂNªIdentifierÍÏÍÚ«cuisineTypeS°MemberExpressionÍÜÍñNªIdentifierÍÜÍç«CuisineTypeNªIdentifierÍèÍñ©CANTONESEÂÂ¤initQ¨PropertyÍüÍ ÂÂÂNªIdentifierÍüÍ«descriptionR§LiteralÍ	Í Ù?æ¸…ç”œèåˆè±†è±‰é¦™ï¼Œè’¸åˆ¶æœ€å¤§ç¨‹åº¦ä¿ç•™åŸæ±åŸå‘³ã€‚ÙA'æ¸…ç”œèåˆè±†è±‰é¦™ï¼Œè’¸åˆ¶æœ€å¤§ç¨‹åº¦ä¿ç•™åŸæ±åŸå‘³ã€‚'¤initQ¨PropertyÍ+Í6ÂÂÂNªIdentifierÍ+Í0¥imageR§LiteralÍ2Í6¤ğŸ–¦'ğŸ–'¤initQ¨PropertyÍAÍPÂÂÂNªIdentifierÍAÍL«cookingTimeR§LiteralÍNÍP#¢35¤initQ¨PropertyÍ[ÍmÂÂÂNªIdentifierÍ[ÍeªdifficultyR§LiteralÍgÍm¤easy¦'easy'¤initQ¨PropertyÍxÍ¢ÂÂÂNªIdentifierÍxÍƒ«ingredientsO¯ArrayExpressionÍ…Í¢•R§LiteralÍ†ÍŠ¦æ’éª¨¨'æ’éª¨'R§LiteralÍŒÍ¦å—ç“œ¨'å—ç“œ'R§LiteralÍ’Í–¦è±†è±‰¨'è±†è±‰'R§LiteralÍ˜Íœ¦è‘±å§œ¨'è‘±å§œ'R§LiteralÍÍ¡£ç›¥'ç›'¤initQ¨PropertyÍ­ÍæÂÂÂNªIdentifierÍ­Í²¥stepsO¯ArrayExpressionÍ´Íæ“R§LiteralÍµÍÇÙ,æ’éª¨ç”¨è±†è±‰ã€ç”Ÿç²‰ã€æ²¹è…Œåˆ¶10åˆ†é’ŸÙ.'æ’éª¨ç”¨è±†è±‰ã€ç”Ÿç²‰ã€æ²¹è…Œåˆ¶10åˆ†é’Ÿ'R§LiteralÍÉÍÓ¸å—ç“œåˆ‡ç‰‡å«åœ¨ç›˜åº•º'å—ç“œåˆ‡ç‰‡å«åœ¨ç›˜åº•'R§LiteralÍÕÍåÙ&æ‘†ä¸Šæ’éª¨ï¼Œä¸Šé”…å¤§ç«è’¸25åˆ†é’ŸÙ('æ‘†ä¸Šæ’éª¨ï¼Œä¸Šé”…å¤§ç«è’¸25åˆ†é’Ÿ'¤initQ¨PropertyÍñÍ.ÂÂÂNªIdentifierÍñÍú©nutritionP°ObjectExpressionÍüÍ.”Q¨PropertyÍşÍÂÂÂNªIdentifierÍşÍ¨caloriesR§LiteralÍÍÍ|£380¤initQ¨PropertyÍÍÂÂÂNªIdentifierÍÍ§proteinR§LiteralÍÍ¢24¤initQ¨PropertyÍÍ#ÂÂÂNªIdentifierÍÍ¥carbsR§LiteralÍ!Í#¢22¤initQ¨PropertyÍ%Í,ÂÂÂNªIdentifierÍ%Í(£fatR§LiteralÍ*Í,¢18¤init¤initQ¨PropertyÍ9ÍWÂÂÂNªIdentifierÍ9Í=¤tagsO¯ArrayExpressionÍ?ÍW”R§LiteralÍ@ÍD¦è’¸èœ¨'è’¸èœ'R§LiteralÍFÍJ¦å®¶å¸¸¨'å®¶å¸¸'R§LiteralÍLÍP¦æ¸…ç”œ¨'æ¸…ç”œ'R§LiteralÍRÍV¦å¥åº·¨'å¥åº·'¤initP°ObjectExpressionÍeÍ&›Q¨PropertyÍpÍyÂÂÂNªIdentifierÍpÍr¢idR§LiteralÍtÍy£102¥'102'¤initQ¨PropertyÍ„ÍÂÂÂNªIdentifierÍ„Íˆ¤nameR§LiteralÍŠÍ¬ç•ªèŒ„ç‰›è…©®'ç•ªèŒ„ç‰›è…©'¤initQ¨PropertyÍ›Í½ÂÂÂNªIdentifierÍ›Í¦«cuisineTypeS°MemberExpressionÍ¨Í½NªIdentifierÍ¨Í³«CuisineTypeNªIdentifierÍ´Í½©CANTONESEÂÂ¤initQ¨PropertyÍÈÍèÂÂÂNªIdentifierÍÈÍÓ«descriptionR§LiteralÍÕÍèÙ3ç‰›è…©è½¯çƒ‚ã€æ±¤æ±é…¸ç”œå¼€èƒƒï¼Œæ‹Œé¥­ä¸€ç»ã€‚Ù5'ç‰›è…©è½¯çƒ‚ã€æ±¤æ±é…¸ç”œå¼€èƒƒï¼Œæ‹Œé¥­ä¸€ç»ã€‚'¤initQ¨PropertyÍóÍşÂÂÂNªIdentifierÍóÍø¥imageR§LiteralÍúÍş¤ğŸ¥©¦'ğŸ¥©'¤initQ¨PropertyÍ	ÍÂÂÂNªIdentifierÍ	Í«cookingTimeR§LiteralÍÍÌZ¢90¤initQ¨PropertyÍ#Í7ÂÂÂNªIdentifierÍ#Í-ªdifficultyR§LiteralÍ/Í7¦medium¨'medium'¤initQ¨PropertyÍBÍmÂÂÂNªIdentifierÍBÍM«ingredientsO¯ArrayExpressionÍOÍm•R§LiteralÍPÍT¦ç‰›è…©¨'ç‰›è…©'R§LiteralÍVÍZ¦ç•ªèŒ„¨'ç•ªèŒ„'R§LiteralÍ\Í`¦æ´‹è‘±¨'æ´‹è‘±'R§LiteralÍbÍg©ç•ªèŒ„é…±«'ç•ªèŒ„é…±'R§LiteralÍiÍl£ç›¥'ç›'¤initQ¨PropertyÍxÍ´ÂÂÂNªIdentifierÍxÍ}¥stepsO¯ArrayExpressionÍÍ´”R§LiteralÍ€ÍŠ¸ç‰›è…©å†·æ°´ç„¯æ°´å»è…¥º'ç‰›è…©å†·æ°´ç„¯æ°´å»è…¥'R§LiteralÍŒÍ–¸ç‚’é¦™æ´‹è‘±å’Œç•ªèŒ„å—º'ç‚’é¦™æ´‹è‘±å’Œç•ªèŒ„å—'R§LiteralÍ˜Í¨Ù$åŠ å…¥ç‰›è…©å’Œå¼€æ°´ç‚–ç…®1.5å°æ—¶Ù&'åŠ å…¥ç‰›è…©å’Œå¼€æ°´ç‚–ç…®1.5å°æ—¶'R§LiteralÍªÍ³µå‡ºé”…å‰åŠ ç›è°ƒå‘³·'å‡ºé”…å‰åŠ ç›è°ƒå‘³'¤initQ¨PropertyÍ¿ÍüÂÂÂNªIdentifierÍ¿ÍÈ©nutritionP°ObjectExpressionÍÊÍü”Q¨PropertyÍÌÍÙÂÂÂNªIdentifierÍÌÍÔ¨caloriesR§LiteralÍÖÍÙÍ¤£420¤initQ¨PropertyÍÛÍæÂÂÂNªIdentifierÍÛÍâ§proteinR§LiteralÍäÍæ¢28¤initQ¨PropertyÍèÍñÂÂÂNªIdentifierÍèÍí¥carbsR§LiteralÍïÍñ¢20¤initQ¨PropertyÍóÍúÂÂÂNªIdentifierÍóÍö£fatR§LiteralÍøÍú¢22¤init¤initQ¨PropertyÍÍÂÂÂNªIdentifierÍÍ¤tagsO¯ArrayExpressionÍÍ“R§LiteralÍÍ¦ç‚–èœ¨'ç‚–èœ'R§LiteralÍÍ¦å®¶å¸¸¨'å®¶å¸¸'R§LiteralÍÍ¦ç•ªèŒ„¨'ç•ªèŒ„'¤initP°ObjectExpressionÍ-ÍÑ›Q¨PropertyÍ8ÍAÂÂÂNªIdentifierÍ8Í:¢idR§LiteralÍ<ÍA£107¥'107'¤initQ¨PropertyÍLÍZÂÂÂNªIdentifierÍLÍP¤nameR§LiteralÍRÍZ²è—œéº¦é¸¡èƒ¸æ²™æ‹‰´'è—œéº¦é¸¡èƒ¸æ²™æ‹‰'¤initQ¨PropertyÍeÍƒÂÂÂNªIdentifierÍeÍp«cuisineTypeS°MemberExpressionÍrÍƒNªIdentifierÍrÍ}«CuisineTypeNªIdentifierÍ~Íƒ¥LIGHTÂÂ¤initQ¨PropertyÍÍ©ÂÂÂNªIdentifierÍÍ™«descriptionR§LiteralÍ›Í©Ù å½©è™¹è¥å…»ç¢—ï¼Œ10åˆ†é’Ÿå®ŒæˆÙ"'å½©è™¹è¥å…»ç¢—ï¼Œ10åˆ†é’Ÿå®Œæˆ'¤initQ¨PropertyÍ´Í¿ÂÂÂNªIdentifierÍ´Í¹¥imageR§LiteralÍ»Í¿¤ğŸ¥—¦'ğŸ¥—'¤initQ¨PropertyÍÊÍÙÂÂÂNªIdentifierÍÊÍÕ«cookingTimeR§LiteralÍ×ÍÙ
+¢10¤initQ¨PropertyÍäÍöÂÂÂNªIdentifierÍäÍîªdifficultyR§LiteralÍğÍö¤easy¦'easy'¤initQ¨PropertyÍÍ1ÂÂÂNªIdentifierÍÍ«ingredientsO¯ArrayExpressionÍÍ1•R§LiteralÍÍ¬ä¸‰è‰²è—œéº¦®'ä¸‰è‰²è—œéº¦'R§LiteralÍÍ©é¸¡èƒ¸è‚‰«'é¸¡èƒ¸è‚‰'R§LiteralÍÍ#©è¥¿å…°èŠ±«'è¥¿å…°èŠ±'R§LiteralÍ%Í)¦å½©æ¤’¨'å½©æ¤’'R§LiteralÍ+Í0©æ²¹é†‹æ±«'æ²¹é†‹æ±'¤initQ¨PropertyÍ<Í_ÂÂÂNªIdentifierÍ<ÍA¥stepsO¯ArrayExpressionÍCÍ_“R§LiteralÍDÍK¯ç…é¸¡èƒ¸åˆ‡ç‰‡±'ç…é¸¡èƒ¸åˆ‡ç‰‡'R§LiteralÍMÍVµè—œéº¦ä¸è”¬èœæ‹ŒåŒ€·'è—œéº¦ä¸è”¬èœæ‹ŒåŒ€'R§LiteralÍXÍ^¬æ·‹æ²¹é†‹æ±®'æ·‹æ²¹é†‹æ±'¤initQ¨PropertyÍjÍ§ÂÂÂNªIdentifierÍjÍs©nutritionP°ObjectExpressionÍuÍ§”Q¨PropertyÍwÍ„ÂÂÂNªIdentifierÍwÍ¨caloriesR§LiteralÍÍ„Í@£320¤initQ¨PropertyÍ†Í‘ÂÂÂNªIdentifierÍ†Í§proteinR§LiteralÍÍ‘¢28¤initQ¨PropertyÍ“ÍœÂÂÂNªIdentifierÍ“Í˜¥carbsR§LiteralÍšÍœ¢28¤initQ¨PropertyÍÍ¥ÂÂÂNªIdentifierÍÍ¡£fatR§LiteralÍ£Í¥
+¢10¤init¤initQ¨PropertyÍ²ÍÊÂÂÂNªIdentifierÍ²Í¶¤tagsO¯ArrayExpressionÍ¸ÍÊ“R§LiteralÍ¹Í½¦ä½è„‚¨'ä½è„‚'R§LiteralÍ¿ÍÃ¦ä½å¡¨'ä½å¡'R§LiteralÍÅÍÉ¦æ²™æ‹‰¨'æ²™æ‹‰'¤initP°ObjectExpressionÍØÍ{›Q¨PropertyÍãÍìÂÂÂNªIdentifierÍãÍå¢idR§LiteralÍçÍì£108¥'108'¤initQ¨PropertyÍ÷ÍÂÂÂNªIdentifierÍ÷Íû¤nameR§LiteralÍıÍ¯è±†è…èŒè‡ç…²±'è±†è…èŒè‡ç…²'¤initQ¨PropertyÍÍ-ÂÂÂNªIdentifierÍÍ«cuisineTypeS°MemberExpressionÍÍ-NªIdentifierÍÍ'«CuisineTypeNªIdentifierÍ(Í-¥LIGHTÂÂ¤initQ¨PropertyÍ8ÍVÂÂÂNªIdentifierÍ8ÍC«descriptionR§LiteralÍEÍVÙ-é²œå‘³ä¸å«©æ»‘ç»“åˆï¼Œæ— éœ€é¸¡ç²¾ä¹Ÿå¾ˆé²œÙ/'é²œå‘³ä¸å«©æ»‘ç»“åˆï¼Œæ— éœ€é¸¡ç²¾ä¹Ÿå¾ˆé²œ'¤initQ¨PropertyÍaÍlÂÂÂNªIdentifierÍaÍf¥imageR§LiteralÍhÍl¤ğŸ²¦'ğŸ²'¤initQ¨PropertyÍwÍ†ÂÂÂNªIdentifierÍwÍ‚«cookingTimeR§LiteralÍ„Í†¢25¤initQ¨PropertyÍ‘Í£ÂÂÂNªIdentifierÍ‘Í›ªdifficultyR§LiteralÍÍ£¤easy¦'easy'¤initQ¨PropertyÍ®ÍÚÂÂÂNªIdentifierÍ®Í¹«ingredientsO¯ArrayExpressionÍ»ÍÚ•R§LiteralÍ¼ÍÁ©åŒ—è±†è…«'åŒ—è±†è…'R§LiteralÍÃÍÇ¦é¦™è‡¨'é¦™è‡'R§LiteralÍÉÍÎ©é‡‘é’ˆè‡«'é‡‘é’ˆè‡'R§LiteralÍĞÍÔ¦è‘±å§œ¨'è‘±å§œ'R§LiteralÍÖÍÙ£ç›¥'ç›'¤initQ¨PropertyÍåÍ	ÂÂÂNªIdentifierÍåÍê¥stepsO¯ArrayExpressionÍìÍ	“R§LiteralÍíÍó¬ç…¸é¦™èŒè‡®'ç…¸é¦™èŒè‡'R§LiteralÍõÍşµåŠ å…¥è±†è…ä¸é«˜æ±¤·'åŠ å…¥è±†è…ä¸é«˜æ±¤'R§LiteralÍ Í²å°ç«ç…®è‡³å…¥å‘³´'å°ç«ç…®è‡³å…¥å‘³'¤initQ¨PropertyÍÍQÂÂÂNªIdentifierÍÍ©nutritionP°ObjectExpressionÍÍQ”Q¨PropertyÍ!Í.ÂÂÂNªIdentifierÍ!Í)¨caloriesR§LiteralÍ+Í.Í£260¤initQ¨PropertyÍ0Í;ÂÂÂNªIdentifierÍ0Í7§proteinR§LiteralÍ9Í;¢18¤initQ¨PropertyÍ=ÍFÂÂÂNªIdentifierÍ=ÍB¥carbsR§LiteralÍDÍF¢16¤initQ¨PropertyÍHÍOÂÂÂNªIdentifierÍHÍK£fatR§LiteralÍMÍO¢12¤init¤initQ¨PropertyÍ\ÍtÂÂÂNªIdentifierÍ\Í`¤tagsO¯ArrayExpressionÍbÍt“R§LiteralÍcÍg¦æ¸…æ·¡¨'æ¸…æ·¡'R§LiteralÍiÍm¦èŒè‡¨'èŒè‡'R§LiteralÍoÍs¦å®¶å¸¸¨'å®¶å¸¸'¤initP°ObjectExpressionÍ‚Í›Q¨PropertyÍÍ–ÂÂÂNªIdentifierÍÍ¢idR§LiteralÍ‘Í–£109¥'109'¤initQ¨PropertyÍ¡Í®ÂÂÂNªIdentifierÍ¡Í¥¤nameR§LiteralÍ§Í®¯ç‡•éº¦é²œè™¾é¥¼±'ç‡•éº¦é²œè™¾é¥¼'¤initQ¨PropertyÍ¹Í×ÂÂÂNªIdentifierÍ¹ÍÄ«cuisineTypeS°MemberExpressionÍÆÍ×NªIdentifierÍÆÍÑ«CuisineTypeNªIdentifierÍÒÍ×¥LIGHTÂÂ¤initQ¨PropertyÍâÍúÂÂÂNªIdentifierÍâÍí«descriptionR§LiteralÍïÍú»å¤–è„†é‡Œå«©ï¼Œæ—©é¤ä¼˜é€‰½'å¤–è„†é‡Œå«©ï¼Œæ—©é¤ä¼˜é€‰'¤initQ¨PropertyÍÍÂÂÂNªIdentifierÍÍ
+¥imageR§LiteralÍÍ¤ğŸ¤¦'ğŸ¤'¤initQ¨PropertyÍÍ*ÂÂÂNªIdentifierÍÍ&«cookingTimeR§LiteralÍ(Í*¢20¤initQ¨PropertyÍ5ÍGÂÂÂNªIdentifierÍ5Í?ªdifficultyR§LiteralÍAÍG¤easy¦'easy'¤initQ¨PropertyÍRÍ}ÂÂÂNªIdentifierÍRÍ]«ingredientsO¯ArrayExpressionÍ_Í}•R§LiteralÍ`Íd¦è™¾ä»¨'è™¾ä»'R§LiteralÍfÍj¦ç‡•éº¦¨'ç‡•éº¦'R§LiteralÍlÍp¦é¸¡è›‹¨'é¸¡è›‹'R§LiteralÍrÍu£ç›¥'ç›'R§LiteralÍwÍ|©é»‘èƒ¡æ¤’«'é»‘èƒ¡æ¤’'¤initQ¨PropertyÍˆÍ¨ÂÂÂNªIdentifierÍˆÍ¥stepsO¯ArrayExpressionÍÍ¨’R§LiteralÍÍ›»è™¾ä»åˆ‡ç¢ä¸ç‡•éº¦æ‹ŒåŒ€½'è™¾ä»åˆ‡ç¢ä¸ç‡•éº¦æ‹ŒåŒ€'R§LiteralÍÍ§¸æˆå‹ç…è‡³ä¸¤é¢é‡‘é»„º'æˆå‹ç…è‡³ä¸¤é¢é‡‘é»„'¤initQ¨PropertyÍ³ÍïÂÂÂNªIdentifierÍ³Í¼©nutritionP°ObjectExpressionÍ¾Íï”Q¨PropertyÍÀÍÍÂÂÂNªIdentifierÍÀÍÈ¨caloriesR§LiteralÍÊÍÍÍ£280¤initQ¨PropertyÍÏÍÚÂÂÂNªIdentifierÍÏÍÖ§proteinR§LiteralÍØÍÚ¢22¤initQ¨PropertyÍÜÍåÂÂÂNªIdentifierÍÜÍá¥carbsR§LiteralÍãÍå¢22¤initQ¨PropertyÍçÍíÂÂÂNªIdentifierÍçÍê£fatR§LiteralÍìÍí¡8¤init¤initQ¨PropertyÍúÍÂÂÂNªIdentifierÍúÍş¤tagsO¯ArrayExpressionÍ Í“R§LiteralÍÍ©é«˜è›‹ç™½«'é«˜è›‹ç™½'R§LiteralÍÍ¦æ—©é¤¨'æ—©é¤'R§LiteralÍÍ¦ä½è„‚¨'ä½è„‚'¤initP°ObjectExpressionÍ!ÍØ›Q¨PropertyÍ,Í5ÂÂÂNªIdentifierÍ,Í.¢idR§LiteralÍ0Í5£117¥'117'¤initQ¨PropertyÍ@Í[ÂÂÂNªIdentifierÍ@ÍD¤nameR§LiteralÍFÍ[Ù1ä½GIå¥—é¤ï¼ˆæ¸…è’¸é±¼+ç³™ç±³é¥­+å‡‰æ‹Œé¸¡ä¸ï¼‰Ù3'ä½GIå¥—é¤ï¼ˆæ¸…è’¸é±¼+ç³™ç±³é¥­+å‡‰æ‹Œé¸¡ä¸ï¼‰'¤initQ¨PropertyÍfÍ„ÂÂÂNªIdentifierÍfÍq«cuisineTypeS°MemberExpressionÍsÍ„NªIdentifierÍsÍ~«CuisineTypeNªIdentifierÍÍ„¥LIGHTÂÂ¤initQ¨PropertyÍÍ¯ÂÂÂNªIdentifierÍÍš«descriptionR§LiteralÍœÍ¯Ù/ä½GIç¢³æ°´æ­é…ä¼˜è´¨è›‹ç™½ï¼Œè¡€ç³–æ›´ç¨³å®šÙ1'ä½GIç¢³æ°´æ­é…ä¼˜è´¨è›‹ç™½ï¼Œè¡€ç³–æ›´ç¨³å®š'¤initQ¨PropertyÍºÍÅÂÂÂNªIdentifierÍºÍ¿¥imageR§LiteralÍÁÍÅ¤ğŸ¥—¦'ğŸ¥—'¤initQ¨PropertyÍĞÍßÂÂÂNªIdentifierÍĞÍÛ«cookingTimeR§LiteralÍİÍß(¢40¤initQ¨PropertyÍêÍüÂÂÂNªIdentifierÍêÍôªdifficultyR§LiteralÍöÍü¤easy¦'easy'¤initQ¨PropertyÍÍ3ÂÂÂNªIdentifierÍÍ«ingredientsO¯ArrayExpressionÍÍ3•R§LiteralÍÍ£é±¼¥'é±¼'R§LiteralÍÍ¦ç³™ç±³¨'ç³™ç±³'R§LiteralÍ Í%©é¸¡èƒ¸è‚‰«'é¸¡èƒ¸è‚‰'R§LiteralÍ'Í+¦è”¬èœ¨'è”¬èœ'R§LiteralÍ-Í2©è°ƒå‘³æ–™«'è°ƒå‘³æ–™'¤initQ¨PropertyÍ>ÍbÂÂÂNªIdentifierÍ>ÍC¥stepsO¯ArrayExpressionÍEÍb“R§LiteralÍFÍN²è’¸é±¼ä¿ç•™åŸå‘³´'è’¸é±¼ä¿ç•™åŸå‘³'R§LiteralÍPÍV¬ç…®ç³™ç±³é¥­®'ç…®ç³™ç±³é¥­'R§LiteralÍXÍaµé¸¡ä¸å‡‰æ‹Œé…è”¬èœ·'é¸¡ä¸å‡‰æ‹Œé…è”¬èœ'¤initQ¨PropertyÍmÍªÂÂÂNªIdentifierÍmÍv©nutritionP°ObjectExpressionÍxÍª”Q¨PropertyÍzÍ‡ÂÂÂNªIdentifierÍzÍ‚¨caloriesR§LiteralÍ„Í‡Í£520¤initQ¨PropertyÍ‰Í”ÂÂÂNªIdentifierÍ‰Í§proteinR§LiteralÍ’Í”$¢36¤initQ¨PropertyÍ–ÍŸÂÂÂNªIdentifierÍ–Í›¥carbsR§LiteralÍÍŸ<¢60¤initQ¨PropertyÍ¡Í¨ÂÂÂNªIdentifierÍ¡Í¤£fatR§LiteralÍ¦Í¨
+¢10¤init¤initQ¨PropertyÍµÍÑÂÂÂNªIdentifierÍµÍ¹¤tagsO¯ArrayExpressionÍ»ÍÑ“R§LiteralÍ¼ÍÁ¥ä½GI§'ä½GI'R§LiteralÍÃÍÊ¯ç³–å°¿ç—…å‹å¥½±'ç³–å°¿ç—…å‹å¥½'R§LiteralÍÌÍĞ¦å¥—é¤¨'å¥—é¤'¤initP°ObjectExpressionÍßÍ‰›Q¨PropertyÍêÍóÂÂÂNªIdentifierÍêÍì¢idR§LiteralÍîÍó£118¥'118'¤initQ¨PropertyÍşÍÂÂÂNªIdentifierÍşÍ¤nameR§LiteralÍÍÙ'ä½GIå¥—é¤ï¼ˆèéº¦é¢+ç•ªèŒ„ç‚’è›‹ï¼‰Ù)'ä½GIå¥—é¤ï¼ˆèéº¦é¢+ç•ªèŒ„ç‚’è›‹ï¼‰'¤initQ¨PropertyÍ Í>ÂÂÂNªIdentifierÍ Í+«cuisineTypeS°MemberExpressionÍ-Í>NªIdentifierÍ-Í8«CuisineTypeNªIdentifierÍ9Í>¥LIGHTÂÂ¤initQ¨PropertyÍIÍiÂÂÂNªIdentifierÍIÍT«descriptionR§LiteralÍVÍiÙ3èéº¦é¢å‡ç³–æŒ‡æ•°ä½ï¼Œæ­é…ç•ªèŒ„è¡¥ç»´ç”Ÿç´ Ù5'èéº¦é¢å‡ç³–æŒ‡æ•°ä½ï¼Œæ­é…ç•ªèŒ„è¡¥ç»´ç”Ÿç´ '¤initQ¨PropertyÍtÍÂÂÂNªIdentifierÍtÍy¥imageR§LiteralÍ{Í¤ğŸ¥—¦'ğŸ¥—'¤initQ¨PropertyÍŠÍ™ÂÂÂNªIdentifierÍŠÍ•«cookingTimeR§LiteralÍ—Í™¢20¤initQ¨PropertyÍ¤Í¶ÂÂÂNªIdentifierÍ¤Í®ªdifficultyR§LiteralÍ°Í¶¤easy¦'easy'¤initQ¨PropertyÍÁÍìÂÂÂNªIdentifierÍÁÍÌ«ingredientsO¯ArrayExpressionÍÎÍì•R§LiteralÍÏÍÔ©èéº¦é¢«'èéº¦é¢'R§LiteralÍÖÍÚ¦ç•ªèŒ„¨'ç•ªèŒ„'R§LiteralÍÜÍà¦é¸¡è›‹¨'é¸¡è›‹'R§LiteralÍâÍæ¦è‘±èŠ±¨'è‘±èŠ±'R§LiteralÍèÍë£ç›¥'ç›'¤initQ¨PropertyÍ÷ÍÂÂÂNªIdentifierÍ÷Íü¥stepsO¯ArrayExpressionÍşÍ“R§LiteralÍÿÍ¬ç…®èéº¦é¢®'ç…®èéº¦é¢'R§LiteralÍÍ¬ç•ªèŒ„ç‚’è›‹®'ç•ªèŒ„ç‚’è›‹'R§LiteralÍÍ¬æ­é…é£Ÿç”¨®'æ­é…é£Ÿç”¨'¤initQ¨PropertyÍ!Í^ÂÂÂNªIdentifierÍ!Í*©nutritionP°ObjectExpressionÍ,Í^”Q¨PropertyÍ.Í;ÂÂÂNªIdentifierÍ.Í6¨caloriesR§LiteralÍ8Í;Í¤£420¤initQ¨PropertyÍ=ÍHÂÂÂNªIdentifierÍ=ÍD§proteinR§LiteralÍFÍH¢20¤initQ¨PropertyÍJÍSÂÂÂNªIdentifierÍJÍO¥carbsR§LiteralÍQÍS>¢62¤initQ¨PropertyÍUÍ\ÂÂÂNªIdentifierÍUÍX£fatR§LiteralÍZÍ\
+¢10¤init¤initQ¨PropertyÍiÍ‚ÂÂÂNªIdentifierÍiÍm¤tagsO¯ArrayExpressionÍoÍ‚“R§LiteralÍpÍu¥ä½GI§'ä½GI'R§LiteralÍwÍ{¦è½»é£Ÿ¨'è½»é£Ÿ'R§LiteralÍ}Í¦å¥—é¤¨'å¥—é¤'¤initP°ObjectExpressionÍÍ1›Q¨PropertyÍ›Í¤ÂÂÂNªIdentifierÍ›Í¢idR§LiteralÍŸÍ¤£119¥'119'¤initQ¨PropertyÍ¯Í¿ÂÂÂNªIdentifierÍ¯Í³¤nameR§LiteralÍµÍ¿¸ç”µè„‘æ“ä½œå‘˜æŠ¤çœ¼é¤º'ç”µè„‘æ“ä½œå‘˜æŠ¤çœ¼é¤'¤initQ¨PropertyÍÊÍèÂÂÂNªIdentifierÍÊÍÕ«cuisineTypeS°MemberExpressionÍ×ÍèNªIdentifierÍ×Íâ«CuisineTypeNªIdentifierÍãÍè¥LIGHTÂÂ¤initQ¨PropertyÍóÍÂÂÂNªIdentifierÍóÍş«descriptionR§LiteralÍ ÍÙ4æ ¸æ¡ƒèŠ¹èœä¸æ¸æç‰›è‚‰ï¼Œå¯Œå«ç»´Aä¸æŠ—æ°§åŒ–Ù6'æ ¸æ¡ƒèŠ¹èœä¸æ¸æç‰›è‚‰ï¼Œå¯Œå«ç»´Aä¸æŠ—æ°§åŒ–'¤initQ¨PropertyÍÍ*ÂÂÂNªIdentifierÍÍ$¥imageR§LiteralÍ&Í*¤ğŸ¥—¦'ğŸ¥—'¤initQ¨PropertyÍ5ÍDÂÂÂNªIdentifierÍ5Í@«cookingTimeR§LiteralÍBÍD¢30¤initQ¨PropertyÍOÍaÂÂÂNªIdentifierÍOÍYªdifficultyR§LiteralÍ[Ía¤easy¦'easy'¤initQ¨PropertyÍlÍ˜ÂÂÂNªIdentifierÍlÍw«ingredientsO¯ArrayExpressionÍyÍ˜•R§LiteralÍzÍ~¦æ ¸æ¡ƒ¨'æ ¸æ¡ƒ'R§LiteralÍ€Í„¦èŠ¹èœ¨'èŠ¹èœ'R§LiteralÍ†ÍŠ¦ç‰›è‚‰¨'ç‰›è‚‰'R§LiteralÍŒÍ¦æ¸æ¨'æ¸æ'R§LiteralÍ’Í—©è°ƒå‘³æ–™«'è°ƒå‘³æ–™'¤initQ¨PropertyÍ£Í½ÂÂÂNªIdentifierÍ£Í¨¥stepsO¯ArrayExpressionÍªÍ½’R§LiteralÍ«Í³²æ ¸æ¡ƒä»æ‹ŒèŠ¹èœ´'æ ¸æ¡ƒä»æ‹ŒèŠ¹èœ'R§LiteralÍµÍ¼¯æ¸æç‚–ç‰›è‚‰±'æ¸æç‚–ç‰›è‚‰'¤initQ¨PropertyÍÈÍÂÂÂNªIdentifierÍÈÍÑ©nutritionP°ObjectExpressionÍÓÍ”Q¨PropertyÍÕÍâÂÂÂNªIdentifierÍÕÍİ¨caloriesR§LiteralÍßÍâÍ£520¤initQ¨PropertyÍäÍïÂÂÂNªIdentifierÍäÍë§proteinR§LiteralÍíÍï¢28¤initQ¨PropertyÍñÍúÂÂÂNªIdentifierÍñÍö¥carbsR§LiteralÍøÍú¢30¤initQ¨PropertyÍüÍÂÂÂNªIdentifierÍüÍÿ£fatR§LiteralÍÍ¢24¤init¤initQ¨PropertyÍÍ*ÂÂÂNªIdentifierÍÍ¤tagsO¯ArrayExpressionÍÍ*“R§LiteralÍÍ¦æŠ¤çœ¼¨'æŠ¤çœ¼'R§LiteralÍÍ"©æŠ—æ°§åŒ–«'æŠ—æ°§åŒ–'R§LiteralÍ$Í)©åœºæ™¯é¤«'åœºæ™¯é¤'¤initP°ObjectExpressionÍ8ÍÕ›Q¨PropertyÍCÍLÂÂÂNªIdentifierÍCÍE¢idR§LiteralÍGÍL£120¥'120'¤initQ¨PropertyÍWÍgÂÂÂNªIdentifierÍWÍ[¤nameR§LiteralÍ]Íg¸é«˜æ¸©ä½œä¸šè€…è§£æš‘é¤º'é«˜æ¸©ä½œä¸šè€…è§£æš‘é¤'¤initQ¨PropertyÍrÍÂÂÂNªIdentifierÍrÍ}«cuisineTypeS°MemberExpressionÍÍNªIdentifierÍÍŠ«CuisineTypeNªIdentifierÍ‹Í¥LIGHTÂÂ¤initQ¨PropertyÍ›Í¹ÂÂÂNªIdentifierÍ›Í¦«descriptionR§LiteralÍ¨Í¹Ù-èµ¤å°è±†ç²¥ä¸å‡‰æ‹Œæµ·èœ‡å¤´ï¼Œæ¸…çƒ­åˆ©æ¹¿Ù/'èµ¤å°è±†ç²¥ä¸å‡‰æ‹Œæµ·èœ‡å¤´ï¼Œæ¸…çƒ­åˆ©æ¹¿'¤initQ¨PropertyÍÄÍÏÂÂÂNªIdentifierÍÄÍÉ¥imageR§LiteralÍËÍÏ¤ğŸ¥¤¦'ğŸ¥¤'¤initQ¨PropertyÍÚÍéÂÂÂNªIdentifierÍÚÍå«cookingTimeR§LiteralÍçÍé(¢40¤initQ¨PropertyÍôÍÂÂÂNªIdentifierÍôÍşªdifficultyR§LiteralÍ Í¤easy¦'easy'¤initQ¨PropertyÍÍ<ÂÂÂNªIdentifierÍÍ«ingredientsO¯ArrayExpressionÍÍ<•R§LiteralÍÍ$©èµ¤å°è±†«'èµ¤å°è±†'R§LiteralÍ&Í+©æµ·èœ‡å¤´«'æµ·èœ‡å¤´'R§LiteralÍ-Í1¦é»„ç“œ¨'é»„ç“œ'R§LiteralÍ3Í6£è’œ¥'è’œ'R§LiteralÍ8Í;£é†‹¥'é†‹'¤initQ¨PropertyÍGÍcÂÂÂNªIdentifierÍGÍL¥stepsO¯ArrayExpressionÍNÍc’R§LiteralÍOÍW²ç…®èµ¤å°è±†æˆç²¥´'ç…®èµ¤å°è±†æˆç²¥'R§LiteralÍYÍbµæµ·èœ‡å¤´å‡‰æ‹Œå…¥å‘³·'æµ·èœ‡å¤´å‡‰æ‹Œå…¥å‘³'¤initQ¨PropertyÍnÍªÂÂÂNªIdentifierÍnÍw©nutritionP°ObjectExpressionÍyÍª”Q¨PropertyÍ{ÍˆÂÂÂNªIdentifierÍ{Íƒ¨caloriesR§LiteralÍ…ÍˆÍh£360¤initQ¨PropertyÍŠÍ•ÂÂÂNªIdentifierÍŠÍ‘§proteinR§LiteralÍ“Í•¢18¤initQ¨PropertyÍ—Í ÂÂÂNªIdentifierÍ—Íœ¥carbsR§LiteralÍÍ 4¢52¤initQ¨PropertyÍ¢Í¨ÂÂÂNªIdentifierÍ¢Í¥£fatR§LiteralÍ§Í¨¡6¤init¤initQ¨PropertyÍµÍÎÂÂÂNªIdentifierÍµÍ¹¤tagsO¯ArrayExpressionÍ»ÍÎ“R§LiteralÍ¼ÍÀ¦è§£æš‘¨'è§£æš‘'R§LiteralÍÂÍÆ¦åˆ©æ¹¿¨'åˆ©æ¹¿'R§LiteralÍÈÍÍ©åœºæ™¯é¤«'åœºæ™¯é¤'¤init¥constÀK¶ExportNamedDeclarationÍÛÍ$öL³VariableDeclarationÍâÍ$ö‘M²VariableDeclaratorÍèÍ$õNªIdentifierÍèÍ÷¯FALLBACK_SNACKSO¯ArrayExpressionÍúÍ$õ“P°ObjectExpressionÍ Í!¨›Q¨PropertyÍ Í ÂÂÂNªIdentifierÍ Í ¢idR§LiteralÍ Í ¤9001¦'9001'¤initQ¨PropertyÍ !Í -ÂÂÂNªIdentifierÍ !Í %¤nameR§LiteralÍ 'Í -¬é¦™è„†è–¯æ¡®'é¦™è„†è–¯æ¡'¤initQ¨PropertyÍ 8Í WÂÂÂNªIdentifierÍ 8Í C«cuisineTypeS°MemberExpressionÍ EÍ WNªIdentifierÍ EÍ P«CuisineTypeNªIdentifierÍ QÍ W¦SNACKSÂÂ¤initQ¨PropertyÍ bÍ €ÂÂÂNªIdentifierÍ bÍ m«descriptionR§LiteralÍ oÍ €Ù-å¤–é…¥é‡Œå«©ï¼Œé‡‘é»„è¯±äººï¼Œè¿½å‰§å¿…å¤‡ã€‚Ù/'å¤–é…¥é‡Œå«©ï¼Œé‡‘é»„è¯±äººï¼Œè¿½å‰§å¿…å¤‡ã€‚'¤initQ¨PropertyÍ ‹Í –ÂÂÂNªIdentifierÍ ‹Í ¥imageR§LiteralÍ ’Í –¤ğŸŸ¦'ğŸŸ'¤initQ¨PropertyÍ ¡Í °ÂÂÂNªIdentifierÍ ¡Í ¬«cookingTimeR§LiteralÍ ®Í °¢15¤initQ¨PropertyÍ »Í ÍÂÂÂNªIdentifierÍ »Í ÅªdifficultyR§LiteralÍ ÇÍ Í¤easy¦'easy'¤initQ¨PropertyÍ ØÍ üÂÂÂNªIdentifierÍ ØÍ ã«ingredientsO¯ArrayExpressionÍ åÍ ü”R§LiteralÍ æÍ ê¦åœŸè±†¨'åœŸè±†'R§LiteralÍ ìÍ ï£æ²¹¥'æ²¹'R§LiteralÍ ñÍ ô£ç›¥'ç›'R§LiteralÍ öÍ û©ç•ªèŒ„é…±«'ç•ªèŒ„é…±'¤initQ¨PropertyÍ!Í!7ÂÂÂNªIdentifierÍ!Í!¥stepsO¯ArrayExpressionÍ!Í!7“R§LiteralÍ!Í!»åœŸè±†åˆ‡æ¡ï¼Œæ´—å»æ·€ç²‰½'åœŸè±†åˆ‡æ¡ï¼Œæ´—å»æ·€ç²‰'R§LiteralÍ!Í!)Ù!æ²¹æ¸©å…­æˆçƒ­ä¸‹é”…ç‚¸è‡³å®šå‹Ù#'æ²¹æ¸©å…­æˆçƒ­ä¸‹é”…ç‚¸è‡³å®šå‹'R§LiteralÍ!+Í!6»å¤ç‚¸ä¸€æ¬¡è‡³é‡‘é»„é…¥è„†½'å¤ç‚¸ä¸€æ¬¡è‡³é‡‘é»„é…¥è„†'¤initQ¨PropertyÍ!BÍ!~ÂÂÂNªIdentifierÍ!BÍ!K©nutritionP°ObjectExpressionÍ!MÍ!~”Q¨PropertyÍ!OÍ!\ÂÂÂNªIdentifierÍ!OÍ!W¨caloriesR§LiteralÍ!YÍ!\ÌÜ£220¤initQ¨PropertyÍ!^Í!hÂÂÂNªIdentifierÍ!^Í!e§proteinR§LiteralÍ!gÍ!h¡4¤initQ¨PropertyÍ!jÍ!sÂÂÂNªIdentifierÍ!jÍ!o¥carbsR§LiteralÍ!qÍ!s¢30¤initQ¨PropertyÍ!uÍ!|ÂÂÂNªIdentifierÍ!uÍ!x£fatR§LiteralÍ!zÍ!|
+¢10¤init¤initQ¨PropertyÍ!‰Í!¡ÂÂÂNªIdentifierÍ!‰Í!¤tagsO¯ArrayExpressionÍ!Í!¡“R§LiteralÍ!Í!”¦é›¶é£Ÿ¨'é›¶é£Ÿ'R§LiteralÍ!–Í!š¦å¿«æ‰‹¨'å¿«æ‰‹'R§LiteralÍ!œÍ! ¦ç‚¸ç‰©¨'ç‚¸ç‰©'¤initP°ObjectExpressionÍ!¯Í#J›Q¨PropertyÍ!ºÍ!ÄÂÂÂNªIdentifierÍ!ºÍ!¼¢idR§LiteralÍ!¾Í!Ä¤9002¦'9002'¤initQ¨PropertyÍ!ÏÍ!ÛÂÂÂNªIdentifierÍ!ÏÍ!Ó¤nameR§LiteralÍ!ÕÍ!Û¬é¦™ç…å¹´ç³•®'é¦™ç…å¹´ç³•'¤initQ¨PropertyÍ!æÍ"ÂÂÂNªIdentifierÍ!æÍ!ñ«cuisineTypeS°MemberExpressionÍ!óÍ"NªIdentifierÍ!óÍ!ş«CuisineTypeNªIdentifierÍ!ÿÍ"¦SNACKSÂÂ¤initQ¨PropertyÍ"Í")ÂÂÂNªIdentifierÍ"Í"«descriptionR§LiteralÍ"Í")¾å¤–ç„¦å†…ç³¯ï¼Œå¯ç”œå¯å’¸ã€‚Ù 'å¤–ç„¦å†…ç³¯ï¼Œå¯ç”œå¯å’¸ã€‚'¤initQ¨PropertyÍ"4Í"?ÂÂÂNªIdentifierÍ"4Í"9¥imageR§LiteralÍ";Í"?¤ğŸ˜¦'ğŸ˜'¤initQ¨PropertyÍ"JÍ"YÂÂÂNªIdentifierÍ"JÍ"U«cookingTimeR§LiteralÍ"WÍ"Y
+¢10¤initQ¨PropertyÍ"dÍ"vÂÂÂNªIdentifierÍ"dÍ"nªdifficultyR§LiteralÍ"pÍ"v¤easy¦'easy'¤initQ¨PropertyÍ"Í"¢ÂÂÂNªIdentifierÍ"Í"Œ«ingredientsO¯ArrayExpressionÍ"Í"¢“R§LiteralÍ"Í"“¦å¹´ç³•¨'å¹´ç³•'R§LiteralÍ"•Í"˜£æ²¹¥'æ²¹'R§LiteralÍ"šÍ"¡­çº¢ç³–/é…±æ²¹¯'çº¢ç³–/é…±æ²¹'¤initQ¨PropertyÍ"­Í"àÂÂÂNªIdentifierÍ"­Í"²¥stepsO¯ArrayExpressionÍ"´Í"à”R§LiteralÍ"µÍ"¼¯å¹³åº•é”…åˆ·æ²¹±'å¹³åº•é”…åˆ·æ²¹'R§LiteralÍ"¾Í"È¸æ”¾å…¥å¹´ç³•å°ç«æ…¢ç…º'æ”¾å…¥å¹´ç³•å°ç«æ…¢ç…'R§LiteralÍ"ÊÍ"Ô¸ç…è‡³ä¸¤é¢é‡‘é»„é¼“èµ·º'ç…è‡³ä¸¤é¢é‡‘é»„é¼“èµ·'R§LiteralÍ"ÖÍ"ßµåˆ·ä¸Šå–œæ¬¢çš„é…±æ–™·'åˆ·ä¸Šå–œæ¬¢çš„é…±æ–™'¤initQ¨PropertyÍ"ëÍ#&ÂÂÂNªIdentifierÍ"ëÍ"ô©nutritionP°ObjectExpressionÍ"öÍ#&”Q¨PropertyÍ"øÍ#ÂÂÂNªIdentifierÍ"øÍ# ¨caloriesR§LiteralÍ#Í#Ì´£180¤initQ¨PropertyÍ#Í#ÂÂÂNªIdentifierÍ#Í#§proteinR§LiteralÍ#Í#¡3¤initQ¨PropertyÍ#Í#ÂÂÂNªIdentifierÍ#Í#¥carbsR§LiteralÍ#Í# ¢32¤initQ¨PropertyÍ#Í#$ÂÂÂNªIdentifierÍ#Í#!£fatR§LiteralÍ##Í#$¡4¤init¤initQ¨PropertyÍ#1Í#CÂÂÂNªIdentifierÍ#1Í#5¤tagsO¯ArrayExpressionÍ#7Í#C’R§LiteralÍ#8Í#<¦å°åƒ¨'å°åƒ'R§LiteralÍ#>Í#B¦å®¶å¸¸¨'å®¶å¸¸'¤initP°ObjectExpressionÍ#QÍ$ò›Q¨PropertyÍ#\Í#fÂÂÂNªIdentifierÍ#\Í#^¢idR§LiteralÍ#`Í#f¤9003¦'9003'¤initQ¨PropertyÍ#qÍ#|ÂÂÂNªIdentifierÍ#qÍ#u¤nameR§LiteralÍ#wÍ#|©é¸¡ç±³èŠ±«'é¸¡ç±³èŠ±'¤initQ¨PropertyÍ#‡Í#¦ÂÂÂNªIdentifierÍ#‡Í#’«cuisineTypeS°MemberExpressionÍ#”Í#¦NªIdentifierÍ#”Í#Ÿ«CuisineTypeNªIdentifierÍ# Í#¦¦SNACKSÂÂ¤initQ¨PropertyÍ#±Í#ÊÂÂÂNªIdentifierÍ#±Í#¼«descriptionR§LiteralÍ#¾Í#Ê¾ä¸€å£ä¸€ä¸ªï¼Œå«©æ»‘å¤šæ±ã€‚Ù 'ä¸€å£ä¸€ä¸ªï¼Œå«©æ»‘å¤šæ±ã€‚'¤initQ¨PropertyÍ#ÕÍ#àÂÂÂNªIdentifierÍ#ÕÍ#Ú¥imageR§LiteralÍ#ÜÍ#à¤ğŸ—¦'ğŸ—'¤initQ¨PropertyÍ#ëÍ#úÂÂÂNªIdentifierÍ#ëÍ#ö«cookingTimeR§LiteralÍ#øÍ#ú¢20¤initQ¨PropertyÍ$Í$ÂÂÂNªIdentifierÍ$Í$ªdifficultyR§LiteralÍ$Í$¤easy¦'easy'¤initQ¨PropertyÍ$"Í$IÂÂÂNªIdentifierÍ$"Í$-«ingredientsO¯ArrayExpressionÍ$/Í$I”R§LiteralÍ$0Í$5©é¸¡èƒ¸è‚‰«'é¸¡èƒ¸è‚‰'R§LiteralÍ$7Í$;¦æ·€ç²‰¨'æ·€ç²‰'R§LiteralÍ$=Í$A¦é¸¡è›‹¨'é¸¡è›‹'R§LiteralÍ$CÍ$H©é¢åŒ…ç³ «'é¢åŒ…ç³ '¤initQ¨PropertyÍ$TÍ$~ÂÂÂNªIdentifierÍ$TÍ$Y¥stepsO¯ArrayExpressionÍ$[Í$~“R§LiteralÍ$\Í$eµé¸¡è‚‰åˆ‡å°å—è…Œåˆ¶·'é¸¡è‚‰åˆ‡å°å—è…Œåˆ¶'R§LiteralÍ$gÍ$tÙ!è£¹ä¸Šæ·€ç²‰ã€è›‹æ¶²ã€é¢åŒ…ç³ Ù#'è£¹ä¸Šæ·€ç²‰ã€è›‹æ¶²ã€é¢åŒ…ç³ 'R§LiteralÍ$vÍ$}¯æ²¹ç‚¸è‡³é‡‘é»„±'æ²¹ç‚¸è‡³é‡‘é»„'¤initQ¨PropertyÍ$‰Í$ÆÂÂÂNªIdentifierÍ$‰Í$’©nutritionP°ObjectExpressionÍ$”Í$Æ”Q¨PropertyÍ$–Í$£ÂÂÂNªIdentifierÍ$–Í$¨caloriesR§LiteralÍ$ Í$£Í£260¤initQ¨PropertyÍ$¥Í$°ÂÂÂNªIdentifierÍ$¥Í$¬§proteinR§LiteralÍ$®Í$°¢20¤initQ¨PropertyÍ$²Í$»ÂÂÂNªIdentifierÍ$²Í$·¥carbsR§LiteralÍ$¹Í$»¢14¤initQ¨PropertyÍ$½Í$ÄÂÂÂNªIdentifierÍ$½Í$À£fatR§LiteralÍ$ÂÍ$Ä¢12¤init¤initQ¨PropertyÍ$ÑÍ$ëÂÂÂNªIdentifierÍ$ÑÍ$Õ¤tagsO¯ArrayExpressionÍ$×Í$ë“R§LiteralÍ$ØÍ$Ü¦é›¶é£Ÿ¨'é›¶é£Ÿ'R§LiteralÍ$ŞÍ$â¦ç‚¸ç‰©¨'ç‚¸ç‰©'R§LiteralÍ$äÍ$ê¬å„¿ç«¥å–œçˆ±®'å„¿ç«¥å–œçˆ±'¤init¥constÀK¶ExportNamedDeclarationÍ$øÍ*L³VariableDeclarationÍ$ÿÍ*‘M²VariableDeclaratorÍ%Í*NªIdentifierÍ%Í%¯FALLBACK_DRINKSO¯ArrayExpressionÍ%Í*“P°ObjectExpressionÍ%Í&¶›Q¨PropertyÍ%)Í%3ÂÂÂNªIdentifierÍ%)Í%+¢idR§LiteralÍ%-Í%3¤9101¦'9101'¤initQ¨PropertyÍ%>Í%JÂÂÂNªIdentifierÍ%>Í%B¤nameR§LiteralÍ%DÍ%J¬åŸå‘³å¥¶èŒ¶®'åŸå‘³å¥¶èŒ¶'¤initQ¨PropertyÍ%UÍ%tÂÂÂNªIdentifierÍ%UÍ%`«cuisineTypeS°MemberExpressionÍ%bÍ%tNªIdentifierÍ%bÍ%m«CuisineTypeNªIdentifierÍ%nÍ%t¦DRINKSÂÂ¤initQ¨PropertyÍ%Í%œÂÂÂNªIdentifierÍ%Í%Š«descriptionR§LiteralÍ%ŒÍ%œÙ*èŒ¶é¦™å¥¶é¦™å®Œç¾èåˆï¼Œæ¸©æš–åˆåã€‚Ù,'èŒ¶é¦™å¥¶é¦™å®Œç¾èåˆï¼Œæ¸©æš–åˆåã€‚'¤initQ¨PropertyÍ%§Í%²ÂÂÂNªIdentifierÍ%§Í%¬¥imageR§LiteralÍ%®Í%²¤ğŸ§‹¦'ğŸ§‹'¤initQ¨PropertyÍ%½Í%ËÂÂÂNªIdentifierÍ%½Í%È«cookingTimeR§LiteralÍ%ÊÍ%Ë¡8¤initQ¨PropertyÍ%ÖÍ%èÂÂÂNªIdentifierÍ%ÖÍ%àªdifficultyR§LiteralÍ%âÍ%è¤easy¦'easy'¤initQ¨PropertyÍ%óÍ&ÂÂÂNªIdentifierÍ%óÍ%ş«ingredientsO¯ArrayExpressionÍ& Í&“R§LiteralÍ&Í&©çº¢èŒ¶åŒ…«'çº¢èŒ¶åŒ…'R§LiteralÍ&Í&©çº¯ç‰›å¥¶«'çº¯ç‰›å¥¶'R§LiteralÍ&Í&£ç³–¥'ç³–'¤initQ¨PropertyÍ&Í&EÂÂÂNªIdentifierÍ&Í&#¥stepsO¯ArrayExpressionÍ&%Í&E“R§LiteralÍ&&Í&-¯ç…®æ²¸çº¢èŒ¶æ°´±'ç…®æ²¸çº¢èŒ¶æ°´'R§LiteralÍ&/Í&9¸åŠ å…¥ç‰›å¥¶å°ç«ç…®çƒ­º'åŠ å…¥ç‰›å¥¶å°ç«ç…®çƒ­'R§LiteralÍ&;Í&DµæŒ‰å£å‘³åŠ ç³–æ…æ‹Œ·'æŒ‰å£å‘³åŠ ç³–æ…æ‹Œ'¤initQ¨PropertyÍ&PÍ&‹ÂÂÂNªIdentifierÍ&PÍ&Y©nutritionP°ObjectExpressionÍ&[Í&‹”Q¨PropertyÍ&]Í&jÂÂÂNªIdentifierÍ&]Í&e¨caloriesR§LiteralÍ&gÍ&jÌ´£180¤initQ¨PropertyÍ&lÍ&vÂÂÂNªIdentifierÍ&lÍ&s§proteinR§LiteralÍ&uÍ&v¡6¤initQ¨PropertyÍ&xÍ&ÂÂÂNªIdentifierÍ&xÍ&}¥carbsR§LiteralÍ&Í&¢20¤initQ¨PropertyÍ&ƒÍ&‰ÂÂÂNªIdentifierÍ&ƒÍ&†£fatR§LiteralÍ&ˆÍ&‰¡6¤init¤initQ¨PropertyÍ&–Í&¯ÂÂÂNªIdentifierÍ&–Í&š¤tagsO¯ArrayExpressionÍ&œÍ&¯“R§LiteralÍ&Í&¡¦é¥®å“¨'é¥®å“'R§LiteralÍ&£Í&§¦å¥¶èŒ¶¨'å¥¶èŒ¶'R§LiteralÍ&©Í&®©ä¸‹åˆèŒ¶«'ä¸‹åˆèŒ¶'¤initP°ObjectExpressionÍ&½Í(^›Q¨PropertyÍ&ÈÍ&ÒÂÂÂNªIdentifierÍ&ÈÍ&Ê¢idR§LiteralÍ&ÌÍ&Ò¤9102¦'9102'¤initQ¨PropertyÍ&İÍ&éÂÂÂNªIdentifierÍ&İÍ&á¤nameR§LiteralÍ&ãÍ&é¬çç å¥¶èŒ¶®'çç å¥¶èŒ¶'¤initQ¨PropertyÍ&ôÍ'ÂÂÂNªIdentifierÍ&ôÍ&ÿ«cuisineTypeS°MemberExpressionÍ'Í'NªIdentifierÍ'Í'«CuisineTypeNªIdentifierÍ'Í'¦DRINKSÂÂ¤initQ¨PropertyÍ'Í'9ÂÂÂNªIdentifierÍ'Í')«descriptionR§LiteralÍ'+Í'9Ù"Qå¼¹çç ï¼Œç»å…¸å°å¼é£å‘³ã€‚Ù$'Qå¼¹çç ï¼Œç»å…¸å°å¼é£å‘³ã€‚'¤initQ¨PropertyÍ'DÍ'OÂÂÂNªIdentifierÍ'DÍ'I¥imageR§LiteralÍ'KÍ'O¤ğŸ¥¤¦'ğŸ¥¤'¤initQ¨PropertyÍ'ZÍ'iÂÂÂNªIdentifierÍ'ZÍ'e«cookingTimeR§LiteralÍ'gÍ'i¢15¤initQ¨PropertyÍ'tÍ'ˆÂÂÂNªIdentifierÍ'tÍ'~ªdifficultyR§LiteralÍ'€Í'ˆ¦medium¨'medium'¤initQ¨PropertyÍ'“Í'¾ÂÂÂNªIdentifierÍ'“Í'«ingredientsO¯ArrayExpressionÍ' Í'¾”R§LiteralÍ'¡Í'¥¦çº¢èŒ¶¨'çº¢èŒ¶'R§LiteralÍ'§Í'«¦ç‰›å¥¶¨'ç‰›å¥¶'R§LiteralÍ'­Í'·¸çç ï¼ˆæœ¨è–¯ç²‰åœ†ï¼‰º'çç ï¼ˆæœ¨è–¯ç²‰åœ†ï¼‰'R§LiteralÍ'¹Í'½¦é»‘ç³–¨'é»‘ç³–'¤initQ¨PropertyÍ'ÉÍ'ôÂÂÂNªIdentifierÍ'ÉÍ'Î¥stepsO¯ArrayExpressionÍ'ĞÍ'ô“R§LiteralÍ'ÑÍ'Û¸ç…®ç†Ÿçç å¹¶è¿‡å‡‰æ°´º'ç…®ç†Ÿçç å¹¶è¿‡å‡‰æ°´'R§LiteralÍ'İÍ'ä¯åˆ¶ä½œå¥¶èŒ¶åº•±'åˆ¶ä½œå¥¶èŒ¶åº•'R§LiteralÍ'æÍ'óÙ!æ¯åº•æ”¾å…¥çç ï¼Œå€’å…¥å¥¶èŒ¶Ù#'æ¯åº•æ”¾å…¥çç ï¼Œå€’å…¥å¥¶èŒ¶'¤initQ¨PropertyÍ'ÿÍ(:ÂÂÂNªIdentifierÍ'ÿÍ(©nutritionP°ObjectExpressionÍ(
+Í(:”Q¨PropertyÍ(Í(ÂÂÂNªIdentifierÍ(Í(¨caloriesR§LiteralÍ(Í(ÌÜ£220¤initQ¨PropertyÍ(Í(%ÂÂÂNªIdentifierÍ(Í("§proteinR§LiteralÍ($Í(%¡6¤initQ¨PropertyÍ('Í(0ÂÂÂNªIdentifierÍ('Í(,¥carbsR§LiteralÍ(.Í(0#¢35¤initQ¨PropertyÍ(2Í(8ÂÂÂNªIdentifierÍ(2Í(5£fatR§LiteralÍ(7Í(8¡5¤init¤initQ¨PropertyÍ(EÍ(WÂÂÂNªIdentifierÍ(EÍ(I¤tagsO¯ArrayExpressionÍ(KÍ(W’R§LiteralÍ(LÍ(P¦é¥®å“¨'é¥®å“'R§LiteralÍ(RÍ(V¦å¥¶èŒ¶¨'å¥¶èŒ¶'¤initP°ObjectExpressionÍ(eÍ*›Q¨PropertyÍ(pÍ(zÂÂÂNªIdentifierÍ(pÍ(r¢idR§LiteralÍ(tÍ(z¤9103¦'9103'¤initQ¨PropertyÍ(…Í(’ÂÂÂNªIdentifierÍ(…Í(‰¤nameR§LiteralÍ(‹Í(’¯èœœæ¡ƒæ°”æ³¡æ°´±'èœœæ¡ƒæ°”æ³¡æ°´'¤initQ¨PropertyÍ(Í(¼ÂÂÂNªIdentifierÍ(Í(¨«cuisineTypeS°MemberExpressionÍ(ªÍ(¼NªIdentifierÍ(ªÍ(µ«CuisineTypeNªIdentifierÍ(¶Í(¼¦DRINKSÂÂ¤initQ¨PropertyÍ(ÇÍ(áÂÂÂNªIdentifierÍ(ÇÍ(Ò«descriptionR§LiteralÍ(ÔÍ(áÙ!ç²‰å«©é«˜é¢œå€¼ï¼Œæ¸…çˆ½è§£è…»ã€‚Ù#'ç²‰å«©é«˜é¢œå€¼ï¼Œæ¸…çˆ½è§£è…»ã€‚'¤initQ¨PropertyÍ(ìÍ(÷ÂÂÂNªIdentifierÍ(ìÍ(ñ¥imageR§LiteralÍ(óÍ(÷¤ğŸ‘¦'ğŸ‘'¤initQ¨PropertyÍ)Í)ÂÂÂNªIdentifierÍ)Í)«cookingTimeR§LiteralÍ)Í)¡5¤initQ¨PropertyÍ)Í)-ÂÂÂNªIdentifierÍ)Í)%ªdifficultyR§LiteralÍ)'Í)-¤easy¦'easy'¤initQ¨PropertyÍ)8Í)`ÂÂÂNªIdentifierÍ)8Í)C«ingredientsO¯ArrayExpressionÍ)EÍ)`”R§LiteralÍ)FÍ)K©æ°”æ³¡æ°´«'æ°”æ³¡æ°´'R§LiteralÍ)MÍ)R©èœœæ¡ƒé…±«'èœœæ¡ƒé…±'R§LiteralÍ)TÍ)X¦å†°å—¨'å†°å—'R§LiteralÍ)ZÍ)_©è–„è·å¶«'è–„è·å¶'¤initQ¨PropertyÍ)kÍ)™ÂÂÂNªIdentifierÍ)kÍ)p¥stepsO¯ArrayExpressionÍ)rÍ)™”R§LiteralÍ)sÍ)|µæ¯ä¸­åŠ å…¥èœœæ¡ƒé…±·'æ¯ä¸­åŠ å…¥èœœæ¡ƒé…±'R§LiteralÍ)~Í)„¬åŠ æ»¡å†°å—®'åŠ æ»¡å†°å—'R§LiteralÍ)†Í)µç¼“ç¼“å€’å…¥æ°”æ³¡æ°´·'ç¼“ç¼“å€’å…¥æ°”æ³¡æ°´'R§LiteralÍ)‘Í)˜¯è£…é¥°è–„è·å¶±'è£…é¥°è–„è·å¶'¤initQ¨PropertyÍ)¤Í)ŞÂÂÂNªIdentifierÍ)¤Í)­©nutritionP°ObjectExpressionÍ)¯Í)Ş”Q¨PropertyÍ)±Í)½ÂÂÂNªIdentifierÍ)±Í)¹¨caloriesR§LiteralÍ)»Í)½<¢60¤initQ¨PropertyÍ)¿Í)ÉÂÂÂNªIdentifierÍ)¿Í)Æ§proteinR§LiteralÍ)ÈÍ)É ¡0¤initQ¨PropertyÍ)ËÍ)ÔÂÂÂNªIdentifierÍ)ËÍ)Ğ¥carbsR§LiteralÍ)ÒÍ)Ô¢15¤initQ¨PropertyÍ)ÖÍ)ÜÂÂÂNªIdentifierÍ)ÖÍ)Ù£fatR§LiteralÍ)ÛÍ)Ü ¡0¤init¤initQ¨PropertyÍ)éÍ*ÂÂÂNªIdentifierÍ)éÍ)í¤tagsO¯ArrayExpressionÍ)ïÍ*“R§LiteralÍ)ğÍ)ô¦é¥®å“¨'é¥®å“'R§LiteralÍ)öÍ)ú¦æ¸…çˆ½¨'æ¸…çˆ½'R§LiteralÍ)üÍ* ¦å¤æ—¥¨'å¤æ—¥'¤init¥constÀK¶ExportNamedDeclarationÍ7ÉÍ8L³VariableDeclarationÍ7ĞÍ8‘M²VariableDeclaratorÍ7ÖÍ8NªIdentifierÍ7ÖÍ7á«ALL_RECIPESO¯ArrayExpressionÍ7äÍ8’ÔrT”¤type¥start£end¨argument­SpreadElementÍ7åÍ7öNªIdentifierÍ7èÍ7ö®STATIC_RECIPEST­SpreadElementÍ7øÍ8NªIdentifierÍ7ûÍ8±GENERATED_RECIPES¥constÀ‘ÔrU•¤type¥start£endªspecifiers¦source±ImportDeclaration 4‘ÔrV•¤type¥start£end¨imported¥local¯ImportSpecifier	NªIdentifier	«CuisineTypeNªIdentifier	«CuisineTypeR§Literal3µ../model/CuisineModel·'../model/CuisineModel'

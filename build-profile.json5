@@ -1,0 +1,69 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "D:/workspace/ideaproject/huaweikey/myapp.cer",
+          "keyAlias": "mykeys",
+          "keyPassword": "000000191E78C949FF2E6E3F9F2C48742B7E7C8A54867B78791E7DF95A0AA473645BCEA0347CB801C4",
+          "profile": "D:/workspace/ideaproject/huaweikey/caicaiRelease.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "D:/workspace/ideaproject/huaweikey/keys.p12",
+          "storePassword": "0000001902A4688717C75497EC5145FDE648082A666348BB24A80470CFE4611D8607A3DC815A2B1082"
+        }
+      },
+      {
+        "name": "release",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "D:/workspace/ideaproject/huaweikey/keys.p12",
+          "storePassword": "00000019D75DA732DD596CEA94EE287D4C461889F2D7E2459C06461EF532DC01FE8B627D3A17EE883D",
+          "keyAlias": "mykeys",
+          "keyPassword": "00000019DAD2C50E54BF35A958B29C30F11E562B4EDF215CA31BF3B50AB43067DB7E080A209B7757D7",
+          "signAlg": "SHA256withECDSA",
+          "profile": "D:/workspace/ideaproject/huaweikey/caicaiRelease.p7b",
+          "certpath": "D:/workspace/ideaproject/huaweikey/myapp.cer"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "release",
+        "targetSdkVersion": "6.0.0(20)",
+        "compatibleSdkVersion": "5.1.1(19)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

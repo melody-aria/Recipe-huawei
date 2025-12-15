@@ -1,0 +1,678 @@
+Ôr@Ÿªassertions¤code´customTransformCache¬dependencies¢id¤meta±moduleSideEffects¬originalCode±originalSourcemap«resolvedIds®sourcemapChainµsyntheticNamedExportsµtransformDependencies®transformFiles¨cacheAstÔrAÚPIif (!("finalizeConstruction" in ViewPU.prototype)) {
+    Reflect.set(ViewPU.prototype, "finalizeConstruction", () => { });
+}
+import { CuisineDataService } from '../service/CuisineDataService';
+import { EnhancedRecipeCard } from '../components/RecipeCard';
+import { GradientBackground, GradientThemes } from '../components/GradientBackground';
+import router from '@ohos.router';
+class RecipeList extends ViewPU {
+    constructor(parent, params, __localStorage, elmtId = -1, paramsLambda = undefined, extraInfo) {
+        super(parent, __localStorage, elmtId, extraInfo);
+        if (typeof paramsLambda === "function") {
+            this.paramsGenerator_ = paramsLambda;
+        }
+        this.__cuisine = new ObservedPropertyObjectPU(null, this, "cuisine");
+        this.__recipes = new ObservedPropertyObjectPU([], this, "recipes");
+        this.__isLoading = new ObservedPropertySimplePU(true, this, "isLoading");
+        this.cuisineDataService = new CuisineDataService();
+        this.setInitiallyProvidedValue(params);
+        this.finalizeConstruction();
+    }
+    setInitiallyProvidedValue(params) {
+        if (params.cuisine !== undefined) {
+            this.cuisine = params.cuisine;
+        }
+        if (params.recipes !== undefined) {
+            this.recipes = params.recipes;
+        }
+        if (params.isLoading !== undefined) {
+            this.isLoading = params.isLoading;
+        }
+        if (params.cuisineDataService !== undefined) {
+            this.cuisineDataService = params.cuisineDataService;
+        }
+    }
+    updateStateVars(params) {
+    }
+    purgeVariableDependenciesOnElmtId(rmElmtId) {
+        this.__cuisine.purgeDependencyOnElmtId(rmElmtId);
+        this.__recipes.purgeDependencyOnElmtId(rmElmtId);
+        this.__isLoading.purgeDependencyOnElmtId(rmElmtId);
+    }
+    aboutToBeDeleted() {
+        this.__cuisine.aboutToBeDeleted();
+        this.__recipes.aboutToBeDeleted();
+        this.__isLoading.aboutToBeDeleted();
+        SubscriberManager.Get().delete(this.id__());
+        this.aboutToBeDeletedInternal();
+    }
+    get cuisine() {
+        return this.__cuisine.get();
+    }
+    set cuisine(newValue) {
+        this.__cuisine.set(newValue);
+    }
+    get recipes() {
+        return this.__recipes.get();
+    }
+    set recipes(newValue) {
+        this.__recipes.set(newValue);
+    }
+    get isLoading() {
+        return this.__isLoading.get();
+    }
+    set isLoading(newValue) {
+        this.__isLoading.set(newValue);
+    }
+    aboutToAppear() {
+        this.loadPageData();
+    }
+    async loadPageData() {
+        try {
+            const params = router.getParams();
+            if (params && params.cuisine) {
+                this.cuisine = params.cuisine;
+                this.recipes = await this.cuisineDataService.getRecipesByCuisineType(this.cuisine.type);
+            }
+        }
+        catch (error) {
+            console.error('Failed to load page data:', error);
+        }
+        finally {
+            this.isLoading = false;
+        }
+    }
+    navigateToRecipeDetail(recipe) {
+        try {
+            router.pushUrl({
+                url: 'pages/RecipeDetail',
+                params: {
+                    recipe: recipe
+                }
+            });
+        }
+        catch { }
+    }
+    goBack() {
+        try {
+            router.back();
+        }
+        catch { }
+    }
+    initialRender() {
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Stack.create();
+            Stack.debugLine("entry/src/main/ets/pages/RecipeList.ets(50:5)", "entry");
+            Stack.height('100%');
+            Stack.width('100%');
+        }, Stack);
+        {
+            this.observeComponentCreation2((elmtId, isInitialRender) => {
+                if (isInitialRender) {
+                    let componentCall = new 
+                    // æ¸å˜èƒŒæ™¯
+                    GradientBackground(this, {
+                        colors: GradientThemes.OCEAN,
+                        angle: 135
+                    }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/RecipeList.ets", line: 52, col: 7 });
+                    ViewPU.create(componentCall);
+                    let paramsLambda = () => {
+                        return {
+                            colors: GradientThemes.OCEAN,
+                            angle: 135
+                        };
+                    };
+                    componentCall.paramsGenerator_ = paramsLambda;
+                }
+                else {
+                    this.updateStateVarsOfChildByElmtId(elmtId, {
+                        colors: GradientThemes.OCEAN,
+                        angle: 135
+                    });
+                }
+            }, { name: "GradientBackground" });
+        }
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Column.create();
+            Column.debugLine("entry/src/main/ets/pages/RecipeList.ets(57:7)", "entry");
+            Column.height('100%');
+            Column.width('100%');
+        }, Column);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            // å¤´éƒ¨å¯¼èˆª
+            Row.create();
+            Row.debugLine("entry/src/main/ets/pages/RecipeList.ets(59:9)", "entry");
+            // å¤´éƒ¨å¯¼èˆª
+            Row.width('100%');
+            // å¤´éƒ¨å¯¼èˆª
+            Row.height(56);
+            // å¤´éƒ¨å¯¼èˆª
+            Row.padding({ left: 16, right: 16 });
+            // å¤´éƒ¨å¯¼èˆª
+            Row.justifyContent(FlexAlign.SpaceBetween);
+            // å¤´éƒ¨å¯¼èˆª
+            Row.alignItems(VerticalAlign.Center);
+        }, Row);
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Button.createWithLabel('â† è¿”å›');
+            Button.debugLine("entry/src/main/ets/pages/RecipeList.ets(60:11)", "entry");
+            Button.fontSize(16);
+            Button.backgroundColor(Color.Transparent);
+            Button.fontColor('#FFFFFF');
+            Button.onClick(() => {
+                this.goBack();
+            });
+        }, Button);
+        Button.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            Text.create(this.cuisine?.name ?? 'èœè°±åˆ—è¡¨');
+            Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(68:11)", "entry");
+            Text.fontSize(20);
+            Text.fontWeight(FontWeight.Medium);
+            Text.fontColor('#FFFFFF');
+            Text.layoutWeight(1);
+            Text.textAlign(TextAlign.Center);
+            Text.shadow({
+                radius: 4,
+                color: '#40000000',
+                offsetX: 0,
+                offsetY: 1
+            });
+        }, Text);
+        Text.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            // å ä½ï¼Œä¿æŒæ ‡é¢˜å±…ä¸­
+            Text.create('');
+            Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(82:11)", "entry");
+            // å ä½ï¼Œä¿æŒæ ‡é¢˜å±…ä¸­
+            Text.width(60);
+        }, Text);
+        // å ä½ï¼Œä¿æŒæ ‡é¢˜å±…ä¸­
+        Text.pop();
+        // å¤´éƒ¨å¯¼èˆª
+        Row.pop();
+        this.observeComponentCreation2((elmtId, isInitialRender) => {
+            If.create();
+            if (this.isLoading) {
+                this.ifElseBranchUpdateFunction(0, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        // åŠ è½½çŠ¶æ€
+                        Column.create();
+                        Column.debugLine("entry/src/main/ets/pages/RecipeList.ets(93:11)", "entry");
+                        // åŠ è½½çŠ¶æ€
+                        Column.justifyContent(FlexAlign.Center);
+                        // åŠ è½½çŠ¶æ€
+                        Column.layoutWeight(1);
+                    }, Column);
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create('ğŸ³');
+                        Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(94:13)", "entry");
+                        Context.animation({
+                            duration: 1000,
+                            iterations: -1,
+                            curve: Curve.EaseInOut
+                        });
+                        Text.fontSize(48);
+                        Text.margin({ bottom: 16 });
+                        Context.animation(null);
+                    }, Text);
+                    Text.pop();
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create('åŠ è½½ä¸­...');
+                        Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(103:13)", "entry");
+                        Text.fontSize(16);
+                        Text.fontColor('#FFFFFF');
+                    }, Text);
+                    Text.pop();
+                    // åŠ è½½çŠ¶æ€
+                    Column.pop();
+                });
+            }
+            else if (this.recipes.length === 0) {
+                this.ifElseBranchUpdateFunction(1, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        // ç©ºçŠ¶æ€
+                        Column.create();
+                        Column.debugLine("entry/src/main/ets/pages/RecipeList.ets(111:11)", "entry");
+                        // ç©ºçŠ¶æ€
+                        Column.justifyContent(FlexAlign.Center);
+                        // ç©ºçŠ¶æ€
+                        Column.layoutWeight(1);
+                    }, Column);
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create('ğŸ½ï¸');
+                        Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(112:13)", "entry");
+                        Text.fontSize(48);
+                        Text.margin({ bottom: 16 });
+                    }, Text);
+                    Text.pop();
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create('æš‚æ— èœè°±');
+                        Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(116:13)", "entry");
+                        Text.fontSize(16);
+                        Text.fontColor('#FFFFFF');
+                        Text.margin({ bottom: 8 });
+                    }, Text);
+                    Text.pop();
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        Text.create('æ•¬è¯·æœŸå¾…æ›´å¤šç¾å‘³èœè°±');
+                        Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(121:13)", "entry");
+                        Text.fontSize(14);
+                        Text.fontColor('#E0FFFFFF');
+                    }, Text);
+                    Text.pop();
+                    // ç©ºçŠ¶æ€
+                    Column.pop();
+                });
+            }
+            else {
+                this.ifElseBranchUpdateFunction(2, () => {
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        // èœè°±åˆ—è¡¨
+                        Column.create();
+                        Column.debugLine("entry/src/main/ets/pages/RecipeList.ets(129:11)", "entry");
+                        // èœè°±åˆ—è¡¨
+                        Column.layoutWeight(1);
+                    }, Column);
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        If.create();
+                        // èœç³»æè¿°
+                        if (this.cuisine) {
+                            this.ifElseBranchUpdateFunction(0, () => {
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Row.create();
+                                    Row.debugLine("entry/src/main/ets/pages/RecipeList.ets(132:15)", "entry");
+                                    Row.width('100%');
+                                    Row.padding(16);
+                                    Row.backgroundColor('#FFFFFF');
+                                    Row.borderRadius(16);
+                                    Row.margin({ left: 16, right: 16, bottom: 8 });
+                                    Row.shadow({
+                                        radius: 8,
+                                        color: '#15000000',
+                                        offsetX: 0,
+                                        offsetY: 2
+                                    });
+                                }, Row);
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Text.create(this.cuisine.icon);
+                                    Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(133:17)", "entry");
+                                    Text.fontSize(24);
+                                    Text.margin({ right: 12 });
+                                }, Text);
+                                Text.pop();
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Column.create();
+                                    Column.debugLine("entry/src/main/ets/pages/RecipeList.ets(137:17)", "entry");
+                                    Column.alignItems(HorizontalAlign.Start);
+                                    Column.layoutWeight(1);
+                                }, Column);
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Text.create(this.cuisine.description);
+                                    Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(138:19)", "entry");
+                                    Text.fontSize(14);
+                                    Text.fontColor('#333333');
+                                    Text.alignSelf(ItemAlign.Start);
+                                }, Text);
+                                Text.pop();
+                                this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                    Text.create(`å…± ${this.recipes.length} é“èœè°±`);
+                                    Text.debugLine("entry/src/main/ets/pages/RecipeList.ets(143:19)", "entry");
+                                    Text.fontSize(12);
+                                    Text.fontColor('#666666');
+                                    Text.alignSelf(ItemAlign.Start);
+                                    Text.margin({ top: 4 });
+                                }, Text);
+                                Text.pop();
+                                Column.pop();
+                                Row.pop();
+                            });
+                        }
+                        // èœè°±åˆ—è¡¨
+                        else {
+                            this.ifElseBranchUpdateFunction(1, () => {
+                            });
+                        }
+                    }, If);
+                    If.pop();
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        // èœè°±åˆ—è¡¨
+                        List.create();
+                        List.debugLine("entry/src/main/ets/pages/RecipeList.ets(166:13)", "entry");
+                        // èœè°±åˆ—è¡¨
+                        List.scrollBar(BarState.Auto);
+                        // èœè°±åˆ—è¡¨
+                        List.padding({ left: 16, right: 16 });
+                    }, List);
+                    this.observeComponentCreation2((elmtId, isInitialRender) => {
+                        ForEach.create();
+                        const forEachItemGenFunction = (_item, index) => {
+                            const recipe = _item;
+                            {
+                                const itemCreation = (elmtId, isInitialRender) => {
+                                    ViewStackProcessor.StartGetAccessRecordingFor(elmtId);
+                                    ListItem.create(deepRenderFunction, true);
+                                    if (!isInitialRender) {
+                                        ListItem.pop();
+                                    }
+                                    ViewStackProcessor.StopGetAccessRecording();
+                                };
+                                const itemCreation2 = (elmtId, isInitialRender) => {
+                                    ListItem.create(deepRenderFunction, true);
+                                    ListItem.margin({ bottom: 12 });
+                                    ListItem.debugLine("entry/src/main/ets/pages/RecipeList.ets(168:17)", "entry");
+                                };
+                                const deepRenderFunction = (elmtId, isInitialRender) => {
+                                    itemCreation(elmtId, isInitialRender);
+                                    {
+                                        this.observeComponentCreation2((elmtId, isInitialRender) => {
+                                            if (isInitialRender) {
+                                                let componentCall = new EnhancedRecipeCard(this, {
+                                                    recipe: recipe,
+                                                    index: index,
+                                                    onTap: () => {
+                                                        this.navigateToRecipeDetail(recipe);
+                                                    }
+                                                }, undefined, elmtId, () => { }, { page: "entry/src/main/ets/pages/RecipeList.ets", line: 169, col: 19 });
+                                                ViewPU.create(componentCall);
+                                                let paramsLambda = () => {
+                                                    return {
+                                                        recipe: recipe,
+                                                        index: index,
+                                                        onTap: () => {
+                                                            this.navigateToRecipeDetail(recipe);
+                                                        }
+                                                    };
+                                                };
+                                                componentCall.paramsGenerator_ = paramsLambda;
+                                            }
+                                            else {
+                                                this.updateStateVarsOfChildByElmtId(elmtId, {
+                                                    recipe: recipe,
+                                                    index: index
+                                                });
+                                            }
+                                        }, { name: "EnhancedRecipeCard" });
+                                    }
+                                    ListItem.pop();
+                                };
+                                this.observeComponentCreation2(itemCreation2, ListItem);
+                                ListItem.pop();
+                            }
+                        };
+                        this.forEachUpdateFunction(elmtId, this.recipes, forEachItemGenFunction, undefined, true, false);
+                    }, ForEach);
+                    ForEach.pop();
+                    // èœè°±åˆ—è¡¨
+                    List.pop();
+                    // èœè°±åˆ—è¡¨
+                    Column.pop();
+                });
+            }
+        }, If);
+        If.pop();
+        Column.pop();
+        Stack.pop();
+    }
+    rerender() {
+        this.updateDirtyElements();
+    }
+    static getEntryName() {
+        return "RecipeList";
+    }
+}
+registerNamedRoute(() => new RecipeList(undefined, {}), "", { bundleName: "com.caicai.recipe", moduleName: "entry", pagePath: "pages/RecipeList", pageFullPath: "entry/src/main/ets/pages/RecipeList", integratedHsp: "false", moduleType: "followWithHap" });
+//# sourceMappingURL=RecipeList.js.mapÂ”ÙQD:\workspace\ideaproject\huawei\entry\src\main\ets\service\CuisineDataService.etsÙLD:\workspace\ideaproject\huawei\entry\src\main\ets\components\RecipeCard.etsÙTD:\workspace\ideaproject\huawei\entry\src\main\ets\components\GradientBackground.etsÙp hvigor_ignore_E:_devecostudio-windows-6.0.0.868_DevEco Studio_sdk_default_openharmony_ets_api_@ohos.router.d.tsÙGD:\workspace\ideaproject\huawei\entry\src\main\ets\pages\RecipeList.etsÔrB›ªmoduleName±isLocalDependency¯isNodeEntryFile§pkgPath±belongProjectPath§pkgNameªpkgVersion±dependencyPkgInfo°belongModulePath§checker¬shouldEmitJs¥entryÃÂÙ%D:\workspace\ideaproject\huawei\entry¿D:\workspace\ideaproject\huawei¥entry¥1.0.0Ô  Ù%D:\workspace\ideaproject\huawei\entryÔrCÜ ®¬getNodeCount²getIdentifierCount®getSymbolCount¬getTypeCountµgetInstantiationCountµgetRelationCacheSizes±isUndefinedSymbol±isArgumentsSymbol¯isUnknownSymbol¯getMergedSymbol®getDiagnostics´getGlobalDiagnostics´getRecursionIdentity¶getUnmatchedProperties¹getTypeOfSymbolAtLocation¯getTypeOfSymbolÙ(getSymbolsOfParameterPropertyDeclaration·getDeclaredTypeOfSymbol³getPropertiesOfType±getPropertyOfTypeÙ"getPrivateIdentifierPropertyOfType·getTypeOfPropertyOfType²getIndexInfoOfType³getIndexInfosOfTypeºgetIndexInfosOfIndexSymbol³getSignaturesOfType²getIndexTypeOfType¬getIndexType¬getBaseTypes¸getBaseTypeOfLiteralType®getWidenedType³getTypeFromTypeNode°getParameterTypeÙ$getParameterIdentifierNameAtPosition¸getPromisedTypeOfPromise®getAwaitedType¸getReturnTypeOfSignature®isNullableType¯getNullableType²getNonNullableType²getNonOptionalType°getTypeArguments®typeToTypeNodeÙ$indexInfoToIndexSignatureDeclaration¿signatureToSignatureDeclaration²symbolToEntityName²symbolToExpression¬symbolToNodeÙ!symbolToTypeParameterDeclarations¼symbolToParameterDeclarationºtypeParameterToDeclaration±getSymbolsInScope³getSymbolAtLocation·getIndexInfosAtLocationÙ!getShorthandAssignmentValueSymbolÙ#getExportSpecifierLocalTargetSymbol·getExportSymbolOfSymbol±getTypeAtLocationÙ tryGetTypeAtLocationWithoutCheckºgetTypeOfAssignmentPatternÙ*getPropertySymbolOfDestructuringAssignment±signatureToString¬typeToString®symbolToStringµtypePredicateToString®writeSignature©writeType«writeSymbol²writeTypePredicate¼getAugmentedPropertiesOfType®getRootSymbols²getSymbolOfExpando±getContextualTypeÙ(getContextualTypeForObjectLiteralElementÙ#getContextualTypeForArgumentAtIndexÙ getContextualTypeForJsxAttribute²isContextSensitiveÙ!getTypeOfPropertyOfContextualTypeµgetFullyQualifiedNameÙ#tryGetResolvedSignatureWithoutCheck´getResolvedSignatureÙ/getResolvedSignatureForStringLiteralCompletionsÙ$getResolvedSignatureForSignatureHelpµgetExpandedParameters¹hasEffectiveRestParameterºcontainsArgumentsReference°getConstantValueµisValidPropertyAccessÙ#isValidPropertyAccessForCompletions»getSignatureFromDeclarationºisImplementationOfOverload¹getImmediateAliasedSymbol°getAliasedSymbol¯getEmitResolver²getExportsOfModule¿getExportsAndPropertiesOfModuleÙ forEachExportAndPropertyOfModule¯getSymbolWalker±getAmbientModules¹getJsxIntrinsicTagNamesAt³isOptionalParameter»tryGetMemberInModuleExportsÙ(tryGetMemberInModuleExportsAndProperties´tryFindAmbientModuleÙ(tryFindAmbientModuleWithoutAugmentations¯getApparentType¬getUnionType²isTypeAssignableTo³createAnonymousType¯createSignature¬createSymbol¯createIndexInfoªgetAnyType­getStringType­getNumberType±createPromiseType¯createArrayType¹getElementTypeOfArrayType®getBooleanType¬getFalseType«getTrueType«getVoidType°getUndefinedType«getNullType¯getESSymbolType¬getNeverType¯getOptionalType®getPromiseType²getPromiseLikeType´getAsyncIterableType²isSymbolAccessible«isArrayType«isTupleType¯isArrayLikeTypeÙ#isTypeInvalidDueToUnionDiscriminantºgetExactOptionalProperties¿getAllPossiblePropertiesOfTypesÙ(getSuggestedSymbolForNonexistentPropertyÙ#getSuggestionForNonexistentPropertyÙ,getSuggestedSymbolForNonexistentJSXAttributeÙ&getSuggestedSymbolForNonexistentSymbolÙ!getSuggestionForNonexistentSymbolÙ&getSuggestedSymbolForNonexistentModuleÙ!getSuggestionForNonexistentExportÙ+getSuggestedSymbolForNonexistentClassMember·getBaseConstraintOfType»getDefaultFromTypeParameter«resolveName¯getJsxNamespaceµgetJsxFragmentFactory¸getAccessibleSymbolChain»getTypePredicateOfSignature¹resolveExternalModuleName»resolveExternalModuleSymbol°tryGetThisTypeAt¹getTypeArgumentConstraint¸getSuggestionDiagnostics¸runWithCancellationTokenÙ3getLocalTypeParametersOfClassOrInterfaceOrTypeAlias´isDeclarationVisible´isPropertyAccessible»getTypeOnlyAliasDeclaration¿getMemberOverrideModifierStatusÙ!isTypeParameterPossiblyReferenced²getConstEnumRelate´clearConstEnumRelateµdeleteConstEnumRelateÙ$getTypeArgumentsForResolvedSignatureµgetCheckedSourceFilesÙ"collectHaveTsNoCheckFilesForLinter·clearQualifiedNameCache®isStaticRecord²isStaticSourceFile³createIntrinsicTypeÔ  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  Ô  ÃÃÚ·import { Cuisine, Recipe } from '../model/CuisineModel';
+import { CuisineDataService } from '../service/CuisineDataService';
+import { EnhancedRecipeCard } from '../components/RecipeCard';
+import { GradientBackground, GradientThemes } from '../components/GradientBackground';
+import router from '@ohos.router';
+
+@Entry
+@Component
+struct RecipeList {
+  @State cuisine: Cuisine | null = null;
+  @State recipes: Recipe[] = [];
+  @State isLoading: boolean = true;
+  
+  private cuisineDataService: CuisineDataService = new CuisineDataService();
+
+  aboutToAppear() {
+    this.loadPageData();
+  }
+
+  private async loadPageData() {
+    try {
+      const params = router.getParams() as Record<string, ESObject>;
+      if (params && params.cuisine) {
+          this.cuisine = params.cuisine as Cuisine;
+        this.recipes = await this.cuisineDataService.getRecipesByCuisineType(this.cuisine.type);
+      }
+    } catch (error) {
+      console.error('Failed to load page data:', error);
+    } finally {
+      this.isLoading = false;
+    }
+  }
+
+  private navigateToRecipeDetail(recipe: Recipe) {
+    try {
+      router.pushUrl({
+        url: 'pages/RecipeDetail',
+        params: {
+          recipe: recipe
+        }
+      });
+    } catch {}
+  }
+
+  private goBack() {
+    try { router.back(); } catch {}
+  }
+
+  build() {
+    Stack() {
+      // æ¸å˜èƒŒæ™¯
+      GradientBackground({
+        colors: GradientThemes.OCEAN,
+        angle: 135
+      })
+
+      Column() {
+        // å¤´éƒ¨å¯¼èˆª
+        Row() {
+          Button('â† è¿”å›')
+            .fontSize(16)
+            .backgroundColor(Color.Transparent)
+            .fontColor('#FFFFFF')
+            .onClick(() => {
+              this.goBack();
+            })
+
+          Text(this.cuisine?.name ?? 'èœè°±åˆ—è¡¨')
+            .fontSize(20)
+            .fontWeight(FontWeight.Medium)
+            .fontColor('#FFFFFF')
+            .layoutWeight(1)
+            .textAlign(TextAlign.Center)
+            .shadow({
+              radius: 4,
+              color: '#40000000',
+              offsetX: 0,
+              offsetY: 1
+            })
+
+          // å ä½ï¼Œä¿æŒæ ‡é¢˜å±…ä¸­
+          Text('')
+            .width(60)
+        }
+        .width('100%')
+        .height(56)
+        .padding({ left: 16, right: 16 })
+        .justifyContent(FlexAlign.SpaceBetween)
+        .alignItems(VerticalAlign.Center)
+
+        if (this.isLoading) {
+          // åŠ è½½çŠ¶æ€
+          Column() {
+            Text('ğŸ³')
+              .fontSize(48)
+              .margin({ bottom: 16 })
+              .animation({
+                duration: 1000,
+                iterations: -1,
+                curve: Curve.EaseInOut
+              })
+
+            Text('åŠ è½½ä¸­...')
+              .fontSize(16)
+              .fontColor('#FFFFFF')
+          }
+          .justifyContent(FlexAlign.Center)
+          .layoutWeight(1)
+        } else if (this.recipes.length === 0) {
+          // ç©ºçŠ¶æ€
+          Column() {
+            Text('ğŸ½ï¸')
+              .fontSize(48)
+              .margin({ bottom: 16 })
+            
+            Text('æš‚æ— èœè°±')
+              .fontSize(16)
+              .fontColor('#FFFFFF')
+              .margin({ bottom: 8 })
+              
+            Text('æ•¬è¯·æœŸå¾…æ›´å¤šç¾å‘³èœè°±')
+              .fontSize(14)
+              .fontColor('#E0FFFFFF')
+          }
+          .justifyContent(FlexAlign.Center)
+          .layoutWeight(1)
+        } else {
+          // èœè°±åˆ—è¡¨
+          Column() {
+            // èœç³»æè¿°
+            if (this.cuisine) {
+              Row() {
+                Text(this.cuisine.icon)
+                  .fontSize(24)
+                  .margin({ right: 12 })
+
+                Column() {
+                  Text(this.cuisine.description)
+                    .fontSize(14)
+                    .fontColor('#333333')
+                    .alignSelf(ItemAlign.Start)
+                  
+                  Text(`å…± ${this.recipes.length} é“èœè°±`)
+                    .fontSize(12)
+                    .fontColor('#666666')
+                    .alignSelf(ItemAlign.Start)
+                    .margin({ top: 4 })
+                }
+                .alignItems(HorizontalAlign.Start)
+                .layoutWeight(1)
+              }
+              .width('100%')
+              .padding(16)
+              .backgroundColor('#FFFFFF')
+              .borderRadius(16)
+              .margin({ left: 16, right: 16, bottom: 8 })
+              .shadow({
+                radius: 8,
+                color: '#15000000',
+                offsetX: 0,
+                offsetY: 2
+              })
+            }
+
+            // èœè°±åˆ—è¡¨
+            List() {
+              ForEach(this.recipes, (recipe: Recipe, index: number) => {
+                ListItem() {
+                  EnhancedRecipeCard({
+                    recipe: recipe,
+                    index: index,
+                    onTap: () => {
+                      this.navigateToRecipeDetail(recipe);
+                    }
+                  })
+                }
+                .margin({ bottom: 12 })
+              })
+            }
+            .scrollBar(BarState.Auto)
+            .padding({ left: 16, right: 16 })
+          }
+          .layoutWeight(1)
+        }
+      }
+      .height('100%')
+      .width('100%')
+    }
+    .height('100%')
+    .width('100%')
+  }
+}
+ÀÔrD”¬@ohos.router½../service/CuisineDataService¸../components/RecipeCardÙ ../components/GradientBackgroundÔrE—ªassertions¨external¢id¤meta±moduleSideEffectsªresolvedByµsyntheticNamedExportsAÃÙp hvigor_ignore_E:_devecostudio-windows-6.0.0.868_DevEco Studio_sdk_default_openharmony_ets_api_@ohos.router.d.tsÔrF‘¯hostModulesInfo–ÔrG’²hostDependencyName®hostModuleName¬@ohos.router¥entryG¬@ohos.router¥entryG¬@ohos.router¥entryG¬@ohos.router¥entryG¬@ohos.router¥entryG¬@ohos.router¥entryÃªoh-resolveÂEAÂÙQD:\workspace\ideaproject\huawei\entry\src\main\ets\service\CuisineDataService.etsAÃªoh-resolveÂEAÂÙLD:\workspace\ideaproject\huawei\entry\src\main\ets\components\RecipeCard.etsAÃªoh-resolveÂEAÂÙTD:\workspace\ideaproject\huawei\entry\src\main\ets\components\GradientBackground.etsAÃªoh-resolveÂ“ÔrH–§version¤fileªsourceRoot§sources¥names¨mappings­RecipeList.js ‘®RecipeList.etsÜ ˜”   ” ”	 	” ” ”# #”ÌB ÌB”ÌC ÌC˜”   ” ”	 	” ” ”# #”= =”> >š”   ” ”	 	” ” ”+ +”- -”3 3”ÌU ÌU”ÌV ÌV–”   ” ” ” ”! !”" "’” ” ‘”  ’”6 	#”: 	'’”6 
+”8 
+’”8 ”< "””" 3”& 7”8 ÌI”: ÌK‘” "’” 		” 	’” 		” 	’” 
+	” 
+’” 
+	” 
+’” 	” ’” 	” ’” ” –” ” ” 	” ” ” ’” ” ”” 
+”	 ”
+ ” ’” ” ™” ” ” ” ”! ”" ”+ %”- ÌC”. ÌD˜” ” 
+” ” ”  ”! ”( "”* $™” 
+” ” ” ” ”% ”&  ”- 2”. 3Ü ” ” ” ” ” ”% ”) !”* "”< 4”= 5”ÌT ÌL”ÌU ÌM”ÌY ÌQ”ÌZ ÌR”Ìa ÌY”Ìb ÌZ”Ìf Ì^”Ìg Ì_”Ìh Ì`‘” ‘”	 ”” ” ” ” š” ” ” ” ” ”5 /”7 1”< 6”= 7”> 8‘”	 ‘” —” ” 
+” ” ” ”" ”# ‘”	 ’” ” ”” !
+” ! ” !!”! !/’” "” "•” #” #” #” #” #”” $” $” $”) $!“” %” %” %”” &
+” &” &”" &‘” '	“” (” (” (	‘”	 )“” )” )” )’” *” *’” ,
+”
+ ,’” -” -–” -
+” -” -” -” -” -‘”	 -“” -” -!” -#’” .” .‘” 0’” 1” 1	–” 1” 1	” Ì¼” Ì¼” Ì¼” Ì¼–” 1” 1	” Ì½” Ì½
+” Ì½” Ì½’” 2” 2“” 3”& 3”- 3–” 4” 4”  4”. 4”/ 4”4 4$”” 5” 5” 5”" 5‘” 6–” 4”" 4”$ 4”2 4”3 4”8 4$”” 5”! 5”# 5”& 5–” 4” 4”  4”. 4”/ 4”4 4$”” 5” 5” 5”" 5’” 8” 8–” 8” 8” Ì¹” Ì¹” Ì¹”  Ì¹–” 8” 8” Ìº” Ìº” Ìº” Ìº’” 9” 9’” :” :’” 9” 9–” :” :” ÌT	” ÌT” ÌT” ÌT’” 9” 9–” :” :” ÌU	” ÌU” ÌU” ÌU’” 9” 9” :” :” ÌV	” ÌV” ÌV” ÌV” ÌV”  ÌV”" ÌV”$ ÌV”) ÌV"”+ ÌV$”- ÌV&”/ ÌV(’” 9” 9˜” :” :” ÌW	” ÌW” ÌW”( ÌW!”) ÌW"”5 ÌW.’” 9” 9˜” :” :” ÌX	” ÌX” ÌX”( ÌX!”) ÌX"”/ ÌX(”” ;
+” ;”# ;”) ;–” ;
+” ;” <” <” <” <˜” ;
+” ;” =”" =”# =”( ="”) =#”4 =.–” ;
+” ;” >” >” >”& > —” ;
+” ;” ?” ?” ?” ?”  ?–” Ì@” Ì@” Ì@” Ì@” Ì@” Ì@’” ÌA” ÌA’” ;
+” ;š” ÌC
+” ÌC” ÌC” ÌC” ÌC”$ ÌC”& ÌC”* ÌC!”. ÌC%”4 ÌC+–” ÌC
+” ÌC” ÌD” ÌD” ÌD” ÌD˜” ÌC
+” ÌC” ÌE” ÌE” ÌE”& ÌE"”' ÌE#”- ÌE)–” ÌC
+” ÌC” ÌF” ÌF” ÌF”$ ÌF –” ÌC
+” ÌC” ÌG” ÌG” ÌG” ÌG˜” ÌC
+” ÌC” ÌH” ÌH” ÌH”$ ÌH ”% ÌH!”+ ÌH'•” ÌC
+” ÌC” ÌI” ÌI” ÌI”” ÌJ” ÌJ” ÌJ” ÌJ”” ÌK” ÌK” ÌK”" ÌK ”” ÌL” ÌL” ÌL” ÌL”” ÌM” ÌM” ÌM” ÌM‘” ÌN’” ÌC
+” ÌC’” ÌP
+” ÌP”” ÌQ
+” ÌQ” ÌQ” ÌQ’” ÌP
+” ÌP–” ÌQ
+” ÌQ” ÌR” ÌR” ÌR” ÌR’” ÌP
+” ÌP’” ÌQ
+” ÌQ’” 9” 9’” :” :–” ÌZ” ÌZ” ÌZ” ÌZ” ÌZ”  ÌZ’” Ì[
+” Ì[’” Ì\
+” Ì\’” Ì[
+” Ì[˜” Ì\
+” Ì\” Ìj”- Ìj”. Ìj”7 Ìj#”8 Ìj$”> Ìj*’” Ì[
+” Ì[–” Ì\
+” Ì\” Ìk”+ Ìk”, Ìk”- Ìk”” Ì]” Ì]”$ Ì]”( Ì]“”  Ì`”) Ì`”* Ì`”” Ìa”$ Ìa”& Ìa”* Ìa•” Ìb”& Ìb”( Ìb”) Ìb”* Ìb–” Ìc”! Ìc”# Ìc”( Ìc”) Ìc”2 Ìc&‘” Ìd–” Ì]” Ì]” Ì^”% Ì^”& Ì^”( Ì^š” Ì]” Ì]” Ì_”# Ì_”$ Ì_”& Ì_”, Ì_”. Ì_ ”0 Ì_"”2 Ì_$’”  Ì`”) Ì`’” Ì]” Ì]”” Ìf” Ìf”$ Ìf”, Ìf–” Ìf” Ìf” Ìg”% Ìg”& Ìg”( Ìg–” Ìf” Ìf” Ìh”& Ìh”' Ìh”0 Ìh"’” Ìf” Ìf’” Ì[
+” Ì[’” Ì\
+” Ì\‘” Ìl	š” Ìl” Ìl” Ìl” Ìl”! Ìl”" Ìl ”( Ìl&”- Ìl+”. Ìl,”0 Ìl.’” Ìm
+” Ìm’” Ìn
+” Ìn’” Ìm
+” Ìm˜” Ìn
+” Ìn” Ì|”- Ì|”. Ì|”7 Ì|#”8 Ì|$”> Ì|*’” Ìm
+” Ìm–” Ìn
+” Ìn” Ì}”+ Ì}”, Ì}”- Ì}”” Ìo” Ìo”$ Ìo”) Ìo–” Ìo” Ìo” Ìp”% Ìp”& Ìp”( Ìpš” Ìo” Ìo” Ìq”# Ìq”$ Ìq”& Ìq”, Ìq”. Ìq ”0 Ìq"”2 Ìq$’” Ìo” Ìo”” Ìs” Ìs”$ Ìs”* Ìs–” Ìs” Ìs” Ìt”% Ìt”& Ìt”( Ìt–” Ìs” Ìs” Ìu”& Ìu”' Ìu”0 Ìu"š” Ìs” Ìs” Ìv”# Ìv”$ Ìv”& Ìv”, Ìv”. Ìv ”/ Ìv!”1 Ìv#’” Ìs” Ìs”” Ìx” Ìx”$ Ìx”0 Ìx–” Ìx” Ìx” Ìy”% Ìy”& Ìy”( Ìy–” Ìx” Ìx” Ìz”& Ìz”' Ìz”2 Ìz$’” Ìx” Ìx’” Ìm
+” Ìm’” Ìn
+” Ìn‘” Ì~	‘” Ì~’” Ì
+” Ì’” Ì€
+” Ì€’” Ì
+” Ì–” Ì€
+” Ì€” Ì¶”+ Ì¶”, Ì¶”- Ì¶’” Ì” Ì–” Ì‚” Ì‚”  Ì‚”! Ì‚”( Ì‚”* Ì‚’”$ Ìƒ”' Ìƒ–”$ Ìƒ”' Ìƒ”( Ì—”- Ì—”. Ì—”4 Ì—–”$ Ìƒ”' Ìƒ”( Ì˜”/ Ì˜”0 Ì˜”2 Ì˜–”$ Ìƒ”' Ìƒ”( Ì™”7 Ì™”8 Ì™”ÌA Ì™(–”$ Ìƒ”' Ìƒ”( Ìš”4 Ìš”5 Ìš”7 ÌšÜ ”$ Ìƒ”' Ìƒ”( Ì›”. Ì›”/ Ì›”1 Ì›”5 Ì›”7 Ì›”9 Ì› ”; Ì›"”Ì@ Ì›'”ÌB Ì›)”ÌD Ì›+”ÌF Ì›-”ÌL Ì›3”ÌN Ì›5”ÌO Ì›6”ÌQ Ì›8•”$ Ìƒ”' Ìƒ”( Ìœ”. Ìœ”/ Ìœ””( Ì”. Ì”0 Ì”1 Ì””( Ì”- Ì”/ Ì”: Ì"””( ÌŸ”/ ÌŸ”1 ÌŸ”2 ÌŸ””( Ì ”/ Ì ”1 Ì ”2 Ì ‘”% Ì¡˜”$ Ì„”( Ì„”0 Ì„”4 Ì„”5 Ì„”< Ì„!”= Ì„"”ÌA Ì„&–”$ Ì„”( Ì„”) Ì…”1 Ì…”2 Ì…”4 Ì…š”$ Ì„”( Ì„”) Ì†”/ Ì†”0 Ì†”2 Ì†”7 Ì†!”9 Ì†#”; Ì†%”= Ì†'’”  Ì„”$ Ì„’”$ Ìˆ”* Ìˆ˜”$ Ìˆ”* Ìˆ”+ Ì””5 Ì””6 Ì””ÌE Ì”+”ÌF Ì”,”ÌK Ì”1–”$ Ìˆ”* Ìˆ”+ Ì•”7 Ì•”8 Ì•”9 Ì•˜”$ Ì‰”( Ì‰”0 Ì‰”4 Ì‰”5 Ì‰”< Ì‰#”= Ì‰$”ÌH Ì‰/–”$ Ì‰”( Ì‰”) ÌŠ”1 ÌŠ”2 ÌŠ”4 ÌŠ –”$ Ì‰”( Ì‰”) Ì‹”2 Ì‹”3 Ì‹”< Ì‹(˜”$ Ì‰”( Ì‰”) ÌŒ”2 ÌŒ”3 ÌŒ”< ÌŒ(”= ÌŒ)”ÌB ÌŒ.’”  Ì‰”$ Ì‰š”$ Ì”( Ì”0 Ì”5 Ì”9 Ì ”: Ì!”ÌA Ì(”ÌB Ì)”ÌH Ì/”ÌN Ì5–”$ Ì”( Ì”) Ì”1 Ì”2 Ì”4 Ì –”$ Ì”( Ì”) Ì”2 Ì”3 Ì”< Ì(˜”$ Ì”( Ì”) Ì‘”2 Ì‘”3 Ì‘”< Ì‘(”= Ì‘)”ÌB Ì‘.š”$ Ì”( Ì”) Ì’”/ Ì’”0 Ì’”2 Ì’”5 Ì’!”7 Ì’#”8 Ì’$”: Ì’&’”  Ì”$ Ì’”  Ìˆ”& Ìˆ’”  Ìƒ”# Ìƒ‘” Ì¢’” Ì¤” Ì¤‘” Ì¢’” Ì¤” Ì¤’” Ì¥” Ì¥’” Ì¤” Ì¤˜” Ì¥” Ì¥” Ì³”& Ì³”' Ì³”/ Ì³”0 Ì³ ”4 Ì³$’” Ì¤” Ì¤” Ì¥” Ì¥” Ì´”$ Ì´”% Ì´”' Ì´”+ Ì´”- Ì´”/ Ì´”1 Ì´!”6 Ì´&”8 Ì´(”: Ì´*”< Ì´,’” Ì¦” Ì¦’”? Ì¦5”ÌD Ì¦ÌB’”( Ì§”0 Ì§š”$ Ì§”, Ì§”- Ì°”3 Ì°”4 Ì°”6 Ì°”< Ì° ”> Ì°"”Ì@ Ì°$”ÌB Ì°&“”ÌH Ì¨”ÌZ Ì¨$”Ìa Ì¨%””4 Ì©”: Ì©”< Ì©”ÌB Ì©"””4 Ìª”9 Ìª”; Ìª”Ì@ Ìª •”4 Ì«”9 Ì«”; Ì«”> Ì«”Ì@ Ì« ˜”8 Ì¬”< Ì¬”= Ì¬”ÌS Ì¬1”ÌT Ì¬2”ÌZ Ì¬8”Ì[ Ì¬9”Ì\ Ì¬:’”4 Ì­”5 Ì­‘”1 Ì®””8 Ì©”> Ì©”Ì@ Ì©”ÌF Ì©"””8 Ìª”= Ìª”? Ìª”ÌD Ìª •”8 Ì«”= Ì«”? Ì«”ÌB Ì«”ÌD Ì« ˜”< Ì¬”Ì@ Ì¬”ÌA Ì¬”ÌW Ì¬1”ÌX Ì¬2”Ì^ Ì¬8”Ì_ Ì¬9”Ì` Ì¬:’”8 Ì­”9 Ì­””4 Ì©”: Ì©”< Ì©”ÌB Ì©"””4 Ìª”9 Ìª”; Ìª”Ì@ Ìª ’”$ Ì§”, Ì§’”  Ì§”( Ì§””; Ì¦”? Ì¦”Ì@ Ì¦”ÌG Ì¦"’” Ì¦” Ì¦’” Ì¤” Ì¤’” Ì¥” Ì¥’” Ì
+” Ì’” Ì€
+” Ì€‘” Ì·	’” 8” 8’” 1” 1	‘” Ì¾ÔrI–§version¤file§sources®sourcesContent¥names¨mappingsÀ‘À‘ÀÜ©‘”    ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”  	 ‘”  
+ ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”   ‘”    ‘”  ! ‘”  " ‘”  # ‘”  $ ‘”  % ‘”  & ‘”  ' ‘”  ( ‘”  ) ‘”  * ‘”  + ‘”  , ‘”  - ‘”  . ‘”  / ‘”  0 ‘”  1 ‘”  2 ‘”  3 ‘”  4 ‘”  5 ‘”  6 ‘”  7 ‘”  8 ‘”  9 ‘”  : ‘”  ; ‘”  < ‘”  = ‘”  > ‘”  ? ‘”  Ì@ ‘”  ÌA ‘”  ÌB ‘”  ÌC ‘”  ÌD ‘”  ÌE ‘”  ÌF ‘”  ÌG ‘”  ÌH ‘”  ÌI ‘”  ÌJ ‘”  ÌK ‘”  ÌL ‘”  ÌM ‘”  ÌN ‘”  ÌO ‘”  ÌP ‘”  ÌQ ‘”  ÌR ‘”  ÌS ‘”  ÌT ‘”  ÌU ‘”  ÌV ‘”  ÌW ‘”  ÌX ‘”  ÌY ‘”  ÌZ ‘”  Ì[ ‘”  Ì\ ‘”  Ì] ‘”  Ì^ ‘”  Ì_ ‘”  Ì` ‘”  Ìa ‘”  Ìb ‘”  Ìc ‘”  Ìd ‘”  Ìe ‘”  Ìf ‘”  Ìg ‘”  Ìh ‘”  Ìi ‘”  Ìj ‘”  Ìk ‘”  Ìl ‘”  Ìm ‘”  Ìn ‘”  Ìo ‘”  Ìp ‘”  Ìq ‘”  Ìr ‘”  Ìs ‘”  Ìt ‘”  Ìu ‘”  Ìv ‘”  Ìw ‘”  Ìx ‘”  Ìy ‘”  Ìz ‘”  Ì{ ‘”  Ì| ‘”  Ì} ‘”  Ì~ ‘”  Ì ‘”  Ì€ ‘”  Ì ‘”  Ì‚ ‘”  Ìƒ ‘”  Ì„ ‘”  Ì… ‘”  Ì† ‘”  Ì‡ ‘”  Ìˆ ‘”  Ì‰ ‘”  ÌŠ ‘”  Ì‹ ‘”  ÌŒ ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì ‘”  Ì‘ ‘”  Ì’ ‘”  Ì“ ‘”  Ì” ‘”  Ì• ‘”  Ì– ‘”  Ì— ‘”  Ì˜ ‘”  Ì™ ‘”  Ìš ‘”  Ì› ‘”  Ìœ ‘”  Ì ‘”  Ì ‘”  ÌŸ ‘”  Ì  ‘”  Ì¡ ‘”  Ì¢ ‘”  Ì£ ‘”  Ì¤ ‘”  Ì¥ ‘”  Ì¦ ‘”  Ì§ ‘”  Ì¨ ‘”  Ì© ‘”  Ìª ‘”  Ì« ‘”  Ì¬ ‘”  Ì­ ‘”  Ì® ‘”  Ì¯ ‘”  Ì° ‘”  Ì± ‘”  Ì² ‘”  Ì³ ‘”  Ì´ ‘”  Ìµ ‘”  Ì¶ ‘”  Ì· ‘”  Ì¸ ‘”  Ì¹ ‘”  Ìº ‘”  Ì» ‘”  Ì¼ ‘”  Ì½ ‘”  Ì¾ ‘”  Ì¿ ‘”  ÌÀ ‘”  ÌÁ ‘”  ÌÂ ‘”  ÌÃ ‘”  ÌÄ ‘”  ÌÅ ‘”  ÌÆ ‘”  ÌÇ ‘”  ÌÈ ‘”  ÌÉ ‘”  ÌÊ ‘”  ÌË ‘”  ÌÌ ‘”  ÌÍ ‘”  ÌÎ ‘”  ÌÏ ‘”  ÌĞ ‘”  ÌÑ ‘”  ÌÒ ‘”  ÌÓ ‘”  ÌÔ ‘”  ÌÕ ‘”  ÌÖ ‘”  Ì× ‘”  ÌØ ‘”  ÌÙ ‘”  ÌÚ ‘”  ÌÛ ‘”  ÌÜ ‘”  Ìİ ‘”  ÌŞ ‘”  Ìß ‘”  Ìà ‘”  Ìá ‘”  Ìâ ‘”  Ìã ‘”  Ìä ‘”  Ìå ‘”  Ìæ ‘”  Ìç ‘”  Ìè ‘”  Ìé ‘”  Ìê ‘”  Ìë ‘”  Ìì ‘”  Ìí ‘”  Ìî ‘”  Ìï ‘”  Ìğ ‘”  Ìñ ‘”  Ìò ‘”  Ìó ‘”  Ìô ‘”  Ìõ ‘”  Ìö ‘”  Ì÷ ‘”  Ìø ‘”  Ìù ‘”  Ìú ‘”  Ìû ‘”  Ìü ‘”  Ìı ‘”  Ìş ‘”  Ìÿ ‘”  Í  ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í	 ‘”  Í
+ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í  ‘”  Í! ‘”  Í" ‘”  Í# ‘”  Í$ ‘”  Í% ‘”  Í& ‘”  Í' ‘”  Í( ‘”  Í) ‘”  Í* ‘”  Í+ ‘”  Í, ‘”  Í- ‘”  Í. ‘”  Í/ ‘”  Í0 ‘”  Í1 ‘”  Í2 ‘”  Í3 ‘”  Í4 ‘”  Í5 ‘”  Í6 ‘”  Í7 ‘”  Í8 ‘”  Í9 ‘”  Í: ‘”  Í; ‘”  Í< ‘”  Í= ‘”  Í> ‘”  Í? ‘”  Í@ ‘”  ÍA ‘”  ÍB ‘”  ÍC ‘”  ÍD ‘”  ÍE ‘”  ÍF ‘”  ÍG ‘”  ÍH ‘”  ÍI ‘”  ÍJ ‘”  ÍK ‘”  ÍL ‘”  ÍM ‘”  ÍN ‘”  ÍO ‘”  ÍP ‘”  ÍQ ‘”  ÍR ‘”  ÍS ‘”  ÍT ‘”  ÍU ‘”  ÍV ‘”  ÍW ‘”  ÍX ‘”  ÍY ‘”  ÍZ ‘”  Í[ ‘”  Í\ ‘”  Í] ‘”  Í^ ‘”  Í_ ‘”  Í` ‘”  Ía ‘”  Íb ‘”  Íc ‘”  Íd ‘”  Íe ‘”  Íf ‘”  Íg ‘”  Íh ‘”  Íi ‘”  Íj ‘”  Ík ‘”  Íl ‘”  Ím ‘”  Ín ‘”  Ío ‘”  Íp ‘”  Íq ‘”  Ír ‘”  Ís ‘”  Ít ‘”  Íu ‘”  Ív ‘”  Íw ‘”  Íx ‘”  Íy ‘”  Íz ‘”  Í{ ‘”  Í| ‘”  Í} ‘”  Í~ ‘”  Í ‘”  Í€ ‘”  Í ‘”  Í‚ ‘”  Íƒ ‘”  Í„ ‘”  Í… ‘”  Í† ‘”  Í‡ ‘”  Íˆ ‘”  Í‰ ‘”  ÍŠ ‘”  Í‹ ‘”  ÍŒ ‘”  Í ‘”  Í ‘”  Í ‘”  Í ‘”  Í‘ ‘”  Í’ ‘”  Í“ ‘”  Í” ‘”  Í• ‘”  Í– ‘”  Í— ‘”  Í˜ ‘”  Í™ ‘”  Íš ‘”  Í› ‘”  Íœ ‘”  Í ‘”  Í ‘”  ÍŸ ‘”  Í  ‘”  Í¡ ‘”  Í¢ ‘”  Í£ ‘”  Í¤ ‘”  Í¥ ‘”  Í¦ ‘”  Í§ ‘”  Í¨ ÔrJ’§missing¦pluginÃ¦genAbcÂÔ  ÔrK”²dynamicImportCache¹exportAllDeclarationCache»exportNamedDeclarationCache«importCache”ÔrL•¤type¥start£endªspecifiers¦source±ImportDeclarationÌ€ÌÃ‘ÔrM•¤type¥start£end¨imported¥local¯ImportSpecifierÌ‰Ì›ÔrN”¤type¥start£end¤nameªIdentifierÌ‰Ì›²CuisineDataServiceNªIdentifierÌ‰Ì›²CuisineDataServiceÔrO•¤type¥start£end¥value£raw§LiteralÌ£ÌÂ½../service/CuisineDataService¿'../service/CuisineDataService'L±ImportDeclarationÌÅÍ‘M¯ImportSpecifierÌÎÌàNªIdentifierÌÎÌà²EnhancedRecipeCardNªIdentifierÌÎÌà²EnhancedRecipeCardO§LiteralÌèÍ¸../components/RecipeCardº'../components/RecipeCard'L±ImportDeclarationÍÍ[’M¯ImportSpecifierÍÍ NªIdentifierÍÍ ²GradientBackgroundNªIdentifierÍÍ ²GradientBackgroundM¯ImportSpecifierÍ"Í0NªIdentifierÍ"Í0®GradientThemesNªIdentifierÍ"Í0®GradientThemesO§LiteralÍ8ÍZÙ ../components/GradientBackgroundÙ"'../components/GradientBackground'L±ImportDeclarationÍ]Í‘ÔrP”¤type¥start£end¥local¶ImportDefaultSpecifierÍdÍjNªIdentifierÍdÍj¦routerO§LiteralÍpÍ~¬@ohos.router®'@ohos.router'
